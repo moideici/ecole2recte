@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: {
     command: 'pnpm --filter @ecole2recte/web dev --host 127.0.0.1 --port 4173 --strictPort',
     url: 'http://127.0.0.1:4173/connexion',
-    env: { ED_DEMO: '1' },
+    env: { VITE_ED_DEMO: '1' },
     // Un serveur déjà ouvert pourrait utiliser un compte réel ou avoir désactivé la démo.
     reuseExistingServer: false,
     timeout: 120_000,

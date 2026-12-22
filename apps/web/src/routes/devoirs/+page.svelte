@@ -2,7 +2,7 @@
   import Puce from '$lib/components/Puce.svelte'
   import Icone from '$lib/components/Icone.svelte'
   import { filtrerDevoirs, joursAvantControle, type Filtre } from '$lib/devoirs.js'
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
   import Vide from '$lib/components/Vide.svelte'

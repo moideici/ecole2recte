@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "ecole2recte — essai de connexion",
-  "version": "0.1.0",
-  "description": "Vérifie que la connexion à ÉcoleDirecte passe depuis ce navigateur.",
+  "name": "ecole2recte",
+  "version": "1.0.0",
+  "description": "Fait partir de ce navigateur les requêtes d'ecole2recte vers ÉcoleDirecte.",
   "browser_specific_settings": { "gecko": { "id": "ecole2recte@moideici.tech", "strict_min_version": "128.0" } },
+  "icons": { "48": "icone.svg", "96": "icone.svg", "128": "icone.svg" },
   "permissions": ["cookies"],
-  "host_permissions": ["https://*.ecoledirecte.com/*"],
+  "host_permissions": ["https://*.ecoledirecte.com/*", "https://ed.moideici.tech/*"],
   "background": { "scripts": ["fond.js"] },
-  "action": { "default_title": "ecole2recte" }
+  "content_scripts": [{ "matches": ["https://ed.moideici.tech/*"], "js": ["passerelle.js"], "run_at": "document_start" }],
+  "action": { "default_title": "ecole2recte", "default_icon": "icone.svg" }
 }

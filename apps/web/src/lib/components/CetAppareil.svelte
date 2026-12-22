@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
 
   type Journal = Array<{ at: number; ms: number; page: string; resultat: 'ok' | 'repli' | 'erreur' }>
   let { coffre, journal, pause = null }: {

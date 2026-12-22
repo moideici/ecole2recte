@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import Lapin from '$lib/components/Lapin.svelte'
-  import type { ActionData, PageData } from './$types'
+  import type { PageData } from './$types'
 
-  let { data, form }: { data: PageData; form: ActionData } = $props()
+  let { data, form }: { data: PageData; form: Record<string, any> | null } = $props()
   let envoi = $state(false)
 
   // Les propositions affichées sont **exactement** celles du serveur : l'application n'en
@@ -18,6 +18,12 @@
 <div class="boite">
 <span class="logo"><Lapin taille={44} corps="#ffffff" trait="var(--accent-plein)" /></span>
 <h1>ecole2recte</h1>
+
+{#if !data.extension}
+  <p class="erreur" role="alert" style="margin-top:18px">
+    Il manque l’extension ecole2recte : sans elle, ÉcoleDirecte refuse la connexion. Installe-la dans Firefox, puis recharge la page.
+  </p>
+{/if}
 
 {#if data.expiree && !form}
   <p class="erreur" role="alert" style="margin-top:18px">
@@ -121,7 +127,7 @@
   </form>
 
   {#if data.demo}
-    <form method="POST" action="?/demo" class="pile demo">
+    <form method="POST" action="?/demo" use:enhance class="pile demo">
       <p class="discret">Démo</p>
       <button class="bouton primaire" name="profil" value="eleve">Voir l’espace élève</button>
       <button class="bouton" name="profil" value="prof">Voir l’espace professeur</button>

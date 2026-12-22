@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import { RUBRIQUES, type Affichage } from '$lib/affichage.js'
   import { NUANCIER, cleMatiere, couleurDefaut } from '$lib/matiereCouleur.js'
 

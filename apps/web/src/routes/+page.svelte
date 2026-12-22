@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { enhance } from '$lib/runtime/formulaire.js'
   import Icone from '$lib/components/Icone.svelte'
   import { page } from '$app/state'
   import EnTete from '$lib/components/EnTete.svelte'
@@ -62,7 +63,7 @@
     Le choix des tuiles. Tout est dans un seul formulaire : les flèches sont des boutons
     d'envoi, donc l'ordre change sans perdre les cases cochées, et sans JavaScript.
   -->
-  <form method="POST" action="?/disposition" class="panneau reglage">
+  <form method="POST" action="?/disposition" use:enhance class="panneau reglage">
     <div class="tete-panneau">
       <h2>Mon accueil</h2>
       <span class="espace"></span>

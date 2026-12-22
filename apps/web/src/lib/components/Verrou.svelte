@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { enhance } from '$lib/runtime/formulaire.js'
   import { onMount } from 'svelte'
   import {
     CLE_ACTIVITE, CLE_VERROU, attenteApresEchecs, deBase64, doitVerrouiller, lireVerrou, verifierCode,
@@ -145,7 +146,7 @@
       {#if etat.webauthn}
         <button class="bouton" type="button" onclick={empreinte}>Empreinte ou code de l’appareil</button>
       {/if}
-      <form method="POST" action="/deconnexion" onsubmit={oublie}>
+      <form method="POST" action="/deconnexion" use:enhance onsubmit={oublie}>
         <button class="lien" type="submit">Code oublié ? Se déconnecter</button>
       </form>
     </div>

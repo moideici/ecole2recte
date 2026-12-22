@@ -63,6 +63,8 @@ test('Réglages montre « Cet appareil » et le journal des chargements', async 
   await context.addInitScript(() => localStorage.setItem('e2r-presentation', '1'))
   await entrerEnDemo(page)
   await page.goto('/emploi-du-temps')
+  // La page se charge dans le navigateur : on la laisse finir avant de repartir.
+  await expect(page.getByRole('heading', { name: 'Emploi du temps', level: 1 })).toBeVisible()
   await page.goto('/reglages')
   await expect(page.getByRole('heading', { name: 'Cet appareil', exact: true })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Journal des chargements' })).toBeVisible()

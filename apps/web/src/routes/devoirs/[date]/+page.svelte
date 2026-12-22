@@ -1,13 +1,13 @@
 <script lang="ts">
   import Puce from '$lib/components/Puce.svelte'
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import EnTete from '$lib/components/EnTete.svelte'
   import Vide from '$lib/components/Vide.svelte'
   import { longDate, shortDate, relativeDay, timeOf } from '@ecole2recte/protocol'
   import { couleurMatiere } from '$lib/matiereCouleur.js'
-  import type { ActionData, PageData } from './$types'
+  import type { PageData } from './$types'
 
-  let { data, form }: { data: PageData; form: ActionData } = $props()
+  let { data, form }: { data: PageData; form: Record<string, any> | null } = $props()
 
   /** Le formulaire de commentaire ouvert, s'il y en a un : un seul à la fois. */
   let commente = $state('')

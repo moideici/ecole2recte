@@ -1,7 +1,7 @@
 <script lang="ts">
   import '../app.css'
   import { styleCouleurs } from '$lib/affichage.js'
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import { navigating } from '$app/state'
   import { LIBELLE_THEME, theme } from '$lib/theme.svelte.js'
   import Icone, { type NomIcone } from '$lib/components/Icone.svelte'
@@ -10,6 +10,11 @@
   import Verrou from '$lib/components/Verrou.svelte'
   import Presentation from '$lib/components/Presentation.svelte'
   import type { LayoutData } from './$types'
+
+  import { onMount } from 'svelte'
+  import { telechargerAuClic } from '$lib/runtime/fichiers.js'
+
+  onMount(() => document.getElementById('attente')?.remove())
 
   let { data, children }: { data: LayoutData; children: import('svelte').Snippet } = $props()
 
@@ -90,7 +95,7 @@
   <Verrou />
   <Presentation />
 {/if}
-<svelte:window onkeydown={(event) => {
+<svelte:window onclickcapture={telechargerAuClic} onkeydown={(event) => {
   if (event.key === 'Escape') {
     if (plus?.open) { plus.open = false; plus.querySelector('summary')?.focus() }
     if (compte?.open) { compte.open = false; compte.querySelector('summary')?.focus() }

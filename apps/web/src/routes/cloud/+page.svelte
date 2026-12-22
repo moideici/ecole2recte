@@ -1,13 +1,13 @@
 <script lang="ts">
-  import { enhance } from '$app/forms'
+  import { enhance } from '$lib/runtime/formulaire.js'
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
   import Vide from '$lib/components/Vide.svelte'
   import ErreurSection from '$lib/components/ErreurSection.svelte'
   import { longDate, matches } from '@ecole2recte/protocol'
-  import type { ActionData, PageData } from './$types'
+  import type { PageData } from './$types'
 
-  let { data, form }: { data: PageData; form: ActionData } = $props()
+  let { data, form }: { data: PageData; form: Record<string, any> | null } = $props()
   let recherche = $state('')
   /** Le fichier en cours de renommage : un seul à la fois. */
   let renomme = $state('')

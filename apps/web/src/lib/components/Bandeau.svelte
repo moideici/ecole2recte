@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { page } from '$app/state'
-  import { anciennete, COOKIE_CACHE, peutRafraichir, raisons, type Raison } from '$lib/horsLigne.js'
+  import { anciennete, peutRafraichir, raisons, type Raison } from '$lib/horsLigne.js'
 
   let enLigne = $state(true)
   let date = $state<number | null>(null)
@@ -21,31 +21,22 @@
   }
 
   onMount(() => {
-    const etat = (window as Window & { __e2rLecture?: { date: number; lecture: number; raison: Raison | null } }).__e2rLecture
-    if (etat) { date = etat.date; derniereLecture = etat.lecture || null; raison = etat.raison }
     const reseau = () => { enLigne = navigator.onLine }
     reseau()
     const recevoir = (event: MessageEvent) => {
-      if (event.data?.type === 'e2r-scope') {
-        const scope = document.cookie.split('; ').find((cookie) => cookie.startsWith(`${COOKIE_CACHE}=`))?.slice(COOKIE_CACHE.length + 1)
-        event.ports[0]?.postMessage(scope ?? null)
-      }
-      if (event.data?.type === 'e2r-lecture') {
-        if (Number.isFinite(event.data.date) && event.data.date > 0) date = event.data.date
-        if (Number.isFinite(event.data.lecture) && event.data.lecture > 0) derniereLecture = event.data.lecture
-        raison = event.data.raison
-        message = ''
-      }
+      if (event.source !== window || event.data?.type !== 'e2r-lecture') return
+      date = event.data.date
+      derniereLecture = event.data.lecture
+      raison = event.data.raison
+      message = ''
     }
     const soumettre = (event: SubmitEvent) => {
       if (navigator.onLine || !(event.target instanceof HTMLFormElement)) return
+      // Se déconnecter reste possible hors ligne : tout est sur l'appareil.
+      if (new URL(event.target.action).pathname === '/deconnexion') return
       event.preventDefault()
       event.stopImmediatePropagation()
-      if (new URL(event.target.action).pathname === '/deconnexion') {
-        document.cookie = `${COOKIE_CACHE}=; Path=/; Max-Age=0; SameSite=Strict`
-        navigator.serviceWorker?.controller?.postMessage({ type: 'e2r-effacer' })
-        location.assign('/connexion')
-      } else message = 'Hors ligne : cette action n’a pas été envoyée. Aucune écriture n’est mise en attente.'
+      message = 'Hors ligne : cette action n’a pas été envoyée. Aucune écriture n’est mise en attente.'
     }
     let depart: { x: number; y: number } | null = null
     let distance = 0
@@ -76,7 +67,7 @@
     const annuler = () => { depart = null; geste = '' }
     window.addEventListener('online', reseau)
     window.addEventListener('offline', reseau)
-    navigator.serviceWorker?.addEventListener('message', recevoir)
+    window.addEventListener('message', recevoir)
     document.addEventListener('submit', soumettre, true)
     document.addEventListener('touchstart', debut, { passive: true })
     document.addEventListener('touchmove', mouvement, { passive: false })
@@ -87,7 +78,7 @@
       clearInterval(timer)
       window.removeEventListener('online', reseau)
       window.removeEventListener('offline', reseau)
-      navigator.serviceWorker?.removeEventListener('message', recevoir)
+      window.removeEventListener('message', recevoir)
       document.removeEventListener('submit', soumettre, true)
       document.removeEventListener('touchstart', debut)
       document.removeEventListener('touchmove', mouvement)

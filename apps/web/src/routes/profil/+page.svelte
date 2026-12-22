@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { enhance } from '$lib/runtime/formulaire.js'
   import EnTete from '$lib/components/EnTete.svelte'
   import type { PageData } from './$types'
 
@@ -25,7 +26,7 @@
     </p>
   {/if}
 
-  <form method="POST" action="/deconnexion" style="margin-top:8px">
+  <form method="POST" action="/deconnexion" use:enhance style="margin-top:8px">
     <button class="bouton">Se déconnecter</button>
   </form>
 </div>
