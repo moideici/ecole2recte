@@ -12,37 +12,37 @@
  * Les deux variantes restent explicites pour suivre le système sans JavaScript.
  */
 :root {
-  --p-fond: #f8f8f8; --p-surface: #ffffff; --p-surface-2: #f6f6f6; --p-surface-3: #ededed;
-  --p-bordure: #d9dbdc; --p-bordure-douce: #e8eef4; --p-encre: #000000; --p-encre-douce: #4b4b4b;
-  --p-accent-doux: #d3e8fc; --p-accent-encre: #ffffff; --p-accent: #0d6bc2; --p-accent-fort: #0a4b8a;
-  --p-accent-plein: #0d6bc2; --p-inverse: #4b4b4b; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
+  --p-fond: #f3f6fb; --p-surface: #ffffff; --p-surface-2: #f3f6fb; --p-surface-3: #e9eef7;
+  --p-bordure: #dde4ef; --p-bordure-douce: #edf1f8; --p-encre: #101a33; --p-encre-douce: #4c5872;
+  --p-accent-doux: #e4ecff; --p-accent-encre: #ffffff; --p-accent: #2457d6; --p-accent-fort: #1c45b0;
+  --p-accent-plein: #2457d6; --p-inverse: #101a33; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
   --p-erreur-doux: #f6e8ea; --p-erreur: #9e1b2e; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
-  --pn-fond: #161616; --pn-surface: #222222; --pn-surface-2: #2b2b2b; --pn-surface-3: #353535;
-  --pn-bordure: #484848; --pn-bordure-douce: #333333; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
-  --pn-accent-doux: #123a61; --pn-accent-encre: #061c33; --pn-accent: #86c2f7; --pn-accent-fort: #86c2f7;
-  --pn-accent-plein: #0d6bc2; --pn-inverse: #383838; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
+  --pn-fond: #0a1020; --pn-surface: #131b2e; --pn-surface-2: #1b253b; --pn-surface-3: #263149;
+  --pn-bordure: #33405c; --pn-bordure-douce: #222c44; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
+  --pn-accent-doux: #1b2f5e; --pn-accent-encre: #061c33; --pn-accent: #95b4ff; --pn-accent-fort: #95b4ff;
+  --pn-accent-plein: #2457d6; --pn-inverse: #263149; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
   --pn-erreur-doux: #352e38; --pn-erreur: #ff8c96; --pn-alerte-doux: #33281a; --pn-alerte: #ffc27a;
   --pnoir-fond: #000000; --pnoir-surface: #0c0c0c; --pnoir-surface-2: #181818; --pnoir-surface-3: #262626;
   --pnoir-bordure: #333333; --pnoir-bordure-douce: #222222; --pnoir-encre: #f2f2f2; --pnoir-encre-douce: #b0b0b0;
   --pnoir-accent-doux: #0d2c4a; --pnoir-accent-encre: #061c33; --pnoir-accent: #86c2f7; --pnoir-accent-fort: #86c2f7;
-  --pnoir-accent-plein: #0d6bc2; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
+  --pnoir-accent-plein: #2457d6; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
   --pnoir-erreur-doux: #281c22; --pnoir-erreur: #ff8c96; --pnoir-alerte-doux: #33281a; --pnoir-alerte: #ffc27a;
 }
 :root[data-palette=indigo] {
-  --p-fond: #f8f8f8; --p-surface: #ffffff; --p-surface-2: #f6f6f6; --p-surface-3: #ededed;
-  --p-bordure: #d9dbdc; --p-bordure-douce: #e8eef4; --p-encre: #000000; --p-encre-douce: #4b4b4b;
-  --p-accent-doux: #d3e8fc; --p-accent-encre: #ffffff; --p-accent: #0d6bc2; --p-accent-fort: #0a4b8a;
-  --p-accent-plein: #0d6bc2; --p-inverse: #4b4b4b; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
+  --p-fond: #f3f6fb; --p-surface: #ffffff; --p-surface-2: #f3f6fb; --p-surface-3: #e9eef7;
+  --p-bordure: #dde4ef; --p-bordure-douce: #edf1f8; --p-encre: #101a33; --p-encre-douce: #4c5872;
+  --p-accent-doux: #e4ecff; --p-accent-encre: #ffffff; --p-accent: #2457d6; --p-accent-fort: #1c45b0;
+  --p-accent-plein: #2457d6; --p-inverse: #101a33; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
   --p-erreur-doux: #f6e8ea; --p-erreur: #9e1b2e; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
-  --pn-fond: #161616; --pn-surface: #222222; --pn-surface-2: #2b2b2b; --pn-surface-3: #353535;
-  --pn-bordure: #484848; --pn-bordure-douce: #333333; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
-  --pn-accent-doux: #123a61; --pn-accent-encre: #061c33; --pn-accent: #86c2f7; --pn-accent-fort: #86c2f7;
-  --pn-accent-plein: #0d6bc2; --pn-inverse: #383838; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
+  --pn-fond: #0a1020; --pn-surface: #131b2e; --pn-surface-2: #1b253b; --pn-surface-3: #263149;
+  --pn-bordure: #33405c; --pn-bordure-douce: #222c44; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
+  --pn-accent-doux: #1b2f5e; --pn-accent-encre: #061c33; --pn-accent: #95b4ff; --pn-accent-fort: #95b4ff;
+  --pn-accent-plein: #2457d6; --pn-inverse: #263149; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
   --pn-erreur-doux: #352e38; --pn-erreur: #ff8c96; --pn-alerte-doux: #33281a; --pn-alerte: #ffc27a;
   --pnoir-fond: #000000; --pnoir-surface: #0c0c0c; --pnoir-surface-2: #181818; --pnoir-surface-3: #262626;
   --pnoir-bordure: #333333; --pnoir-bordure-douce: #222222; --pnoir-encre: #f2f2f2; --pnoir-encre-douce: #b0b0b0;
   --pnoir-accent-doux: #0d2c4a; --pnoir-accent-encre: #061c33; --pnoir-accent: #86c2f7; --pnoir-accent-fort: #86c2f7;
-  --pnoir-accent-plein: #0d6bc2; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
+  --pnoir-accent-plein: #2457d6; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
   --pnoir-erreur-doux: #281c22; --pnoir-erreur: #ff8c96; --pnoir-alerte-doux: #33281a; --pnoir-alerte: #ffc27a;
 }
 :root[data-palette=ocean] {

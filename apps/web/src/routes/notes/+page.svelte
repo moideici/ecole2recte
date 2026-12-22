@@ -33,7 +33,7 @@
 
 <svelte:head><title>Notes — ecole2recte</title></svelte:head>
 
-<EnTete titre="Mes notes" soustitre={data.periode?.name ?? ''}>
+<EnTete titre="Notes" soustitre={data.periode?.name ?? ''}>
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
 
@@ -399,8 +399,8 @@
   .competence { font-size: 0.82rem; color: var(--encre-douce); margin-top: 2px; }
 
   .onglets > .groupe.groupe { display: flex; gap: 8px; padding: 0; border: 0; background: none; }
-  .onglets .groupe > * { appearance: none; min-height: 24px; padding: 0 7px; display: inline-flex; align-items: center; border: 1px solid var(--accent); border-radius: 3.5px; background: var(--surface); color: var(--accent-fort); font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; }
-  .onglets .groupe > [aria-pressed='true'], .onglets .groupe > [aria-current='true'] { background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface); }
+  .onglets .groupe > * { appearance: none; min-height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); color: var(--encre-douce); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .onglets .groupe > [aria-pressed='true'], .onglets .groupe > [aria-current='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
   .volets { display: grid; grid-template-columns: minmax(0, 626px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: -8px; }
   .liste { order: -1; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); min-height: 60vh; }
   .liste .panneau { box-shadow: none; }

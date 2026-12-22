@@ -73,6 +73,4 @@
 
   /* L'encadrement distingue le cours actuel sans dépendre de la seule couleur. */
   .actuel { box-shadow: inset 0 0 0 2px var(--encre-matiere); }
-  .actuel .titre, .actuel .debut { color: var(--encre-matiere); }
-  .actuel .detail, .actuel .fin { color: color-mix(in srgb, var(--encre-matiere) 75%, transparent); }
-</style>
+  </style>

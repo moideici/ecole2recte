@@ -4,11 +4,22 @@ import { ALL_SECTIONS, SECTION_LABELS, hasModule } from '@ecole2recte/protocol'
 import { SECTION_MODULES } from '@ecole2recte/protocol'
 import { WRITE_FEATURE_LABELS, isWriteEnabled, writePolicy } from '$lib/server/write-policy.js'
 import { requireStudent } from '$lib/server/guard.js'
+import { COOKIE_AFFICHAGE, affichageDepuis, ecrireAffichage } from '$lib/affichage.js'
+import { loadSections, today } from '$lib/server/api.js'
 import { etatCoffre, oublierAppareil } from '$lib/server/appareil.js'
 import { messagePause } from '$lib/server/pause.js'
 import { sessions } from '$lib/server/store.js'
 
 export const actions: Actions = {
+  /** Couleurs des matières et rubriques affichées : un cookie, rien de scolaire. */
+  affichage: async ({ request, cookies, url, locals }) => {
+    requireStudent(locals)
+    cookies.set(COOKIE_AFFICHAGE, ecrireAffichage(affichageDepuis(await request.formData())), {
+      path: '/', httpOnly: true, sameSite: 'lax', secure: url.protocol === 'https:', maxAge: 365 * 24 * 60 * 60,
+    })
+    return { affichageEnregistre: true }
+  },
+
   /** Oublie cet appareil : plus de réouverture automatique. La session en cours continue. */
   oublierAppareil: async ({ locals, cookies }) => {
     const { id, record } = requireStudent(locals)
@@ -23,10 +34,14 @@ export const actions: Actions = {
 }
 
 export const load: PageServerLoad = async ({ locals }) => {
-  const { record, account } = requireStudent(locals)
+  const { id, record, account } = requireStudent(locals)
+  const { snapshot } = await loadSections(id, record, account, ['timetable', 'homework', 'grades'], { today: today() })
+  const matieres = [...new Set([...snapshot.grades, ...snapshot.homework, ...snapshot.lessons].map((entree) => entree.subject.trim()).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, 'fr'))
   const coffre = await etatCoffre(record)
 
   return {
+    matieres,
     coffre: { present: coffre.present, derniere: coffre.derniere, expireLe: coffre.expireLe },
     // Pourquoi la reconnexion automatique attend, dit comme sur la page de connexion.
     pause: coffre.pause ? messagePause(coffre.pause) : null,

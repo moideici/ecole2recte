@@ -7,11 +7,6 @@ async function sansDebordement(page: Page) {
   ), { message: 'La page ne doit pas défiler horizontalement' }).toBeLessThanOrEqual(1)
 }
 
-const rubriques: Record<string, string> = {
-  Documents: 'Mes données', Stockage: 'Mes données', 'Réglages': 'Mes données',
-  Manuels: 'Cahier', 'Travail à faire': 'Cahier', 'Mes notes': 'Notes',
-  'Emploi du temps': 'Vie', Carnet: 'Vie', Informations: 'Communication', Discussions: 'Communication',
-}
 
 async function naviguer(page: Page, nom: string) {
   if (page.viewportSize()!.width < 900) {
@@ -25,22 +20,23 @@ async function naviguer(page: Page, nom: string) {
     return
   }
   const menu = page.getByRole('navigation', { name: 'Sections', exact: true })
-  if (rubriques[nom]) await menu.getByRole('link', { name: new RegExp(`^${rubriques[nom]}`) }).first().hover()
-  await menu.getByRole('link', { name: nom, exact: true }).click()
+  const lien = menu.getByRole('link', { name: nom, exact: true })
+  if (!(await lien.isVisible())) await menu.getByRole('button', { name: 'Plus' }).hover()
+  await lien.click()
 }
 
 const sections = [
-  { nom: 'Accueil', chemin: '/', titre: "Page d'accueil", contenu: 'Travail à faire' },
+  { nom: 'Accueil', chemin: '/', titre: 'Salut Camille', contenu: 'Travail à faire' },
   { nom: 'Emploi du temps', chemin: '/emploi-du-temps', titre: 'Emploi du temps', contenu: 'Mathématiques' },
   { nom: 'Travail à faire', chemin: '/devoirs', titre: 'Travail à faire', contenu: 'Mathématiques' },
-  { nom: 'Mes notes', chemin: '/notes', titre: 'Mes notes', contenu: 'Moyenne générale' },
-  { nom: 'Discussions', chemin: '/messages', titre: 'Discussions', contenu: 'Justificatif d’absence attendu' },
-  { nom: 'Carnet', chemin: '/vie-scolaire', titre: 'Carnet de correspondance', contenu: 'Attitude exemplaire en cours.' },
+  { nom: 'Notes', chemin: '/notes', titre: 'Notes', contenu: 'Moyenne générale' },
+  { nom: 'Messages', chemin: '/messages', titre: 'Messages', contenu: 'Justificatif d’absence attendu' },
+  { nom: 'Vie scolaire', chemin: '/vie-scolaire', titre: 'Vie scolaire', contenu: 'Attitude exemplaire en cours.' },
   { nom: 'Documents', chemin: '/documents', titre: 'Documents', contenu: 'Règlement intérieur' },
-  { nom: 'Informations', chemin: '/actualites', titre: 'Actualités', contenu: 'Portes ouvertes du lycée' },
+  { nom: 'Actualités', chemin: '/actualites', titre: 'Actualités', contenu: 'Portes ouvertes du lycée' },
   { nom: 'Manuels', chemin: '/manuels', titre: 'Manuels numériques', contenu: 'Mathématiques 1re' },
   { nom: 'Stockage', chemin: '/cloud', titre: 'Espace de stockage', contenu: 'Exposé SES.odt' },
-  { nom: 'Réglages', chemin: '/reglages', titre: 'Réglages', contenu: 'Modules de l’établissement' },
+  { nom: 'Réglages', chemin: '/reglages', titre: 'Réglages', contenu: 'Couleurs des matières' },
 ]
 
 for (const apparence of ['clair', 'sombre'] as const) {
@@ -83,7 +79,9 @@ for (const apparence of ['clair', 'sombre'] as const) {
 
     for (const section of sections) {
       await test.step(section.nom, async () => {
-        await naviguer(page, section.nom)
+        // Manuels et Stockage sont cachés tant qu'on ne les demande pas : on y va par l'adresse.
+        if (['Manuels', 'Stockage'].includes(section.nom)) await page.goto(section.chemin)
+        else await naviguer(page, section.nom)
         await expect(page).toHaveURL(section.chemin)
         await expect(page.getByRole('main').getByRole('heading', {
           level: 1, name: section.titre, exact: true,

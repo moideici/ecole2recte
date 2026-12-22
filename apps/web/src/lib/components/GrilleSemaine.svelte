@@ -274,7 +274,7 @@
   .bloc:hover { filter: brightness(0.96); box-shadow: inset 0 0 0 1px var(--encre-matiere); }
   /* L’heure se lit dans la gouttière : elle reste dite aux lecteurs d’écran. */
   .bloc-heure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bloc-matiere { font-weight: 600; text-transform: uppercase; }
+  .bloc-matiere { font-weight: 700; }
   .bloc-mention { font-weight: 700; font-size: 0.77rem; text-transform: uppercase; }
 
   /* Un cours annulé reste affiché, barré : l'effacer ferait croire à un trou dans la journée. */

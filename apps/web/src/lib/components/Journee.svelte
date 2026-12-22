@@ -95,7 +95,7 @@
   .heures { display: flex; flex-direction: column; justify-content: space-between; width: 3.2rem; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
   .barre { width: 6px; flex: none; border-radius: 3px; background: var(--encre-matiere, var(--surface-3)); }
   .texte { display: flex; flex-direction: column; min-width: 0; }
-  .texte b { font-weight: 600; text-transform: uppercase; }
+  .texte b { font-weight: 700; }
   .texte strong { color: var(--erreur); font-weight: 600; }
   .pause { min-height: 44px; color: var(--encre-douce); align-items: stretch; }
   .ici .heures span:first-child { font-weight: 700; color: var(--accent-fort); }

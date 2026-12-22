@@ -53,7 +53,7 @@
 </script>
 
 <EnTete
-  titre="Discussions"
+  titre="Messages"
   soustitre={dossier !== 'received'
     ? MESSAGE_FOLDER_LABELS[dossier]
     : nonLus === 0

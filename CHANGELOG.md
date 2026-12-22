@@ -4,6 +4,16 @@ Toutes les évolutions notables de ce projet. Les versions suivent [SemVer](http
 
 ## [Non publié]
 
+### Ajouté
+- Une couleur par matière, réglable ; choix des rubriques du menu et du détail des notes.
+
+### Changé
+- Nouvelle interface : barre unique, cartes, police Plus Jakarta Sans, connexion refaite.
+- Cachés par défaut : Manuels, Stockage, détail des notes ; les tuiles et catégories vides aussi.
+
+### Corrigé
+- Le réglage « Taille du texte » agit enfin.
+
 ### Modifié
 - Apparence alignée sur l'application Android : jetons de couleur de ses cinq thèmes (Indigo par
   défaut) en clair, sombre et nouveau noir pur (OLED), dix couleurs de matière attribuées comme

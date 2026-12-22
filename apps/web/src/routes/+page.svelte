@@ -23,12 +23,27 @@
 
   const disponibles = $derived(widgetsDisponibles(data.profil?.modulesFermes ?? []))
   const actifs = $derived(data.disposition.map((id) => widget(id)).filter((entree) => entree !== undefined))
+  const VIDES: Record<string, () => boolean> = {
+    trous: () => data.trous.length === 0,
+    'a-faire': () => data.aFaire.length === 0,
+    evaluations: () => data.evaluations.length === 0,
+    'contenu-seance': () => data.seances.length === 0,
+    'dernieres-notes': () => data.derniers.length === 0,
+    appreciation: () => !data.periode?.appreciation,
+    absences: () => data.absences === 0,
+    messages: () => data.nonLus.length === 0,
+    actualites: () => data.actualites.length === 0,
+    documents: () => data.documents.length === 0,
+    manuels: () => data.manuels.length === 0,
+    stockage: () => data.fichiers.length === 0,
+  }
+  const visibles = $derived(data.disposition.filter((id) => !VIDES[id]?.()))
   const erreurs = $derived(Object.entries(data.erreurs).filter(([, valeur]) => valeur !== undefined))
 </script>
 
 <svelte:head><title>Accueil — ecole2recte</title></svelte:head>
 
-<EnTete titre="Page d'accueil" surtitre={longDate(data.jour)} soustitre={parent ? 'Vue parent' : ''}>
+<EnTete titre={`Salut ${data.profil?.nom?.split(' ')[0] ?? ''}`} surtitre={longDate(data.jour)} soustitre={parent ? 'Vue parent' : ''}>
   {#snippet actions()}
     <a class="pastille" href={ouvert ? '/' : '/?personnaliser=1'} aria-current={ouvert}>
       {ouvert ? 'Terminer' : 'Personnaliser'}
@@ -116,7 +131,7 @@
   une seule colonne — et l'ordre est exactement celui qu'on a choisi.
 -->
 <div class="mur">
-  {#each data.disposition as id (id)}
+  {#each visibles as id (id)}
     <div class="tuile" class:pleine={widget(id)?.taille === 'L'}>
       <Widget {id} {data} />
     </div>
@@ -187,12 +202,11 @@
   .proposition:hover { border-color: var(--accent); }
   .proposition:has(input:checked) { background: var(--accent-doux); border-color: var(--accent); color: var(--accent-fort); }
 
-  /* — le mur : trois colonnes de widgets sur fond gris très pâle */
-  .mur { column-gap: 24px; margin: 0 calc(-1 * var(--marge)) -24px; padding: 12px 24px 8px; background: var(--fond); min-height: 60vh; }
+  /* — le mur : des colonnes qui se remplissent d'elles-mêmes */
+  .mur { column-gap: 20px; }
   @media (min-width: 760px) { .mur { columns: 2; } }
   @media (min-width: 1240px) { .mur { columns: 3; } }
-  @media (max-width: 500px) { .mur { padding: 12px 0 8px; } }
-  .tuile { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; padding-top: 12px; margin-bottom: 12px; }
+  .tuile { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; padding-bottom: 20px; }
   /* Une tuile pleine largeur coupe les colonnes : c'est ce qu'on lui demande. */
   .tuile.pleine { column-span: all; }
 </style>

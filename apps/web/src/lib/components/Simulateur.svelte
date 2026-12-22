@@ -190,6 +190,6 @@
     gap: 6px;
   }
   .resultat p { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; }
-  .matiere strong { color: var(--encre-matiere); }
+  .matiere strong { border-bottom: 3px solid var(--encre-matiere); }
   .generale-ligne { margin-top: 4px !important; padding-top: 8px; border-top: 1px solid rgba(127, 127, 127, 0.25); }
 </style>

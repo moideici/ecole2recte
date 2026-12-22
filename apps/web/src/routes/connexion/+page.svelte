@@ -14,14 +14,11 @@
 
 <svelte:head><title>Connexion — ecole2recte</title></svelte:head>
 
-<header class="bandeau">
-  <h1>ecole2recte</h1>
-</header>
-
 <div class="fond">
 <div class="boite">
-<p class="espace-titre">Espace Élèves, Parents et Professeurs</p>
-<Lapin taille={66} corps="var(--accent)" trait="var(--surface)" />
+<span class="logo"><Lapin taille={44} corps="#ffffff" trait="var(--accent-plein)" /></span>
+<h1>ecole2recte</h1>
+<p class="espace-titre">Ton ÉcoleDirecte, en mieux.</p>
 
 {#if data.expiree && !form}
   <p class="erreur" role="alert" style="margin-top:18px">
@@ -144,20 +141,13 @@
 </div>
 </div>
 
-<footer class="pied">
-  <span>Client ÉcoleDirecte libre</span>
-  <span class="pied-marque"><Lapin taille={24} corps="#ffffff" trait="var(--chrome-menu)" /> ecole2recte</span>
-</footer>
-
 <style>
-  .bandeau { display: grid; place-items: center; min-height: 47px; background: var(--surface); }
-  .bandeau h1 { font-size: 1.54rem; text-transform: uppercase; color: var(--encre-douce); }
-  .fond { display: grid; justify-content: center; align-content: center; min-height: calc(100vh - 107px); padding: 24px 12px; background: var(--accent-plein); }
-  .boite { width: min(370px, calc(100vw - 24px)); padding: 16px 28px 28px; text-align: center; background: var(--surface); color: var(--encre); border-radius: var(--rayon); box-shadow: 0 0 14px rgb(0 0 0 / 25%); }
-  .espace-titre { font-weight: 600; font-size: 1.08rem; margin-bottom: 12px; }
+  .fond { display: grid; place-items: center; min-height: 100vh; padding: 24px 12px; background: radial-gradient(120% 90% at 15% 0%, var(--accent-plein), var(--nuit) 70%); }
+  .boite { width: min(400px, 100%); padding: 32px 32px 28px; text-align: center; background: var(--surface); color: var(--encre); border-radius: 26px; box-shadow: 0 30px 70px -20px rgb(0 0 0 / 55%); }
+  .logo { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--accent-plein); }
+  h1 { margin-top: 14px; font-size: 1.7rem; font-weight: 800; }
+  .espace-titre { color: var(--encre-douce); }
   .boite :global(form), .boite .erreur { text-align: left; }
-  .pied { display: flex; flex-wrap: wrap; align-items: center; min-height: 60px; padding: 8px 16px; background: var(--chrome-menu); color: #ffffff; font-size: 0.85rem; }
-  .pied-marque { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto; font-size: 1.38rem; font-weight: 700; }
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { padding: 0; }
   .choix {

@@ -15,7 +15,7 @@
 
 <EnTete
   surtitre={longDate(data.jour)}
-  titre="Page d'accueil"
+  titre={`Bonjour ${data.prenom}`}
   soustitre={coursDuJour === 0 ? 'Pas de cours aujourd’hui' : `${coursDuJour} cours aujourd’hui`}
 />
 

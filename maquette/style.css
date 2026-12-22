@@ -1,8 +1,8 @@
 /* Maquette : cotes et structure de l'Espace Élèves de référence, en bleu, avec le lapin. */
-@font-face{font-family:Montserrat;font-weight:400;src:url(../apps/web/static/fonts/montserrat-400.woff2) format('woff2')}
-@font-face{font-family:Montserrat;font-weight:500;src:url(../apps/web/static/fonts/montserrat-500.woff2) format('woff2')}
-@font-face{font-family:Montserrat;font-weight:600;src:url(../apps/web/static/fonts/montserrat-600.woff2) format('woff2')}
-@font-face{font-family:Montserrat;font-weight:700;src:url(../apps/web/static/fonts/montserrat-700.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:400;src:url(fonts/montserrat-400.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:500;src:url(fonts/montserrat-500.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:600;src:url(fonts/montserrat-600.woff2) format('woff2')}
+@font-face{font-family:Montserrat;font-weight:700;src:url(fonts/montserrat-700.woff2) format('woff2')}
 :root{--bleu:#0d6bc2;--bleu-fonce:#0a4b8a;--bleu-nuit:#083461;--bleu-vif:#aad3f7;--bleu-clair:#d3e8fc;--bleu-pale:#eef6fe;--gris:#4b4b4b;--gris-2:#d9dbdc;--gris-3:#ededed}
 *{box-sizing:border-box}body{margin:0;font:400 13px/1.2 Montserrat,sans-serif;color:#000;background:#fff;height:100vh;display:flex;flex-direction:column}
 ul{list-style:none;margin:0;padding:0}a{color:inherit;text-decoration:none}svg{fill:currentColor;flex:none}

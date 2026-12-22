@@ -19,15 +19,13 @@
 </header>
 
 <style>
-  .entete {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 30px;
-    margin: 0 calc(-1 * var(--marge)) 0; padding: 2px 4px; background: var(--chrome-titre);
-  }
-  h1 { font-size: 1rem; color: var(--chrome-titre-encre); }
-  p { font-size: 0.77rem; color: var(--encre); }
+  .entete { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; padding: 24px 0 18px; }
+  h1 { font-size: 1.75rem; font-weight: 800; }
+  p { font-size: 0.88rem; font-weight: 500; color: var(--encre-douce); }
   .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
-  /* Sur téléphone le bandeau bleu porte déjà le titre : celui-ci ne reste que pour les lecteurs d'écran. */
-  @media (max-width: 899px) {
+  /* Sur téléphone le bandeau porte déjà le titre : celui-ci ne reste que pour les lecteurs d'écran. */
+  @media (max-width: 999px) {
+    .entete { padding: 14px 0 12px; }
     h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
 </style>

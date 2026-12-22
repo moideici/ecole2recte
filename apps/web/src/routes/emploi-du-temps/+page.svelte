@@ -23,15 +23,6 @@
 
   let { data }: { data: PageData } = $props()
 
-  /** Les 52 semaines de l'année scolaire, à partir de celle du 1er septembre. */
-  const annee = $derived.by(() => {
-    const [a, m] = data.selection.split('-').map(Number) as [number, number]
-    const premier = `${m >= 8 ? a : a - 1}-09-01`
-    const rang = (new Date(`${premier}T00:00:00Z`).getUTCDay() + 6) % 7
-    const lundi = addDays(premier, -rang)
-    return Array.from({ length: 52 }, (_, index) => addDays(lundi, index * 7))
-  })
-
   const actuel = $derived(currentLesson(data.duJour, data.maintenant))
   const minutesDuJour = $derived(
     data.duJour
@@ -74,13 +65,6 @@
   {/snippet}
 </EnTete>
 
-<nav class="semaines" aria-label="Semaines de l'année">
-  {#each annee as lundi, index (lundi)}
-    <a href={lien(lundi)} data-sveltekit-preload-data="off" aria-label={`Semaine du ${shortDate(lundi)}`} aria-current={lundi === data.debutSemaine}>{index + 1}</a>
-  {/each}
-</nav>
-
-
 <div class="rangee barre">
   <!-- Les flèches suivent la vue : en vue « Jour » elles avancent d'un jour d'école, seul
        équivalent au balayage horizontal pour qui navigue au clavier ou au lecteur d'écran. -->
@@ -102,7 +86,7 @@
 {#if data.vue === 'semaine'}
   <section class="panneau">
     <GrilleSemaine
-      jours={data.semaine}
+      jours={data.semaine.filter((entree, rang) => rang < 5 || entree.lecons.length > 0)}
       debut={data.grille.debut}
       fin={data.grille.fin}
       aujourdhui={data.jour}
@@ -144,10 +128,6 @@
 
 <style>
   .maintenant { border-top: 2px solid var(--erreur); color: var(--erreur); font-size: 0.85rem; }
-  .semaines { display: flex; overflow-x: auto; margin: 8px 0; border-bottom: 1px solid var(--encre-douce); }
-  .semaines a { flex: 1 0 22px; min-width: 22px; min-height: 24px; display: grid; place-items: center; background: var(--surface-2); border-right: 1px solid var(--encre-douce); color: var(--encre); font-size: 0.85rem; }
-  .semaines a:nth-child(even) { background: var(--bordure); }
-  .semaines a[aria-current='true'] { background: var(--accent-doux); font-weight: 700; }
   .sans-marge { border-bottom: 0; margin-bottom: 0; }
   .barre { flex-wrap: wrap; margin-bottom: 14px; }
   .titre-jour { margin-bottom: 4px; }

@@ -31,8 +31,6 @@ const paires = [
   ['bandeau-encre', 'bandeau'], ['bandeau-encre-douce', 'bandeau'],
   ['rail-encre', 'rail'], ['rail-encre-douce', 'rail'],
   ...['succes', 'alerte', 'erreur'].map((statut) => [statut, `${statut}-doux`]),
-  // Les dix couleurs de matière de l'application : le texte se lit sur son aplat comme sur la surface.
-  ...Array.from({ length: 10 }, (_, rang) => [[`matiere-${rang}-encre`, `matiere-${rang}-fond`], [`matiere-${rang}-encre`, 'surface']]).flat(),
 ]
 
 describe('Palettes : texte normal WCAG AA', () => {

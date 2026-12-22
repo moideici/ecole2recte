@@ -1,19 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { couleurMatiere, rangMatiere } from './matiereCouleur.js'
+import { NUANCIER, cleMatiere, couleurDefaut, couleurMatiere } from './matiereCouleur.js'
 
 describe('couleur de matière', () => {
-  it('attribue le rang de l’application : String.hashCode du nom en minuscules, modulo 10', () => {
-    // "maths".hashCode() = 103 668 331 en Java : rang 1.
-    expect(rangMatiere('maths')).toBe(1)
-    expect(rangMatiere('MATHS')).toBe(rangMatiere(' maths '))
+  it('nomme une variable sans accent ni espace', () => {
+    expect(cleMatiere(' Histoire-Géographie ')).toBe('histoire-geographie')
+    expect(cleMatiere('a;}<script>')).toBe('a-script')
+    expect(cleMatiere('')).toBe('autre')
   })
 
-  it('reste dans les dix couleurs et renvoie les deux jetons du mode', () => {
-    for (const nom of ['Mathématiques', 'Français', 'Anglais LV1', '', undefined]) {
-      const rang = rangMatiere(nom)
-      expect(rang).toBeGreaterThanOrEqual(0)
-      expect(rang).toBeLessThan(10)
-      expect(couleurMatiere(nom)).toEqual({ fond: `var(--matiere-${rang}-fond)`, encre: `var(--matiere-${rang}-encre)` })
-    }
+  it('donne des couleurs distinctes aux matières courantes', () => {
+    const noms = ['Mathématiques', 'Français', 'Histoire-Géographie', 'Anglais LV1', 'Physique-Chimie', 'SVT', 'EPS', 'Sciences Économiques et Sociales']
+    expect(new Set(noms.map(couleurDefaut)).size).toBe(noms.length)
+    expect(NUANCIER).toContain(couleurDefaut('Option inconnue'))
+  })
+
+  it('laisse le choix de la personne passer devant la couleur par défaut', () => {
+    expect(couleurMatiere('SVT').encre).toBe(`var(--m-svt, ${couleurDefaut('SVT')})`)
   })
 })

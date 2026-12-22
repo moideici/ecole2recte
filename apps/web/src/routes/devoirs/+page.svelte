@@ -83,12 +83,6 @@
     {#if controle}
       <p class="prochain">Prochain contrôle {controle.jours === 0 ? "aujourd'hui" : controle.jours === 1 ? 'demain' : `dans ${controle.jours} jours`} · {controle.item.subject}</p>
     {/if}
-    {#if !data.cochable}
-      <p class="discret">
-        L’état « fait » est celui d’ÉcoleDirecte : il se modifie depuis le compte de l’élève,
-        quand l’écriture a été ouverte.
-      </p>
-    {/if}
 
     {#each Object.entries(parJour) as [date, devoirs] (date)}
       <section class:passe={date < data.jour}>
@@ -146,7 +140,7 @@
   .matieres { align-self: stretch; display: flex; flex-direction: column; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); padding-right: 8px; }
   .matieres button { display: flex; align-items: center; gap: 10px; min-height: 33px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--bordure); background: none; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; }
   .matieres button[aria-pressed='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
-  .nom { flex: 1; min-width: 0; text-transform: uppercase; }
+  .nom { flex: 1; min-width: 0; }
   em { font-style: normal; }
   .trait { width: 4px; align-self: stretch; min-height: 16px; border-radius: 2px; background: var(--encre-matiere); flex: none; }
   .fil { padding-top: 8px; min-width: 0; display: grid; gap: 24px; align-content: start; }
@@ -159,7 +153,6 @@
   .devoir:last-child { border-bottom: 0; }
   .tete { display: flex; gap: 8px; align-items: stretch; }
   .tete > div { flex: 1; min-width: 0; }
-  h3 { text-transform: uppercase; }
   .donne { color: var(--encre-douce); }
   .etat { display: inline-block; align-self: start; padding: 4px 8px; border: 0; border-radius: 0; background: #c7e7fc; color: #004b7b; font: inherit; font-size: 0.85rem; }
   button.etat { cursor: pointer; min-height: 24px; }

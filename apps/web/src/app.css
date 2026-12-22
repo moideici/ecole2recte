@@ -1,19 +1,16 @@
 @import './palettes.css';
 
 /*
- * Le système visuel : celui d'un logiciel de vie scolaire, en bleu et au lapin. Bandeau blanc,
- * menu gris à sous-menus, barre de titre, barre de filtres, widgets blancs au titre centré,
- * pied de page sombre. La structure est décrite dans `maquette/`.
+ * Le système visuel : une barre bleu nuit, un fond très clair, des cartes blanches arrondies aux
+ * ombres douces, et le lapin. `maquette/` garde la toute première étude de disposition.
  *
  * Les couleurs viennent de palettes.css : --fond et --surface[-2/-3] portent les fonds,
  * --encre[-douce] le texte, --accent[-fort|-doux|-plein] le bleu (ou la palette choisie),
- * --chrome-* les bandeaux. Contrastes AA tenus et vérifiés par les tests.
+ * --nuit la barre du haut. Contrastes AA tenus et vérifiés par les tests.
  */
 
-@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url('/fonts/montserrat-400.woff2') format('woff2'); }
-@font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url('/fonts/montserrat-500.woff2') format('woff2'); }
-@font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url('/fonts/montserrat-600.woff2') format('woff2'); }
-@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url('/fonts/montserrat-700.woff2') format('woff2'); }
+@font-face { font-family: Jakarta; font-weight: 200 800; font-display: swap; src: url('/fonts/jakarta.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: Jakarta; font-weight: 200 800; font-display: swap; src: url('/fonts/jakarta-ext.woff2') format('woff2'); unicode-range: U+0100-024F, U+1E00-1EFF; }
 
 :root {
   color-scheme: light dark;
@@ -35,30 +32,21 @@
   --lapin-trait: var(--surface);
   --lien: var(--accent-fort);
 
-  /* Les dix couleurs de matière de l'application : aplat à 18 %, texte rendu lisible (AA). */
-  --matiere-0-fond: #e7e7fb; --matiere-0-encre: #595aae;
-  --matiere-1-fond: #e3effb; --matiere-1-encre: #406b97;
-  --matiere-2-fond: #fceee4; --matiere-2-encre: #8f613f;
-  --matiere-3-fond: #e2f3eb; --matiere-3-encre: #377157;
-  --matiere-4-fond: #f9e7eb; --matiere-4-encre: #9c5564;
-  --matiere-5-fond: #ede7f8; --matiere-5-encre: #745ca2;
-  --matiere-6-fond: #dcf2f1; --matiere-6-encre: #287673;
-  --matiere-7-fond: #f8f2de; --matiere-7-encre: #826c2c;
-  --matiere-8-fond: #eaeef2; --matiere-8-encre: #596875;
-  --matiere-9-fond: #f8e9e1; --matiere-9-encre: #975b3f;
 
-  --rayon: 7px;
-  --carte-espace: 18px;
-  --rayon-petit: 4px;
-  --rayon-bouton: 28px;
-  --rayon-grand: 7px;
-  --rayon-vedette: 7px;
-  --marge: 8px;
-  --ombre: 0.5px 0.5px 2px 2px rgb(148 148 148 / 10%);
-  --chrome-menu: #4b4b4b; --chrome-titre: #d9dbdc; --chrome-barre: #ededed; --chrome-titre-encre: var(--accent-fort);
+  --rayon: 16px;
+  --carte-espace: 20px;
+  --rayon-petit: 10px;
+  --rayon-bouton: 12px;
+  --rayon-grand: 16px;
+  --rayon-vedette: 16px;
+  --page: 1240px;
+  --marge: 16px;
+  --ombre: 0 1px 2px rgb(15 30 61 / 5%), 0 8px 24px -12px rgb(15 30 61 / 16%);
+  --nuit: color-mix(in srgb, var(--accent-plein) 30%, #08122b);
+  --trait: color-mix(in srgb, var(--encre) 9%, transparent);
   --ombre-haute: 0 4px 12px rgb(16 24 40 / 10%), 0 12px 32px rgb(16 24 40 / 8%);
 
-  --police: Montserrat, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --police: Jakarta, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -68,18 +56,7 @@
     --accent-doux: var(--pn-accent-doux); --accent-encre: var(--pn-accent-encre); --accent: var(--pn-accent); --accent-fort: var(--pn-accent-fort);
     --accent-plein: var(--pn-accent-plein); --inverse: var(--pn-inverse); --succes-doux: var(--pn-succes-doux); --succes: var(--pn-succes);
     --erreur-doux: var(--pn-erreur-doux); --erreur: var(--pn-erreur); --alerte-doux: var(--pn-alerte-doux); --alerte: var(--pn-alerte);
-    --matiere-0-fond: #31374f; --matiere-0-encre: #9a9cf5;
-    --matiere-1-fond: #2d3d4e; --matiere-1-encre: #82bdf0;
-    --matiere-2-fond: #413c3c; --matiere-2-encre: #f3b98c;
-    --matiere-3-fond: #2c4142; --matiere-3-encre: #7fd3ad;
-    --matiere-4-fond: #413742; --matiere-4-encre: #f09bac;
-    --matiere-5-fond: #37384e; --matiere-5-encre: #b9a0ec;
-    --matiere-6-fond: #294149; --matiere-6-encre: #6fd3cf;
-    --matiere-7-fond: #3f4039; --matiere-7-encre: #e8cb78;
-    --matiere-8-fond: #343d49; --matiere-8-encre: #adbfd0;
-    --matiere-9-fond: #40383a; --matiere-9-encre: #eba37f;
     --ombre-haute: 0 4px 12px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 35%);
-    --chrome-menu: #383838; --chrome-titre: #303030; --chrome-barre: #2a2a2a;
   }
 }
 
@@ -89,18 +66,7 @@
   --accent-doux: var(--pn-accent-doux); --accent-encre: var(--pn-accent-encre); --accent: var(--pn-accent); --accent-fort: var(--pn-accent-fort);
   --accent-plein: var(--pn-accent-plein); --inverse: var(--pn-inverse); --succes-doux: var(--pn-succes-doux); --succes: var(--pn-succes);
   --erreur-doux: var(--pn-erreur-doux); --erreur: var(--pn-erreur); --alerte-doux: var(--pn-alerte-doux); --alerte: var(--pn-alerte);
-  --matiere-0-fond: #31374f; --matiere-0-encre: #9a9cf5;
-  --matiere-1-fond: #2d3d4e; --matiere-1-encre: #82bdf0;
-  --matiere-2-fond: #413c3c; --matiere-2-encre: #f3b98c;
-  --matiere-3-fond: #2c4142; --matiere-3-encre: #7fd3ad;
-  --matiere-4-fond: #413742; --matiere-4-encre: #f09bac;
-  --matiere-5-fond: #37384e; --matiere-5-encre: #b9a0ec;
-  --matiere-6-fond: #294149; --matiere-6-encre: #6fd3cf;
-  --matiere-7-fond: #3f4039; --matiere-7-encre: #e8cb78;
-  --matiere-8-fond: #343d49; --matiere-8-encre: #adbfd0;
-  --matiere-9-fond: #40383a; --matiere-9-encre: #eba37f;
   --ombre-haute: 0 4px 12px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 35%);
-  --chrome-menu: #383838; --chrome-titre: #303030; --chrome-barre: #2a2a2a;
 }
 
 /* Noir pur (écrans OLED), comme le mode « Noir » de l'application. */
@@ -110,29 +76,18 @@
   --accent-doux: var(--pnoir-accent-doux); --accent-encre: var(--pnoir-accent-encre); --accent: var(--pnoir-accent); --accent-fort: var(--pnoir-accent-fort);
   --accent-plein: var(--pnoir-accent-plein); --inverse: var(--pnoir-inverse); --succes-doux: var(--pnoir-succes-doux); --succes: var(--pnoir-succes);
   --erreur-doux: var(--pnoir-erreur-doux); --erreur: var(--pnoir-erreur); --alerte-doux: var(--pnoir-alerte-doux); --alerte: var(--pnoir-alerte);
-  --matiere-0-fond: #25273b; --matiere-0-encre: #9a9cf5;
-  --matiere-1-fond: #202d3a; --matiere-1-encre: #82bdf0;
-  --matiere-2-fond: #352c28; --matiere-2-encre: #f3b98c;
-  --matiere-3-fond: #20312e; --matiere-3-encre: #7fd3ad;
-  --matiere-4-fond: #34272e; --matiere-4-encre: #f09bac;
-  --matiere-5-fond: #2a2739; --matiere-5-encre: #b9a0ec;
-  --matiere-6-fond: #1d3134; --matiere-6-encre: #6fd3cf;
-  --matiere-7-fond: #332f24; --matiere-7-encre: #e8cb78;
-  --matiere-8-fond: #282d34; --matiere-8-encre: #adbfd0;
-  --matiere-9-fond: #332826; --matiere-9-encre: #eba37f;
   --ombre-haute: 0 4px 12px rgb(0 0 0 / 60%), 0 12px 32px rgb(0 0 0 / 45%);
-  --chrome-menu: #262626; --chrome-titre: #1c1c1c; --chrome-barre: #141414;
 }
 
 * { box-sizing: border-box; }
-body { font-size: 1rem; }
+body { font-size: 1rem; line-height: 1.45; -webkit-font-smoothing: antialiased; }
 
-html { font-size: calc(var(--taille-texte, 100%) * 0.8125); }
+html { font-size: calc(var(--taille-texte, 100%) * 0.875); }
 
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--surface);
+  background: var(--fond);
   color: var(--encre);
   font-family: var(--police);
   line-height: 1.3;
@@ -140,7 +95,7 @@ html, body {
 }
 
 /* Les titres de l'application : 28 pour une page, 18 pour une section, toujours en gras. */
-h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 600; }
+h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.015em; }
 h1 { font-size: 1.4rem; }
 h2 { font-size: 1.08rem; }
 h3 { font-size: 1rem; }
@@ -160,7 +115,7 @@ a { color: var(--lien); }
 /* La carte de liste de l'application (ListCard) : pleine, sans bordure ni ombre, 15 px. */
 .carte {
   background: var(--surface);
-  border: 0;
+  border: 1px solid var(--trait);
   border-radius: var(--rayon);
   box-shadow: var(--ombre);
   padding: var(--carte-espace);
@@ -178,26 +133,18 @@ a.carte, button.carte {
 
 a.carte:hover, button.carte:hover { background: var(--surface-2); }
 
-/*
- * Le panneau : un widget. Carte blanche, ombre fine, titre centré en bleu ; son lien
- * « Tout voir » déborde en pastille sur le coin haut droit.
- */
-.panneau { position: relative; background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre); }
-.panneau > .tete-panneau { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 18px var(--carte-espace) 8px; }
-.panneau > .tete-panneau h2 { font-size: 1.08rem; color: var(--accent-fort); text-align: center; }
-.panneau > .tete-panneau .espace { display: none; }
-.panneau > .tete-panneau > a.discret {
-  position: absolute; top: -12px; right: 9px; display: inline-flex; align-items: center; gap: 5px; min-height: 24px;
-  padding: 0 10px; border: 1px solid var(--accent-doux); border-radius: 16px; background: var(--surface);
-  color: var(--encre); font-size: 0.85rem; font-weight: 500; text-decoration: none;
-}
-.panneau > .tete-panneau > a.discret::after { content: '↗'; color: var(--accent-fort); }
+/* Le panneau : une carte, son titre à gauche et son lien à droite. */
+.panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; }
+.panneau > .tete-panneau { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 18px var(--carte-espace) 8px; }
+.panneau > .tete-panneau h2 { font-size: 1.08rem; }
+.panneau > .tete-panneau > a.discret { margin-left: auto; color: var(--accent-fort); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
+.panneau > .tete-panneau > a.discret::after { content: ' →'; }
 
-.panneau.vedette { background: var(--accent-plein); color: #ffffff; }
+.panneau.vedette { background: linear-gradient(135deg, var(--accent-plein), var(--nuit)); color: #ffffff; }
 .panneau.vedette > .tete-panneau h2, .panneau.vedette .discret { color: rgb(255 255 255 / 90%); }
 
 .panneau > .corps-panneau { padding: var(--carte-espace); }
-.panneau > .corps-panneau.serre { padding: 0 0 6px; }
+.panneau > .corps-panneau.serre { padding: 0 0 8px; }
 
 .pile { display: flex; flex-direction: column; gap: 10px; }
 .rangee { display: flex; align-items: center; gap: 10px; }
@@ -209,45 +156,44 @@ a.carte:hover, button.carte:hover { background: var(--surface-2); }
 /* ————————————————————————————————————————————————— commandes */
 
 .bouton {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; padding: 0 17px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 0 18px;
   border-radius: var(--rayon-bouton); border: 0; background: var(--accent-doux); color: var(--accent-fort);
-  font: inherit; font-size: 1.08rem; font-weight: 600; cursor: pointer; text-decoration: none;
+  font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; transition: transform 0.12s, filter 0.12s;
 }
-.bouton:hover { filter: brightness(0.95); }
+.bouton:hover { filter: brightness(0.96); transform: translateY(-1px); }
 .bouton[disabled] { opacity: 0.55; cursor: not-allowed; }
 .bouton.primaire { background: var(--accent); color: var(--accent-encre); }
 .bouton.discret-bouton { background: transparent; color: var(--encre-douce); }
 
-/* La petite commande à contour : « Voir le cours », « Actualiser ». */
 .pastille {
-  display: inline-flex; align-items: center; min-height: 24px; padding: 0 12px; border-radius: 12px;
-  border: 1px solid var(--accent); background: var(--surface); color: var(--encre); font: inherit;
-  font-size: 0.85rem; cursor: pointer; white-space: nowrap; text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--trait); background: var(--surface); color: var(--encre); font: inherit;
+  font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background 0.12s;
 }
 .pastille:hover { background: var(--accent-doux); }
-.pastille[aria-pressed='true'], .pastille[aria-current='true'] { background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface); }
+.pastille[aria-pressed='true'], .pastille[aria-current='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
 
-/* Les segments d'une barre de filtres : contour, puis aplat une fois choisis. */
-.onglets { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
+/* Les filtres d'une page : un sélecteur segmenté, l'onglet choisi en relief. */
+.onglets { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: thin; }
 .onglets > * {
-  appearance: none; display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border: 1px solid var(--accent);
-  border-radius: 3.5px; background: var(--surface); color: var(--accent-fort); font: inherit; font-size: 0.85rem;
-  font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none;
+  appearance: none; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border: 0;
+  border-radius: 10px; background: transparent; color: var(--encre-douce); font: inherit; font-size: 0.85rem;
+  font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none;
 }
+.onglets > *:hover { background: var(--accent-doux); color: var(--accent-fort); }
 .onglets > [aria-pressed='true'], .onglets > [aria-current='true'], .onglets > [aria-current='page'] {
-  background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface);
+  background: var(--surface); color: var(--accent-fort); box-shadow: var(--ombre);
 }
-/* Juste sous la barre de titre, les filtres forment la troisième barre, de bord à bord. */
-main > .onglets { min-height: 34px; margin: 0 calc(-1 * var(--marge)) 8px; padding: 4px; background: var(--chrome-barre); }
+main > .onglets { margin: 0 0 16px; }
 
 .champ {
-  width: 100%; min-height: 26px; padding: 2px 8px; border-radius: 3.5px; border: 1px solid var(--accent);
+  width: 100%; min-height: 40px; padding: 6px 12px; border-radius: var(--rayon-bouton); border: 1px solid var(--trait);
   background: var(--surface); color: var(--encre); font: inherit;
 }
-.champ:focus { outline: 2px solid var(--accent-fort); outline-offset: -1px; }
+.champ:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
 @media (max-width: 700px) { .champ { font-size: 16px; } }
 
-.erreur { border: 0; background: var(--erreur-doux); color: var(--erreur); border-radius: var(--rayon); padding: 10px 14px; }
+.erreur { border: 0; background: var(--erreur-doux); color: var(--erreur); border-radius: var(--rayon-bouton); padding: 12px 16px; }
 
 /* Une liste horizontale qui déborde doit défiler seule, jamais la page. */
 .defilement {
@@ -278,8 +224,7 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 /* Une matière, une couleur — comme sur Pronote. `couleurMatiere()` fournit les deux jetons. */
 .etiquette-matiere {
   display: inline-block;
-  font-weight: 600;
-  text-transform: uppercase;
+  font-weight: 700;
   color: var(--encre);
   max-width: 100%;
   overflow: hidden;
@@ -346,9 +291,3 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 /* Verrouillage : tout sauf l'écran du verrou est masqué, y compris pour les lecteurs d'écran. */
 :root[data-verrou] body > div > :not(.verrou) { visibility: hidden; }
 
-/* Le pied de page reste en bas, même sur une page courte. */
-body > div > main { display: block; }
-body { min-height: 100vh; }
-body > div[style] { display: flex !important; flex-direction: column; min-height: 100vh; }
-/* Un bloc posé juste sous la barre de titre ne la touche pas. */
-.entete + :not(.onglets, .mur, .volets, .semaines, style) { margin-top: 12px; }

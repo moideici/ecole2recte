@@ -1,4 +1,5 @@
 import type { LayoutServerLoad } from './$types'
+import { COOKIE_AFFICHAGE, lireAffichage } from '$lib/affichage.js'
 import { activeAccount } from '$lib/server/session.js'
 import { enabledWriteFeatures, writePolicy } from '$lib/server/write-policy.js'
 import { accountRole, displayName, initials, isStudent, viewedByFamily } from '@ecole2recte/protocol'
@@ -9,7 +10,7 @@ import { accountRole, displayName, initials, isStudent, viewedByFamily } from '@
  *
  * Rien de secret ne descend : ni jeton, ni cookie, ni identifiant ÉcoleDirecte du titulaire.
  */
-export const load: LayoutServerLoad = ({ locals, url }) => {
+export const load: LayoutServerLoad = ({ locals, url, cookies }) => {
   const record = locals.session
   const account = record ? activeAccount(record) : null
 
@@ -41,6 +42,7 @@ export const load: LayoutServerLoad = ({ locals, url }) => {
         initiales: initials(entry),
         classe: entry.className,
       })) ?? [],
+    affichage: lireAffichage(cookies.get(COOKIE_AFFICHAGE)),
     ecriture: { police: writePolicy(), fonctions: enabledWriteFeatures() },
   }
 }

@@ -42,7 +42,7 @@
 <svelte:head><title>Vie scolaire — ecole2recte</title></svelte:head>
 
 <EnTete
-  titre="Carnet de correspondance"
+  titre="Vie scolaire"
   soustitre={`${data.compteurs.absences} absence${data.compteurs.absences > 1 ? 's' : ''} · ${data.compteurs.retards} retard${data.compteurs.retards > 1 ? 's' : ''}`}
 >
   {#snippet actions()}<Actualiser />{/snippet}
@@ -56,7 +56,7 @@
 
 <div class="volets">
 <div class="categories" role="group" aria-label="Filtre">
-  {#each FILTRES as [valeur, libelle] (valeur)}
+  {#each FILTRES.filter(([valeur]) => valeur === 'tout' || data.evenements.some((entry) => entry.kind === valeur)) as [valeur, libelle] (valeur)}
     <button aria-pressed={filtre === valeur} onclick={() => (filtre = valeur)}>
       <span>{libelle}</span>
       <em>{valeur === 'tout' ? data.evenements.length : data.evenements.filter((entry) => entry.kind === valeur).length}</em>
@@ -102,15 +102,14 @@
 </div>
 
 <style>
-  .volets { display: grid; grid-template-columns: 345px minmax(0, 785px); gap: 16px; }
-  .categories { display: flex; flex-direction: column; padding: 8px 8px 0 0; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); min-height: 60vh; }
-  .categories button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--bordure); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
-  .categories button[aria-pressed='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
+  .volets { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .categories { display: flex; flex-direction: column; gap: 4px; }
+  .categories button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .categories button[aria-pressed='true'] { background: var(--surface); color: var(--accent-fort); box-shadow: var(--ombre); }
   em { font-style: normal; }
-  .fiches .panneau { box-shadow: none; }
   @media (max-width: 800px) {
     .volets { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .categories { flex-direction: row; overflow-x: auto; min-height: 0; box-shadow: none; padding: 8px 0; }
+    .categories { flex-direction: row; overflow-x: auto; padding-bottom: 12px; }
     .categories button { flex: none; }
   }
   .evenement {

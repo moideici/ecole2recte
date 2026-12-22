@@ -500,22 +500,18 @@ puis un geste après ce délai ; répéter en clair et sombre. Cette revue navig
 
 ## Préférences visuelles
 
-L’interface suit la disposition d’un logiciel de vie scolaire, en bleu et au lapin : bandeau
-d’identité, menu gris à sous-menus, barre de titre, widgets, pied de page. La maquette statique
-est dans [`maquette/`](maquette/index.html). Sur téléphone, un bandeau bleu porte l’avatar (compte),
-l’accueil et un tiroir qui donne accès aux mêmes URL.
+Une barre bleu nuit, un fond clair, des cartes arrondies, la police Plus Jakarta Sans (OFL, servie
+localement) et le lapin. Sur téléphone, un bandeau porte l’avatar (compte), l’accueil et un tiroir.
 
-L’emploi du temps affiche les matières avec les couleurs du thème, les annulations barrées,
-les pauses nommées et les séances identiques contiguës fusionnées. La semaine devient une
-suite de journées sous 700 px ; sur ordinateur elle conserve la grille horaire et son trait
-« maintenant ». Les anciennes salle et heure sont barrées si elles sont explicitement
-fournies (`previousRoom`, `previousStart`) ; aucune modification n’est déduite d’un historique.
-La démo inclut un déplacement, une annulation et deux créneaux à fusionner.
+Dans les réglages :
 
-Vérification visuelle à effectuer en démo : à 390 px, ouvrir « Plus », le menu du compte et
-les vues jour/semaine sans débordement ; à 1440 px, contrôler les groupes du rail, l’état
-actif et les cours de la grille. Répéter en clair/sombre et dans l’espace professeur ;
-tester le choix d’enfant sur un compte parent. Cette vérification nécessite un navigateur.
+- **une couleur par matière**, choisie dans un nuancier ou librement ;
+- **les rubriques du menu** à afficher (Manuels et Stockage sont cachés au départ) ;
+- **le détail des notes** (classe, écart, minimum, maximum), caché au départ.
+
+Ces choix restent dans un cookie de l’appareil. Une tuile d’accueil sans rien à montrer, une
+catégorie de vie scolaire vide et un samedi sans cours ne sont pas affichés.
+`maquette/` garde la toute première étude de disposition.
 
 Dans Réglages, cinq thèmes (Bleu par défaut, Océan, Forêt, Coucher de soleil, Ardoise)
 sont proposés avec apparence claire, sombre ou système et quatre tailles de texte.

@@ -1,5 +1,6 @@
 <script lang="ts">
   import EnTete from '$lib/components/EnTete.svelte'
+  import ReglageAffichage from '$lib/components/ReglageAffichage.svelte'
   import CetAppareil from '$lib/components/CetAppareil.svelte'
   import ReglageVerrou from '$lib/components/ReglageVerrou.svelte'
   import { PALETTES, TAILLES } from '$lib/preferences.js'
@@ -21,7 +22,11 @@
 
 <svelte:head><title>Réglages — ecole2recte</title></svelte:head>
 
-<EnTete surtitre="Application" titre="Réglages" />
+<EnTete titre="Réglages" />
+
+<div style="margin-bottom:18px">
+  <ReglageAffichage affichage={data.affichage} matieres={data.matieres} />
+</div>
 
 <section class="carte" style="margin-bottom:18px">
   <h2>Thème</h2>
@@ -36,14 +41,6 @@
       <button class="pastille" aria-pressed={theme.taille === valeur} onclick={() => theme.choisirTaille(valeur)}>{libelle}</button>
     {/each}
   </div>
-  <div class="panneau" style="margin-top:16px" aria-label="Aperçu des réglages">
-    <div class="tete-panneau"><h2>Aperçu : ma journée</h2></div>
-    <div class="corps-panneau pile">
-      <p>Mathématiques à 9 h · Salle 204</p>
-      <p class="discret">Les couleurs et la taille du texte s’appliquent immédiatement à toute l’interface.</p>
-      <a href="/" class="bouton primaire">Voir l’accueil</a>
-    </div>
-  </div>
 </section>
 
 <section class="carte" style="margin-bottom:18px">
@@ -57,6 +54,11 @@
   </div>
 </section>
 
+<CetAppareil coffre={data.coffre} journal={data.journal} pause={data.pause} />
+<ReglageVerrou />
+
+<details class="avance">
+  <summary>Avancé</summary>
 <section class="carte" style="margin-bottom:18px">
   <h2>Modules de l’établissement</h2>
   <p class="discret" style="margin:6px 0 12px">
@@ -92,9 +94,6 @@
   </p>
 </section>
 
-<CetAppareil coffre={data.coffre} journal={data.journal} pause={data.pause} />
-<ReglageVerrou />
-
 <section class="carte">
   <h2>Session</h2>
   <ul class="liste">
@@ -107,8 +106,11 @@
     contient qu’un identifiant opaque.
   </p>
 </section>
+</details>
 
 <style>
+  .avance { margin-top: 18px; }
+  .avance > summary { cursor: pointer; padding: 10px 0; font-weight: 700; color: var(--encre-douce); }
   .choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .liste { list-style: none; margin: 0; padding: 0; }
   .liste li {

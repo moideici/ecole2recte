@@ -641,7 +641,7 @@
   :global(.vedette) .jauge span { background: #ffffff; }
   :global(.vedette) .suite { border-top-color: rgb(255 255 255 / 25%); }
 
-  .salle-geante { font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--encre-matiere); }
+  .salle-geante { font-size: 2.6rem; font-weight: 700; line-height: 1; color: var(--encre); border-left: 8px solid var(--encre-matiere); padding-left: 12px; }
 
   /* — les barres par matière */
   .barre { display: grid; grid-template-columns: minmax(78px, 1.1fr) 1fr auto; gap: 10px; align-items: center; margin-bottom: 9px; }
