@@ -87,25 +87,25 @@
 
     {#each Object.entries(parJour) as [date, devoirs] (date)}
       <section class:passe={date < data.jour}>
-        <h2><a href={`/devoirs/${date}`}>Pour <b>{longDate(date)}</b></a> <small>{relativeDay(date, data.jour)}</small></h2>
+        <h2><a href={`/devoirs/${date}`}>Pour <b>{longDate(date)}</b></a> {#if relativeDay(date, data.jour) !== longDate(date)}<small>{relativeDay(date, data.jour)}</small>{/if}</h2>
         {#each devoirs as devoir (devoir.id)}
           <article class="devoir" style={`--encre-matiere:${couleurMatiere(devoir.subject).encre}`}>
             <div class="tete">
               <span class="trait" aria-hidden="true"></span>
               <div>
                 <h3>{devoir.subject}</h3>
-                {#if devoir.givenOn}<p class="donne" title={`Donné le ${shortDate(devoir.givenOn)}`}><Icone nom="calendrier" taille={13} />{shortDate(devoir.givenOn)}</p>{/if}
+                {#if devoir.givenOn}<p><Puce icone="calendrier" texte={`Donné le ${shortDate(devoir.givenOn)}`} /></p>{/if}
               </div>
               {#if data.cochable}
                 <form method="POST" action="?/cocher" use:enhance>
                   <input type="hidden" name="devoir" value={devoir.id} />
                   <input type="hidden" name="fait" value={String(!devoir.done)} />
                   <button class="etat" class:fait={devoir.done} aria-pressed={devoir.done} aria-label={devoir.done ? 'Marquer à faire' : 'Marquer fait'}>
-                    <Icone nom={devoir.done ? 'fait' : 'rond'} taille={14} />{devoir.done ? 'Fait' : 'À faire'}
+                    <Icone nom={devoir.done ? 'fait' : 'rond'} taille={16} /><span class="legende">{devoir.done ? 'Fait' : 'À faire'}</span>
                   </button>
                 </form>
               {:else}
-                <span class="etat" class:fait={devoir.done}><Icone nom={devoir.done ? 'fait' : 'rond'} taille={14} />{devoir.done ? 'Fait' : 'À faire'}</span>
+                <span class="etat" class:fait={devoir.done}><Icone nom={devoir.done ? 'fait' : 'rond'} taille={16} /><span class="legende">{devoir.done ? 'Fait' : 'À faire'}</span></span>
               {/if}
             </div>
             {#if devoir.content}
@@ -121,7 +121,7 @@
               {#if devoir.attachments.length > 0}
                 <Puce icone="trombone" texte={devoir.attachments.length} titre={`${devoir.attachments.length} pièce(s) jointe(s)`} />
               {/if}
-              <a class="pastille" href={`/devoirs/${date}#${devoir.id}`}><Icone nom="manuels" taille={16} />Cours</a>
+              <a class="pastille" href={`/devoirs/${date}#${devoir.id}`}><Icone nom="manuels" taille={18} /><span class="legende">Cours</span></a>
             </p>
           </article>
         {/each}
@@ -136,36 +136,36 @@
 </div>
 
 <style>
-  .donne { display: flex; align-items: center; gap: 4px; }
-  .tete .etat { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; white-space: nowrap; width: auto; }
+  .tete .etat { display: inline-flex; flex-direction: row; align-items: center; gap: 0; white-space: nowrap; width: auto; }
   .chercher { width: 200px; margin-left: auto; flex: none; }
-  .volets { display: grid; grid-template-columns: 237px minmax(0, 768px); gap: 19px; margin-top: -8px; }
-  .matieres { align-self: stretch; display: flex; flex-direction: column; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); padding-right: 8px; }
-  .matieres button { display: flex; align-items: center; gap: 10px; min-height: 33px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--bordure); background: none; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; }
-  .matieres button[aria-pressed='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
+  .volets { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .matieres { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
+  .matieres button { display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 6px 10px; border: 0; border-radius: var(--rayon-petit); background: none; color: inherit; font: inherit; font-size: 0.85rem; font-weight: 600; text-align: left; cursor: pointer; transition: background 0.15s; }
+  .matieres button:hover { background: var(--surface-2); }
+  .matieres button[aria-pressed='true'] { background: var(--accent-doux); color: var(--accent-fort); }
   .nom { flex: 1; min-width: 0; }
   em { font-style: normal; }
   .trait { width: 4px; align-self: stretch; min-height: 16px; border-radius: 2px; background: var(--encre-matiere); flex: none; }
-  .fil { padding-top: 8px; min-width: 0; display: grid; gap: 24px; align-content: start; }
+  .fil { min-width: 0; display: grid; gap: 26px; align-content: start; }
   .prochain { color: var(--accent-fort); font-weight: 600; }
-  h2 { font-size: 1.46rem; font-weight: 400; color: var(--accent-fort); border-bottom: 1px solid var(--encre); padding-bottom: 8px; }
+  h2 { display: flex; align-items: baseline; gap: 10px; font-size: 1.05rem; font-weight: 500; color: var(--encre-douce); margin-bottom: 10px; }
+  h2 b { color: var(--encre); font-weight: 800; }
   h2 a { color: inherit; text-decoration: none; }
-  h2 small { font-size: 0.85rem; color: var(--encre-douce); }
+  h2 small { font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-doux); color: var(--accent-fort); }
   .passe h2 { color: var(--erreur); }
-  .devoir { padding: 20px 0 14px; border-bottom: 1px solid var(--bordure-douce); display: grid; gap: 8px; }
-  .devoir:last-child { border-bottom: 0; }
+  .devoir { padding: 14px 16px; margin-bottom: 10px; display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); transition: transform 0.15s, box-shadow 0.15s; }
+  .devoir:hover { transform: translateY(-2px); box-shadow: var(--ombre-haute); }
   .tete { display: flex; gap: 8px; align-items: stretch; }
   .tete > div { flex: 1; min-width: 0; }
-  .donne { color: var(--encre-douce); }
-  .etat { display: inline-block; align-self: start; padding: 4px 8px; border: 0; border-radius: 0; background: #c7e7fc; color: #004b7b; font: inherit; font-size: 0.85rem; }
+  .etat { display: inline-block; align-self: start; padding: 5px 9px; border: 0; border-radius: 999px; background: var(--accent-doux); color: var(--accent-fort); font: inherit; font-size: 0.8rem; font-weight: 700; }
   button.etat { cursor: pointer; min-height: 24px; }
   .etat.fait { background: var(--accent-fort); color: var(--surface); }
   .contenu { white-space: pre-wrap; }
   .bas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   @media (max-width: 800px) {
     .chercher { width: 130px; }
-    .volets { grid-template-columns: minmax(0, 1fr); gap: 0; }
-    .matieres { flex-direction: row; overflow-x: auto; box-shadow: none; padding: 0; }
+    .volets { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: stretch; }
+    .matieres { flex-direction: row; overflow-x: auto; padding: 6px; margin-bottom: 16px; }
     .matieres button { flex: none; }
     .nom { white-space: nowrap; }
   }

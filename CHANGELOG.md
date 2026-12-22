@@ -11,6 +11,7 @@ Toutes les évolutions notables de ce projet. Les versions suivent [SemVer](http
 - Nouvelle interface : barre unique, cartes, police Plus Jakarta Sans, connexion refaite.
 - Menu et cartes en icônes légendées, animées au survol ; textes explicatifs raccourcis ou retirés.
 - Genre, coefficient, hors moyenne, avis et états en puces à icône.
+- Icônes seules, chacune avec son geste et sa légende au survol ; lapin animé ; finitions.
 - Cachés par défaut : Manuels, Stockage, détail des notes ; les tuiles et catégories vides aussi.
 
 ### Corrigé

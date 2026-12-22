@@ -129,10 +129,10 @@
             <p class="note-titre">{note.label || 'Évaluation'}</p>
             <p class="puces">
               <Puce {...genreNote(note.kind, note.label)} />
-              <Puce icone="poids" texte={`×${note.coefficient}`} titre={`Coefficient ${note.coefficient}`} />
-              {#if !note.counted}<Puce icone="hors" texte="Hors moy." titre="Ne compte pas dans la moyenne" ton="alerte" />{/if}
+              <Puce icone="poids" texte={`Coefficient ${note.coefficient}`} />
+              {#if !note.counted}<Puce icone="hors" texte="Ne compte pas" ton="alerte" />{/if}
               {#if isNewGrade(note, data.jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
-              {#if note.comment}<Puce icone="bulle" texte="Avis" titre={note.comment} />{/if}
+              {#if note.comment}<Puce icone="bulle" texte={note.comment} />{/if}
             </p>
           </div>
           <div class="note-valeur">
@@ -218,10 +218,10 @@
                 <p class="note-titre">{note.label || 'Évaluation'}</p>
                 <p class="puces">
               <Puce {...genreNote(note.kind, note.label)} />
-              <Puce icone="poids" texte={`×${note.coefficient}`} titre={`Coefficient ${note.coefficient}`} />
-              {#if !note.counted}<Puce icone="hors" texte="Hors moy." titre="Ne compte pas dans la moyenne" ton="alerte" />{/if}
+              <Puce icone="poids" texte={`Coefficient ${note.coefficient}`} />
+              {#if !note.counted}<Puce icone="hors" texte="Ne compte pas" ton="alerte" />{/if}
               {#if isNewGrade(note, data.jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
-              {#if note.comment}<Puce icone="bulle" texte="Avis" titre={note.comment} />{/if}
+              {#if note.comment}<Puce icone="bulle" texte={note.comment} />{/if}
             </p>
                 {#each note.skills as competence (competence.label)}
                   <p class="competence">{competence.label} · {competence.level}</p>
@@ -359,13 +359,12 @@
   .valeur { font-weight: 700; font-size: 1.25rem; }
   .competence { font-size: 0.82rem; color: var(--encre-douce); margin-top: 2px; }
 
-  .onglets > .groupe.groupe { display: flex; gap: 8px; padding: 0; border: 0; background: none; }
-  .onglets .groupe > * { appearance: none; min-height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border: 1px solid var(--trait); border-radius: 10px; background: var(--surface); color: var(--encre-douce); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
-  .onglets .groupe > [aria-pressed='true'], .onglets .groupe > [aria-current='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
-  .volets { display: grid; grid-template-columns: minmax(0, 626px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: -8px; }
-  .liste { order: -1; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); min-height: 60vh; }
-  .liste .panneau { box-shadow: none; }
-  .cote { display: grid; gap: 16px; padding: 12px 0; max-width: 640px; min-width: 0; }
+  .onglets > .groupe.groupe { display: flex; gap: 4px; padding: 4px; margin-right: 8px; border-radius: 14px; background: var(--surface-3); }
+  .onglets .groupe > * { appearance: none; min-height: 32px; padding: 0 14px; display: inline-flex; align-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--encre-douce); font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .onglets .groupe > [aria-pressed='true'], .onglets .groupe > [aria-current='true'] { background: var(--surface); color: var(--accent-fort); box-shadow: var(--ombre); }
+  .volets { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .liste { order: -1; min-width: 0; }
+  .cote { display: grid; gap: 20px; min-width: 0; }
   .date { width: 32px; min-height: 32px; flex: none; display: grid; place-items: center; text-align: center; border: 1px solid var(--bordure); border-radius: 3.5px; font-size: 0.85rem; font-weight: 600; line-height: 1; color: var(--encre-douce); }
-  @media (max-width: 900px) { .volets { grid-template-columns: minmax(0, 1fr); } .liste { order: 0; box-shadow: none; min-height: 0; } }
+  @media (max-width: 900px) { .volets { grid-template-columns: minmax(0, 1fr); } .liste { order: 0; } }
 </style>

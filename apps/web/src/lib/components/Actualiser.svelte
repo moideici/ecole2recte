@@ -17,4 +17,4 @@
   })
 </script>
 
-<a class="pastille" {href} data-sveltekit-reload title="Recharger depuis ÉcoleDirecte"><Icone nom="actualiser" taille={16} />Actualiser</a>
+<a class="pastille" {href} data-sveltekit-reload title="Recharger depuis ÉcoleDirecte"><Icone nom="actualiser" taille={18} /><span class="legende">Actualiser</span></a>

@@ -109,7 +109,7 @@
           {#if message.date && estNouveau(message.date.slice(0, 10), jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
         </span>
       </a>
-      <button class="pastille" onclick={() => marquer(message)} aria-label={estLu(message) ? 'Marquer comme non lu' : 'Marquer comme lu'}><Icone nom={estLu(message) ? 'messages' : 'lu'} taille={15} />{estLu(message) ? 'Non lu' : 'Lu'}</button>
+      <button class="pastille" onclick={() => marquer(message)} aria-label={estLu(message) ? 'Marquer comme non lu' : 'Marquer comme lu'}><Icone nom={estLu(message) ? 'messages' : 'lu'} taille={17} /><span class="legende">{estLu(message) ? 'Non lu' : 'Lu'}</span></button>
       </div>
     {:else}
       <div style="padding:14px">
@@ -144,21 +144,20 @@
 </div>
 
 <style>
-  .volets { display: grid; grid-template-columns: 232px minmax(0, 466px) minmax(0, 1fr); margin: 0 calc(-1 * var(--marge)); }
-  .dossiers { display: flex; flex-direction: column; background: var(--surface-2); min-height: 65vh; }
-  .dossiers a { display: flex; align-items: center; min-height: 36px; padding: 8px 16px; border-bottom: 1px solid var(--bordure); color: inherit; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
-  .dossiers a[aria-current='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
-  .liste { min-width: 0; padding: 0 8px; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); }
-  .liste .panneau { box-shadow: none; }
-  .lecture { display: grid; justify-items: center; align-content: start; gap: 24px; padding-top: 48px; color: var(--encre-douce); font-weight: 600; }
+  .volets { display: grid; grid-template-columns: 180px minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .dossiers { display: flex; flex-direction: column; gap: 2px; padding: 8px; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
+  .dossiers a { display: flex; align-items: center; min-height: 38px; padding: 6px 12px; border-radius: var(--rayon-petit); color: inherit; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+  .dossiers a:hover { background: var(--surface-2); }
+  .dossiers a[aria-current='true'] { background: var(--accent-doux); color: var(--accent-fort); }
+  .liste { min-width: 0; }
+  .lecture { display: grid; justify-items: center; align-content: center; gap: 24px; min-height: 420px; color: var(--encre-douce); font-weight: 600; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
   @media (max-width: 1000px) { .volets { grid-template-columns: 180px minmax(0, 1fr); } .lecture { display: none; } }
   @media (max-width: 700px) {
-    .volets { grid-template-columns: minmax(0, 1fr); margin: 0; }
-    .dossiers { flex-direction: row; overflow-x: auto; min-height: 0; }
+    .volets { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .dossiers { flex-direction: row; overflow-x: auto; }
     .dossiers a { flex: none; }
-    .liste { box-shadow: none; padding: 0; }
   }
-  .commandes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+  .commandes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 0 0 12px; }
   .commandes .champ { flex: 1; min-width: 160px; width: auto; }
 
   .ligne {

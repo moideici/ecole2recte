@@ -120,13 +120,13 @@
     </a>
 
     <nav class="menu" aria-label="Sections">
-      <a class="rubrique" href={accueil} aria-current={actuel(accueil) ? 'page' : undefined}><Icone nom="accueil" />Accueil</a>
+      <a class="rubrique" href={accueil} aria-current={actuel(accueil) ? 'page' : undefined}><Icone nom="accueil" /><span class="legende">Accueil</span></a>
       {#each barre as entree (entree.href)}
-        <a class="rubrique" href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} />{entree.libelle}</a>
+        <a class="rubrique" href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} /><span class="legende">{entree.libelle}</span></a>
       {/each}
       {#if reste.length}
         <div class="deroulant">
-          <button class="rubrique" class:ici={reste.some((entree) => actuel(entree.href))} aria-haspopup="true"><Icone nom="plus" />Plus</button>
+          <button class="rubrique" class:ici={reste.some((entree) => actuel(entree.href))} aria-haspopup="true"><Icone nom="plus" /><span class="legende">Plus</span></button>
           <ul class="sous">
             {#each reste as entree (entree.href)}
               <li><a href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} taille={18} />{entree.libelle}</a></li>
@@ -139,11 +139,11 @@
     <div class="outils">
       {#if !data.profil?.prof}
         <a class="outil" href="/recherche" aria-label="Rechercher" title="Rechercher">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="m15 15 6 6" /></svg>
+          <Icone nom="recherche" /><span class="legende">Rechercher</span>
         </a>
       {/if}
       <button class="outil" onclick={() => theme.basculer()} title={LIBELLE_THEME[theme.valeur]} aria-label={LIBELLE_THEME[theme.valeur]}>
-        <Icone nom={theme.valeur === 'sombre' || theme.valeur === 'noir' ? 'lune' : theme.valeur === 'clair' ? 'soleil' : 'auto'} taille={18} />
+        <Icone nom={theme.valeur === 'sombre' || theme.valeur === 'noir' ? 'lune' : theme.valeur === 'clair' ? 'soleil' : 'auto'} taille={18} /><span class="legende" aria-hidden="true">Apparence</span>
       </button>
     </div>
     <details class="compte" bind:this={compte}>
@@ -217,11 +217,11 @@
   @keyframes glisse { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 
   /* ——— la barre : marque, rubriques, outils, compte */
-  .bandeau { position: sticky; top: 0; z-index: 31; display: flex; align-items: center; gap: 20px; height: 70px; padding: 0 max(20px, calc((100% - var(--page)) / 2 + 20px)); background: var(--nuit); color: #ffffff; }
+  .bandeau { position: sticky; top: 0; z-index: 31; display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 max(20px, calc((100% - var(--page)) / 2 + 20px)); background: var(--nuit); color: #ffffff; }
   .marque { display: inline-flex; align-items: center; gap: 9px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
   .pastille-marque { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--accent-plein); }
   .menu { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
-  .rubrique { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; min-height: 52px; min-width: 64px; padding: 0 8px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 0.72rem; font-weight: 600; white-space: nowrap; color: rgb(255 255 255 / 74%); cursor: pointer; text-decoration: none; }
+  .rubrique { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; min-width: 46px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 0.85rem; font-weight: 600; white-space: nowrap; color: rgb(255 255 255 / 74%); cursor: pointer; text-decoration: none; }
   .rubrique:hover, .deroulant:focus-within > .rubrique { background: rgb(255 255 255 / 10%); color: #ffffff; }
   .rubrique[aria-current='page'], .rubrique.ici { background: rgb(255 255 255 / 16%); color: #ffffff; }
   .deroulant { position: relative; }
@@ -230,7 +230,7 @@
   .sous a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 9px; color: inherit; font-weight: 600; font-size: 0.9rem; white-space: nowrap; text-decoration: none; }
   .sous a:hover, .sous a[aria-current='page'] { background: var(--accent-doux); color: var(--accent-fort); }
   .outils { display: flex; gap: 4px; margin-left: auto; }
-  .outil { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
+  .outil { display: inline-flex; justify-content: center; align-items: center; min-width: 40px; height: 40px; padding: 0 10px; font: inherit; font-size: 0.85rem; font-weight: 600; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
   .outil:hover { background: rgb(255 255 255 / 12%); }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }

@@ -182,11 +182,11 @@
               </p>
               <ModificationCours cours={bloc.cours} />
               {#if bloc.cours.canceled}
-                <p class="bloc-mention"><Icone nom="hors" taille={12} />Annulé</p>
+                <p class="bloc-mention"><Icone nom="hors" taille={15} /><span class="legende">Annulé</span></p>
               {:else if bloc.cours.exam}
-                <p class="bloc-mention" title="Évaluation"><Icone nom="alerte" taille={12} />Éval</p>
+                <p class="bloc-mention" title="Évaluation"><Icone nom="alerte" taille={15} /><span class="legende">Évaluation</span></p>
               {:else if marque}
-                <p class="bloc-mention" title={marque}><Icone nom="devoirs" taille={12} />{marque === 'Évaluation' ? 'Éval' : 'Devoir'}</p>
+                <p class="bloc-mention" title={marque}><Icone nom="devoirs" taille={15} /><span class="legende">{marque}</span></p>
               {/if}
             </a>
           {/each}
@@ -197,7 +197,7 @@
 </div>
 
 <style>
-  .bloc-mention { display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .bloc-mention { display: flex; align-items: center; justify-content: center; }
   .semaine-mobile { display: none; }
   .pause { position: absolute; width: 100%; display: grid; place-items: center; color: var(--encre-douce); font-size: 0.7rem; }
   @media (max-width: 700px) {
@@ -275,6 +275,7 @@
   }
   .bloc:hover { filter: brightness(0.96); box-shadow: inset 0 0 0 1px var(--encre-matiere); }
   /* L’heure se lit dans la gouttière : elle reste dite aux lecteurs d’écran. */
+  .bloc:hover, .bloc:focus-visible { overflow: visible; z-index: 5; }
   .bloc-heure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bloc-matiere { font-weight: 700; }
   .bloc-mention { font-weight: 700; font-size: 0.77rem; text-transform: uppercase; }

@@ -134,7 +134,7 @@ a.carte, button.carte {
 a.carte:hover, button.carte:hover { background: var(--surface-2); }
 
 /* Le panneau : une carte, son titre à gauche et son lien à droite. */
-.panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); overflow: hidden; }
+.panneau { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); box-shadow: var(--ombre); }
 .panneau > .tete-panneau { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 18px var(--carte-espace) 8px; }
 .panneau > .tete-panneau h2 { font-size: 1.08rem; }
 .panneau > .tete-panneau > a.discret { margin-left: auto; color: var(--accent-fort); font-size: 0.85rem; font-weight: 600; text-decoration: none; }
@@ -166,7 +166,7 @@ a.carte:hover, button.carte:hover { background: var(--surface-2); }
 .bouton.discret-bouton { background: transparent; color: var(--encre-douce); }
 
 .pastille {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0; min-height: 32px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--trait); background: var(--surface); color: var(--encre); font: inherit;
   font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background 0.12s;
 }
@@ -292,19 +292,158 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 :root[data-verrou] body > div > :not(.verrou) { visibility: hidden; }
 
 
-/* Les icônes bougent un peu au survol de ce qui les porte. */
-.icone { transform-origin: 50% 50%; }
-@media (prefers-reduced-motion: no-preference) {
-  :is(a, button, summary, .panneau > .tete-panneau):hover .icone { animation: i-saut 0.5s ease; }
-  :is(a, button, summary, .panneau > .tete-panneau):hover :is(.i-actualiser, .i-reglages) { animation: i-tour 0.6s ease; }
-  :is(a, button, summary, .panneau > .tete-panneau):hover :is(.i-messages, .i-actualites, .i-modifier) { animation: i-secoue 0.5s ease; }
-  :is(a, button):hover .i-gauche { animation: i-gauche 0.5s ease; }
-  :is(a, button):hover .i-droite { animation: i-droite 0.5s ease; }
-}
-@keyframes i-saut { 40% { transform: translateY(-3px) scale(1.08); } }
-@keyframes i-tour { to { transform: rotate(360deg); } }
-@keyframes i-secoue { 25% { transform: rotate(-12deg); } 60% { transform: rotate(10deg); } }
-@keyframes i-gauche { 40% { transform: translateX(-4px); } }
-@keyframes i-droite { 40% { transform: translateX(4px); } }
 .panneau > .tete-panneau h2 { display: flex; align-items: center; gap: 8px; }
 .panneau > .tete-panneau h2 .icone { color: var(--accent); }
+
+/* ——— Icônes : au repos, le dessin seul ; au survol ou au focus, son geste et sa légende. */
+.icone { flex: none; display: block; overflow: visible; }
+.icone path { transform-box: view-box; transform-origin: 12px 12px; }
+.i-rond .b { opacity: 0; }
+
+/* La légende sort en bulle, sans rien pousser. Au repos elle reste lisible par les lecteurs d'écran. */
+.legende { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+a:has(> .legende), button:has(> .legende), .puce, .avec-legende { position: relative; }
+:is(a, button, summary, .puce, .avec-legende):is(:hover, :focus-visible, :focus) > .legende {
+  bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 50; width: max-content; max-width: 240px; height: auto; clip-path: none;
+  padding: 5px 10px; border-radius: 9px; background: var(--nuit); color: #ffffff; box-shadow: var(--ombre-haute);
+  font-size: 0.78rem; font-weight: 700; line-height: 1.3; white-space: normal; text-align: center; animation: bulle-sort 0.18s ease;
+}
+/* Dans la barre du haut, la bulle descend. */
+.bandeau :is(a, button):is(:hover, :focus-visible, :focus) > .legende { bottom: auto; top: calc(100% + 6px); background: var(--surface); color: var(--encre); }
+.deroulant:is(:hover, :focus-within) > .rubrique > .legende { display: none; }
+@keyframes bulle-sort { from { opacity: 0; translate: 0 4px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .i-accueil .a { transform-origin: 12px 10px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-accueil .a { animation: toit 0.6s ease; }
+  .i-accueil .b { transform-origin: 9.5px 20px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-accueil .b { animation: porte 0.8s ease; }
+  .i-calendrier .a { transform-origin: 12px 5px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-calendrier .a { animation: anneaux 0.5s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-calendrier .b { animation: dessine 0.4s ease 0.1s backwards; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-calendrier .c { animation: dessine 0.5s ease 0.35s backwards; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-devoirs .a { animation: dessine 0.6s ease; }
+  .i-notes .a { transform-origin: 4px 20px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-notes .a { animation: pousse 0.5s ease backwards; }
+  .i-notes .b { transform-origin: 10px 20px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-notes .b { animation: pousse 0.5s ease 0.12s backwards; }
+  .i-notes .c { transform-origin: 16px 20px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-notes .c { animation: pousse 0.5s ease 0.24s backwards; }
+  .i-messages .a { transform-origin: 12px 9px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-messages .a { animation: rabat 0.9s ease; }
+  .i-messages .b { transform-origin: 12px 9px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-messages .b { animation: couvercle 0.9s ease; }
+  .i-vie-scolaire .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-vie-scolaire .a { animation: bat 0.7s ease; }
+  .i-documents .a { transform-origin: 12px 19px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-documents .a { animation: dossier 0.8s ease; }
+  .i-actualites .a { transform-origin: 8px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-actualites .a { animation: recul 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-actualites .b { animation: onde 0.8s ease backwards; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-actualites .c { animation: onde 0.8s ease 0.2s backwards; }
+  .i-manuels .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-manuels .a { animation: page 0.9s ease-in-out; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-stockage .a { animation: monte 0.8s ease; }
+  .i-reglages .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-reglages .a { animation: tour 1s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-classes .a { animation: arrive 0.6s ease backwards; }
+  .i-profil .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-profil .a { animation: hoche 0.8s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-plus .a { animation: vague 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-plus .b { animation: vague 0.6s ease 0.12s; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-plus .c { animation: vague 0.6s ease 0.24s; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-sortie .a { animation: sort 0.7s ease; }
+  .i-soleil .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-soleil .a { animation: tour 1.4s linear; }
+  .i-lune .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-lune .a { animation: berce 1s ease; }
+  .i-lune .b { transform-origin: 17px 6px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-lune .b { animation: eclot 0.7s ease 0.2s backwards; }
+  .i-auto .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-auto .a { animation: tour 0.8s ease; }
+  .i-actualiser .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-actualiser .a { animation: tour 0.7s cubic-bezier(.5,0,.2,1); }
+  .i-modifier .a { transform-origin: 6px 19px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-modifier .a { animation: ecrit 0.7s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-modifier .b { animation: dessine 0.7s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-fait .a { animation: dessine 0.5s ease; }
+  .i-lu .a { transform-origin: 12px 9px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-lu .a { animation: couvercle 0.9s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-lu .b { animation: dessine 0.5s ease 0.3s backwards; }
+  .i-salle .a { transform-origin: 12px 18px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-salle .a { animation: chute 0.7s ease; }
+  .i-salle .b { transform-origin: 12px 21px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-salle .b { animation: ombre 0.7s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-gauche .a { animation: vers-gauche 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-droite .a { animation: vers-droite 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-recherche .a { animation: loupe 0.9s ease-in-out; }
+  .i-poids .a { transform-origin: 12px 20px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-poids .a { animation: leve 0.8s ease; }
+  .i-poids .b { transform-origin: 12px 22px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-poids .b { animation: ombre 0.8s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-hors .a { animation: dessine 0.5s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-somme .a { animation: dessine 0.8s ease; }
+  .i-horloge .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-horloge .a { animation: tour 1s ease; }
+  .i-horloge .b { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-horloge .b { animation: tour 1s steps(4); }
+  .i-eclair .a { transform-origin: 12px 12px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-eclair .a { animation: flash 0.6s steps(1); }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-fiole .a { animation: bulle 0.9s ease-in infinite; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-fiole .b { animation: bulle 0.9s ease-in 0.4s infinite; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-bulle .a { animation: vague 0.9s ease infinite; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-bulle .b { animation: vague 0.9s ease 0.15s infinite; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-bulle .c { animation: vague 0.9s ease 0.3s infinite; }
+  .i-etoile .a { transform-origin: 12px 12.5px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-etoile .a { animation: etoile 0.7s ease; }
+  .i-alerte .a { transform-origin: 12px 17px; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-alerte .a { animation: secoue 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-trombone .a { animation: dessine 0.9s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-envoi .a { animation: decolle 0.8s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-rond .a { animation: dessine 0.6s ease; }
+  :is(a, button, summary, .puce, .tete-panneau, .avec-legende):is(:hover, :focus-visible, :focus) .i-rond .b { animation: coche 0.4s ease 0.45s forwards; }
+}
+.trait { stroke-dasharray: 1 1; }
+@keyframes dessine { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes coche { from { opacity: 1; stroke-dashoffset: 1; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes toit { 40% { transform: translateY(-3px); } 70% { transform: translateY(0.5px); } }
+@keyframes porte { 35%, 70% { transform: scaleX(0.25); } }
+@keyframes anneaux { 40% { transform: translateY(-2px); } }
+@keyframes pousse { from { transform: scaleY(0.1); } 70% { transform: scaleY(1.15); } }
+@keyframes rabat { 35%, 75% { transform: scaleY(0.1); opacity: 0; } }
+@keyframes couvercle { 35%, 75% { transform: translateY(-2px) scaleY(1.35); } }
+@keyframes bat { 25%, 65% { transform: scale(1.35); } 45% { transform: scale(0.9); } }
+@keyframes dossier { 40%, 70% { transform: skewX(-14deg) scaleY(0.75); } }
+@keyframes recul { 20% { transform: rotate(-10deg) translateX(-1px); } 50% { transform: rotate(5deg); } }
+@keyframes onde { from { opacity: 0; transform: translateX(-3px); } 50% { opacity: 1; } }
+@keyframes page { to { transform: scaleX(-1); } }
+@keyframes monte { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-6px); opacity: 0; } 46% { transform: translateY(5px); opacity: 0; } }
+@keyframes tour { to { transform: rotate(360deg); } }
+@keyframes arrive { from { transform: translateX(5px); opacity: 0; } }
+@keyframes hoche { 25% { transform: translateY(2px); } 50% { transform: translateY(-1px); } 75% { transform: translateY(1.5px); } }
+@keyframes vague { 30% { transform: translateY(-3px); } 60% { transform: translateY(0); } }
+@keyframes sort { 50% { transform: translateX(-4px); } }
+@keyframes berce { 30% { transform: rotate(-18deg); } 65% { transform: rotate(10deg); } }
+@keyframes eclot { from { transform: scale(0) rotate(-90deg); } 70% { transform: scale(1.3); } }
+@keyframes ecrit { 25% { transform: translate(3px, 0) rotate(8deg); } 50% { transform: translate(6px, 0) rotate(-4deg); } 75% { transform: translate(9px, 0) rotate(6deg); } }
+@keyframes chute { 0% { transform: translateY(0); } 30% { transform: translateY(-6px); } 65% { transform: translateY(2px) scaleY(0.85); } 85% { transform: translateY(-1px); } }
+@keyframes ombre { 30% { transform: scaleX(0.4); } 65% { transform: scaleX(1.2); } }
+@keyframes vers-gauche { 35% { transform: translateX(-5px); } 70% { transform: translateX(1px); } }
+@keyframes vers-droite { 35% { transform: translateX(5px); } 70% { transform: translateX(-1px); } }
+@keyframes loupe { 25% { transform: translate(2px, -2px); } 50% { transform: translate(-2px, -1px); } 75% { transform: translate(-1px, 2px); } }
+@keyframes leve { 40% { transform: translateY(-4px); } 65% { transform: translateY(0) scale(1.12, 0.85); } }
+@keyframes flash { 0%, 40% { fill: currentColor; } 20% { fill: transparent; } 60%, 100% { fill: transparent; } }
+@keyframes bulle { from { transform: translateY(0); opacity: 1; } to { transform: translateY(-7px); opacity: 0; } }
+@keyframes etoile { 50% { transform: rotate(72deg) scale(1.35); fill: currentColor; } to { transform: rotate(144deg); } }
+@keyframes secoue { 20% { transform: rotate(-20deg); } 45% { transform: rotate(16deg); } 70% { transform: rotate(-9deg); } }
+@keyframes decolle { 0% { transform: translateY(0); opacity: 1; } 45% { transform: translateY(-9px); opacity: 0; } 46% { transform: translateY(6px); opacity: 0; } }
+
+/* Les pages arrivent en douceur ; les cartes répondent au survol. */
+.panneau { transition: box-shadow 0.2s, border-color 0.2s; }
+.panneau:hover { border-color: color-mix(in srgb, var(--accent) 22%, var(--trait)); }
+::selection { background: var(--accent-doux); color: var(--accent-fort); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  main > * { animation: arrivee 0.35s ease backwards; }
+}
+@keyframes arrivee { from { opacity: 0; } }

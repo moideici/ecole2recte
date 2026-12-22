@@ -47,7 +47,7 @@
 <EnTete titre={`Salut ${data.profil?.nom?.split(' ')[0] ?? ''}`} surtitre={longDate(data.jour)} soustitre={parent ? 'Vue parent' : ''}>
   {#snippet actions()}
     <a class="pastille" href={ouvert ? '/' : '/?personnaliser=1'} aria-current={ouvert}>
-      <Icone nom={ouvert ? 'fait' : 'modifier'} taille={16} />{ouvert ? 'Terminer' : 'Personnaliser'}
+      <Icone nom={ouvert ? 'fait' : 'modifier'} taille={18} /><span class="legende">{ouvert ? 'Terminer' : 'Personnaliser'}</span>
     </a>
     <Actualiser />
   {/snippet}

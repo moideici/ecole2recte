@@ -2,12 +2,12 @@
 import type { NomIcone } from '$lib/components/Icone.svelte'
 
 const GENRES: Array<[RegExp, NomIcone, string]> = [
-  [/diagnosti|rentr/, 'recherche', 'Diag.'],
+  [/diagnosti|rentr/, 'recherche', 'Diagnostique'],
   [/formati/, 'actualiser', 'Formative'],
   [/sommati/, 'somme', 'Sommative'],
-  [/maison|\bdm\b/, 'accueil', 'DM'],
-  [/surveill|\bds\b|contr[ôo]le|bac/, 'horloge', 'DS'],
-  [/interro/, 'eclair', 'Interro'],
+  [/maison|\bdm\b/, 'accueil', 'Devoir maison'],
+  [/surveill|\bds\b|contr[ôo]le|bac/, 'horloge', 'Devoir surveillé'],
+  [/interro/, 'eclair', 'Interrogation'],
   [/oral|expos/, 'messages', 'Oral'],
   [/\btp\b|pratique/, 'fiole', 'TP'],
 ]
