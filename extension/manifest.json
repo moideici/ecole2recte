@@ -3,7 +3,11 @@
   "name": "ecole2recte",
   "version": "1.0.0",
   "description": "Fait partir de ce navigateur les requêtes d'ecole2recte vers ÉcoleDirecte.",
-  "browser_specific_settings": { "gecko": { "id": "ecole2recte@moideici.tech", "strict_min_version": "128.0" } },
+  "browser_specific_settings": { "gecko": {
+      "id": "ecole2recte@moideici.tech",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["authenticationInfo"] }
+    } },
   "icons": { "48": "icone.svg", "96": "icone.svg", "128": "icone.svg" },
   "permissions": ["cookies"],
   "host_permissions": ["https://*.ecoledirecte.com/*", "https://ed.moideici.tech/*"],
