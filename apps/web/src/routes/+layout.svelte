@@ -4,7 +4,7 @@
   import { enhance } from '$app/forms'
   import { navigating } from '$app/state'
   import { LIBELLE_THEME, theme } from '$lib/theme.svelte.js'
-  import Icone from '$lib/components/Icone.svelte'
+  import Icone, { type NomIcone } from '$lib/components/Icone.svelte'
   import Lapin from '$lib/components/Lapin.svelte'
   import Bandeau from '$lib/components/Bandeau.svelte'
   import Verrou from '$lib/components/Verrou.svelte'
@@ -20,6 +20,7 @@
   interface Entree {
     href: string
     libelle: string
+    icone: NomIcone
     /** Le module ÉcoleDirecte dont dépend la section : fermé, elle disparaît. */
     module?: string
     /** Rangée dans « Plus » plutôt que dans la barre. */
@@ -28,25 +29,25 @@
 
   /** Une seule liste sert la barre de l'ordinateur et le tiroir du téléphone. */
   const entreesEleve: Entree[] = [
-    { href: '/emploi-du-temps', libelle: 'Emploi du temps' },
-    { href: '/devoirs', libelle: 'Travail à faire' },
-    { href: '/notes', libelle: 'Notes' },
-    { href: '/messages', libelle: 'Messages' },
-    { href: '/vie-scolaire', libelle: 'Vie scolaire' },
-    { href: '/documents', libelle: 'Documents', reste: true },
-    { href: '/actualites', libelle: 'Actualités', reste: true },
-    { href: '/manuels', libelle: 'Manuels', reste: true },
-    { href: '/cloud', libelle: 'Stockage', reste: true },
-    { href: '/reglages', libelle: 'Réglages', reste: true },
+    { href: '/emploi-du-temps', icone: 'calendrier', libelle: 'Emploi du temps' },
+    { href: '/devoirs', icone: 'devoirs', libelle: 'Travail à faire' },
+    { href: '/notes', icone: 'notes', libelle: 'Notes' },
+    { href: '/messages', icone: 'messages', libelle: 'Messages' },
+    { href: '/vie-scolaire', icone: 'vie-scolaire', libelle: 'Vie scolaire' },
+    { href: '/documents', icone: 'documents', libelle: 'Documents', reste: true },
+    { href: '/actualites', icone: 'actualites', libelle: 'Actualités', reste: true },
+    { href: '/manuels', icone: 'manuels', libelle: 'Manuels', reste: true },
+    { href: '/cloud', icone: 'stockage', libelle: 'Stockage', reste: true },
+    { href: '/reglages', icone: 'reglages', libelle: 'Réglages', reste: true },
   ]
 
   /** L'espace professeur, en lecture seule. */
   const entreesProf: Entree[] = [
-    { href: '/prof/emploi-du-temps', libelle: 'Emploi du temps', module: 'EDT' },
-    { href: '/prof/cahier-de-textes', libelle: 'Cahier de textes', module: 'CAHIER_DE_TEXTES' },
-    { href: '/prof/notes', libelle: 'Notes', module: 'CARNET_NOTES' },
-    { href: '/prof/messages', libelle: 'Messages', module: 'MESSAGERIE' },
-    { href: '/prof/classes', libelle: 'Classes' },
+    { href: '/prof/emploi-du-temps', icone: 'calendrier', libelle: 'Emploi du temps', module: 'EDT' },
+    { href: '/prof/cahier-de-textes', icone: 'devoirs', libelle: 'Cahier de textes', module: 'CAHIER_DE_TEXTES' },
+    { href: '/prof/notes', icone: 'notes', libelle: 'Notes', module: 'CARNET_NOTES' },
+    { href: '/prof/messages', icone: 'messages', libelle: 'Messages', module: 'MESSAGERIE' },
+    { href: '/prof/classes', icone: 'classes', libelle: 'Classes' },
   ]
 
   const accueil = $derived(data.profil?.prof ? '/prof' : '/')
@@ -119,16 +120,16 @@
     </a>
 
     <nav class="menu" aria-label="Sections">
-      <a class="rubrique" href={accueil} aria-current={actuel(accueil) ? 'page' : undefined}>Accueil</a>
+      <a class="rubrique" href={accueil} aria-current={actuel(accueil) ? 'page' : undefined}><Icone nom="accueil" />Accueil</a>
       {#each barre as entree (entree.href)}
-        <a class="rubrique" href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}>{entree.libelle}</a>
+        <a class="rubrique" href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} />{entree.libelle}</a>
       {/each}
       {#if reste.length}
         <div class="deroulant">
-          <button class="rubrique" class:ici={reste.some((entree) => actuel(entree.href))} aria-haspopup="true">Plus ▾</button>
+          <button class="rubrique" class:ici={reste.some((entree) => actuel(entree.href))} aria-haspopup="true"><Icone nom="plus" />Plus</button>
           <ul class="sous">
             {#each reste as entree (entree.href)}
-              <li><a href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}>{entree.libelle}</a></li>
+              <li><a href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} taille={18} />{entree.libelle}</a></li>
             {/each}
           </ul>
         </div>
@@ -183,11 +184,11 @@
       </summary>
       <nav class="tiroir" aria-label="Sections principales">
         {#each entrees as entree (entree.href)}
-          <a href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}>{entree.libelle}</a>
+          <a href={entree.href} aria-current={actuel(entree.href) ? 'page' : undefined}><Icone nom={entree.icone} />{entree.libelle}</a>
         {/each}
         <hr />
-        {#if !data.profil?.prof}<a href="/recherche">Rechercher</a>{/if}
-        <button onclick={() => theme.basculer()}>{LIBELLE_THEME[theme.valeur]}</button>
+        {#if !data.profil?.prof}<a href="/recherche"><Icone nom="recherche" />Rechercher</a>{/if}
+        <button onclick={() => theme.basculer()} aria-label={LIBELLE_THEME[theme.valeur]}><Icone nom={theme.valeur === 'sombre' || theme.valeur === 'noir' ? 'lune' : theme.valeur === 'clair' ? 'soleil' : 'auto'} />Apparence</button>
       </nav>
     </details>
     <p class="mobile-titre" aria-hidden="true">{titrePage}</p>
@@ -197,7 +198,7 @@
     <Bandeau />
     {#if data.demo}
       <p class="demo" role="note">
-        <strong>Démo</strong> · données fictives, aucune requête ne part vers ÉcoleDirecte.
+        <strong>Démo</strong> · données fictives
       </p>
     {/if}
     {@render children()}
@@ -216,17 +217,17 @@
   @keyframes glisse { from { background-position: 120% 0; } to { background-position: -20% 0; } }
 
   /* ——— la barre : marque, rubriques, outils, compte */
-  .bandeau { position: sticky; top: 0; z-index: 31; display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 max(20px, calc((100% - var(--page)) / 2 + 20px)); background: var(--nuit); color: #ffffff; }
+  .bandeau { position: sticky; top: 0; z-index: 31; display: flex; align-items: center; gap: 20px; height: 70px; padding: 0 max(20px, calc((100% - var(--page)) / 2 + 20px)); background: var(--nuit); color: #ffffff; }
   .marque { display: inline-flex; align-items: center; gap: 9px; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: inherit; text-decoration: none; }
   .pastille-marque { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: var(--accent-plein); }
   .menu { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
-  .rubrique { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; white-space: nowrap; color: rgb(255 255 255 / 74%); cursor: pointer; text-decoration: none; }
+  .rubrique { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; gap: 3px; min-height: 52px; min-width: 64px; padding: 0 8px; border: 0; border-radius: 10px; background: none; font: inherit; font-size: 0.72rem; font-weight: 600; white-space: nowrap; color: rgb(255 255 255 / 74%); cursor: pointer; text-decoration: none; }
   .rubrique:hover, .deroulant:focus-within > .rubrique { background: rgb(255 255 255 / 10%); color: #ffffff; }
   .rubrique[aria-current='page'], .rubrique.ici { background: rgb(255 255 255 / 16%); color: #ffffff; }
   .deroulant { position: relative; }
   .sous { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; margin: 0; padding: 6px; list-style: none; background: var(--surface); color: var(--encre); border-radius: 14px; box-shadow: var(--ombre-haute); }
   .deroulant:hover > .sous, .deroulant:focus-within > .sous { display: block; }
-  .sous a { display: block; padding: 8px 12px; border-radius: 9px; color: inherit; font-weight: 600; font-size: 0.9rem; white-space: nowrap; text-decoration: none; }
+  .sous a { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 9px; color: inherit; font-weight: 600; font-size: 0.9rem; white-space: nowrap; text-decoration: none; }
   .sous a:hover, .sous a[aria-current='page'] { background: var(--accent-doux); color: var(--accent-fort); }
   .outils { display: flex; gap: 4px; margin-left: auto; }
   .outil { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; }
@@ -266,8 +267,9 @@
     }
     .plus[open] > summary { position: fixed; inset: 0 auto 0 0; width: calc(100vw - min(300px, 86vw)); background: rgb(0 0 0 / 40%); z-index: 34; }
     .plus[open] > summary svg { display: none; }
-    .tiroir a, .tiroir button { display: flex; align-items: center; min-height: 44px; padding: 0 8px; border: 0; background: none; color: inherit; font: inherit; font-size: 1.08rem; text-align: left; text-decoration: none; }
-    .tiroir a[aria-current='page'] { background: var(--accent-doux); color: var(--accent-fort); font-weight: 600; }
-    .tiroir hr { width: 100%; border: 0; border-top: 1px solid var(--trait); }
+    .tiroir { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 8px; }
+    .tiroir a, .tiroir button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 82px; padding: 8px; border: 0; border-radius: 16px; background: var(--surface-2); color: inherit; font: inherit; font-size: 0.82rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+    .tiroir a[aria-current='page'] { background: var(--accent-doux); color: var(--accent-fort); }
+    .tiroir hr { display: none; }
   }
 </style>

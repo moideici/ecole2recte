@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import Cours from '$lib/components/Cours.svelte'
   import Vide from '$lib/components/Vide.svelte'
   import Journee from '$lib/components/Journee.svelte'
@@ -52,7 +53,7 @@
 {#if id === 'maintenant'}
   <!-- La carte « Prochain cours » de l'application : l'aplat d'accent, quand il y a un cours à montrer. -->
   <section class="panneau" class:vedette={tete !== null}>
-    <div class="tete-panneau"><h2>{data.enCours ? 'En ce moment' : 'Prochain cours'}</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="calendrier" taille={18} />{data.enCours ? 'En ce moment' : 'Prochain cours'}</h2></div>
     <div class="corps-panneau pile">
       {#if tete}
         <Cours cours={tete} actuel={data.enCours !== null && data.enCours !== undefined} href={`/devoirs/${data.journeeAffichee}`} />
@@ -78,7 +79,7 @@
 {:else if id === 'journee'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>{jourDesCours}</h2>
+      <h2><Icone nom="calendrier" taille={18} />{jourDesCours}</h2>
       <span class="espace"></span>
       <a class="discret" href={`/emploi-du-temps?jour=${data.journeeAffichee}&vue=jour`}>Emploi du temps</a>
     </div>
@@ -99,7 +100,7 @@
 
 {:else if id === 'salle'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Où aller</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="salle" taille={18} />Où aller</h2></div>
     <div class="corps-panneau pile">
       {#if tete}
         <span class="salle-geante" style={teinte(tete.subject)}>{tete.room || '—'}</span>
@@ -113,7 +114,7 @@
 {:else if id === 'semaine'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>La semaine</h2>
+      <h2><Icone nom="calendrier" taille={18} />La semaine</h2>
       <span class="espace"></span>
       <a class="discret" href="/emploi-du-temps">Ouvrir</a>
     </div>
@@ -131,7 +132,7 @@
 
 {:else if id === 'trous'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Heures libres</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="calendrier" taille={18} />Heures libres</h2></div>
     <div class="corps-panneau pile">
       {#each data.trous as trou (trou.start)}
         <p class="rangee">
@@ -148,7 +149,7 @@
 {:else if id === 'a-faire'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Travail à faire pour les prochains jours</h2>
+      <h2><Icone nom="devoirs" taille={18} />À faire</h2>
       <span class="espace"></span>
       <a class="discret" href="/devoirs">Tout voir</a>
     </div>
@@ -178,7 +179,7 @@
 
 {:else if id === 'evaluations'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Prochains DS</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="devoirs" taille={18} />Prochains DS</h2></div>
     <div class="corps-panneau serre">
       {#each data.evaluations as devoir (devoir.id)}
         <a class="ligne" href={`/devoirs/${devoir.dueDate}#${devoir.id}`} style={teinte(devoir.subject)}>
@@ -199,7 +200,7 @@
 
 {:else if id === 'avancement'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Devoirs à venir</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="fait" taille={18} />Devoirs à venir</h2></div>
     <div class="corps-panneau">
       {#if data.aRendre === 0}
         <p class="discret">Aucun devoir à rendre dans les jours qui viennent.</p>
@@ -221,7 +222,7 @@
 {:else if id === 'contenu-seance'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Fait en cours</h2>
+      <h2><Icone nom="manuels" taille={18} />Fait en cours</h2>
       <span class="espace"></span>
       <a class="discret" href={`/devoirs/${data.journeeAffichee}`}>La journée</a>
     </div>
@@ -245,7 +246,7 @@
 {:else if id === 'moyenne-generale'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Moyenne générale</h2>
+      <h2><Icone nom="notes" taille={18} />Moyenne générale</h2>
       <span class="espace"></span>
       {#if data.moyenne.origin === 'recomputed'}
         <span class="jeton accent">Recalculée</span>
@@ -266,8 +267,7 @@
       </a>
       {#if data.moyenne.origin === 'recomputed' && data.moyenne.behind[0]}
         <p class="discret" style="margin-top:8px">
-          Le bulletin publie {arrondi(data.moyenne.official)}, calculée avant
-          {data.moyenne.behind[0].subject}{data.moyenne.behind[0].date ? ` du ${shortDate(data.moyenne.behind[0].date)}` : ''}.
+          Bulletin : {arrondi(data.moyenne.official)}
         </p>
       {/if}
     </div>
@@ -276,7 +276,7 @@
 {:else if id === 'dernieres-notes'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Dernières notes</h2>
+      <h2><Icone nom="notes" taille={18} />Dernières notes</h2>
       <span class="espace"></span>
       <a class="discret" href="/notes">Tout voir</a>
     </div>
@@ -301,7 +301,7 @@
 {:else if id === 'moyennes-matieres'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Par matière</h2>
+      <h2><Icone nom="notes" taille={18} />Par matière</h2>
       <span class="espace"></span>
       <a class="discret" href="/notes">Le relevé</a>
     </div>
@@ -329,7 +329,7 @@
 
 {:else if id === 'progression'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Progression</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="notes" taille={18} />Progression</h2></div>
     <div class="corps-panneau">
       {#if data.progression.length > 1}
         <div class="progression">
@@ -350,7 +350,7 @@
 
 {:else if id === 'simulateur'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Simuler une note</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="modifier" taille={18} />Simuler une note</h2></div>
     <div class="corps-panneau">
       <form method="GET" action="/notes" class="rangee" style="flex-wrap:wrap;gap:8px">
         <label class="pile" style="gap:4px;flex:1;min-width:150px">
@@ -373,7 +373,7 @@
 
 {:else if id === 'appreciation'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Conseil de classe</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="profil" taille={18} />Conseil de classe</h2></div>
     <div class="corps-panneau">
       {#if data.periode?.appreciation}
         <p>{data.periode.appreciation}</p>
@@ -389,7 +389,7 @@
 {:else if id === 'absences'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Vie scolaire</h2>
+      <h2><Icone nom="vie-scolaire" taille={18} />Vie scolaire</h2>
       <span class="espace"></span>
       {#if data.absences > 0}<span class="jeton erreur-jeton">À justifier</span>{/if}
     </div>
@@ -406,7 +406,7 @@
 
 {:else if id === 'encouragements'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Du conseil</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="vie-scolaire" taille={18} />Du conseil</h2></div>
     <div class="corps-panneau serre">
       {#each data.vieScolaire.filter((entree) => entree.kind === 'encouragement' || entree.kind === 'sanction') as entree (entree.id)}
         <article class="ligne">
@@ -426,7 +426,7 @@
 {:else if id === 'messages'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Messages</h2>
+      <h2><Icone nom="messages" taille={18} />Messages</h2>
       <span class="espace"></span>
       <a class="discret" href="/messages">Tout voir</a>
     </div>
@@ -448,7 +448,7 @@
 {:else if id === 'actualites'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Actualités</h2>
+      <h2><Icone nom="actualites" taille={18} />Actualités</h2>
       <span class="espace"></span>
       <a class="discret" href="/actualites">Tout voir</a>
     </div>
@@ -468,7 +468,7 @@
 {:else if id === 'documents'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Documents</h2>
+      <h2><Icone nom="documents" taille={18} />Documents</h2>
       <span class="espace"></span>
       <a class="discret" href="/documents">Tout voir</a>
     </div>
@@ -490,7 +490,7 @@
 {:else if id === 'manuels'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Manuels</h2>
+      <h2><Icone nom="manuels" taille={18} />Manuels</h2>
       <span class="espace"></span>
       <a class="discret" href="/manuels">Tout voir</a>
     </div>
@@ -514,7 +514,7 @@
 {:else if id === 'stockage'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>Fichiers récents</h2>
+      <h2><Icone nom="stockage" taille={18} />Fichiers récents</h2>
       <span class="espace"></span>
       <a class="discret" href="/cloud">Tout voir</a>
     </div>
@@ -535,7 +535,7 @@
 
 {:else if id === 'profil'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Ma scolarité</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="profil" taille={18} />Ma scolarité</h2></div>
     <div class="corps-panneau pile">
       <a class="rangee" href="/profil" style="text-decoration:none;color:inherit">
         <span class="pastille-profil" aria-hidden="true">{data.profil?.initiales ?? '?'}</span>
@@ -554,7 +554,7 @@
 
 {:else if id === 'echeance'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Prochaine échéance</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="calendrier" taille={18} />Prochaine échéance</h2></div>
     <div class="corps-panneau pile">
       {#if echeance}
         <span class="grand">{relativeDay(echeance, data.jour)}</span>
@@ -569,7 +569,7 @@
 
 {:else if id === 'raccourcis'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Aller à</h2></div>
+    <div class="tete-panneau"><h2><Icone nom="plus" taille={18} />Aller à</h2></div>
     <div class="corps-panneau">
       <div class="raccourcis">
         <a href="/emploi-du-temps">Emploi du temps</a>

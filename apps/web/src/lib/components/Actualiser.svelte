@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import { page } from '$app/state'
 
   /**
@@ -16,4 +17,4 @@
   })
 </script>
 
-<a class="pastille" {href} data-sveltekit-reload title="Recharger depuis ÉcoleDirecte">Actualiser</a>
+<a class="pastille" {href} data-sveltekit-reload title="Recharger depuis ÉcoleDirecte"><Icone nom="actualiser" taille={16} />Actualiser</a>

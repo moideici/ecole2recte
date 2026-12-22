@@ -10,7 +10,7 @@
 
 <svelte:head><title>Manuels numériques — ecole2recte</title></svelte:head>
 
-<EnTete surtitre="Ressources" titre="Manuels numériques"
+<EnTete titre="Manuels numériques"
 >
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>

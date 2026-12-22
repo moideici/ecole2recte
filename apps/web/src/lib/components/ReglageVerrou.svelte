@@ -88,12 +88,7 @@
 
 <section class="carte" style="margin-bottom:18px">
   <h2>Verrouillage de l’application</h2>
-  <p class="discret">
-    Un écran de code qui s’affiche après un temps d’inactivité, pour qu’on ne lise pas tes notes
-    sur un écran laissé ouvert. <strong>C’est une protection d’écran, pas un chiffrement :</strong>
-    elle ne protège pas contre quelqu’un qui maîtrise le navigateur. Le code reste sur cet
-    appareil et n’est jamais envoyé au serveur.
-  </p>
+  <p class="discret">Cache l’écran, ne chiffre rien.</p>
 
   {#if etat}
     <p style="margin-top:10px"><strong>Activé.</strong> {libelleDelai(etat.delai)}.</p>
@@ -146,6 +141,5 @@
 
 <section class="carte" style="margin-bottom:18px">
   <h2>Présentation</h2>
-  <p class="discret">Les trois pages d’accueil, si tu veux les revoir.</p>
   <button class="bouton" type="button" onclick={revoirPresentation} style="margin-top:8px">Revoir la présentation</button>
 </section>

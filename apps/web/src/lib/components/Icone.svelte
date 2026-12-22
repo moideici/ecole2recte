@@ -29,6 +29,14 @@
     | 'soleil'
     | 'lune'
     | 'auto'
+    | 'actualiser'
+    | 'modifier'
+    | 'fait'
+    | 'lu'
+    | 'salle'
+    | 'gauche'
+    | 'droite'
+    | 'recherche'
 
   const TRACES: Record<NomIcone, string> = {
     accueil: 'M3 10.5 12 3l9 7.5M5.5 9.5V20h13V9.5M9.5 20v-5.5h5V20',
@@ -50,6 +58,14 @@
     soleil: 'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2.5v2M12 19.5v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2.5 12h2M19.5 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
     lune: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
     auto: 'M12 3a9 9 0 1 0 0 18zM12 3a9 9 0 0 1 0 18',
+    actualiser: 'M20 12a8 8 0 1 1-2.6-5.9M20 3.5v4.5h-4.5',
+    modifier: 'M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4',
+    fait: 'M5 12.5l4.5 4.5L19 7.5',
+    lu: 'M3 9l9-5.5L21 9v11H3zM3 9l9 6 9-6',
+    salle: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+    gauche: 'M15 5l-7 7 7 7',
+    droite: 'M9 5l7 7-7 7',
+    recherche: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5 21 21',
   }
 </script>
 
@@ -58,7 +74,7 @@
 </script>
 
 <svg
-  class="icone"
+  class="icone i-{nom}"
   width={taille}
   height={taille}
   viewBox="0 0 24 24"

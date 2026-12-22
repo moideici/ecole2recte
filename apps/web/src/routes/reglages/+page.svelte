@@ -61,9 +61,6 @@
   <summary>Avancé</summary>
 <section class="carte" style="margin-bottom:18px">
   <h2>Modules de l’établissement</h2>
-  <p class="discret" style="margin:6px 0 12px">
-    Ce qu’ÉcoleDirecte déclare ouvert pour ce compte. Une section fermée n’est pas une panne.
-  </p>
   <ul class="liste">
     {#each data.modules as module (module.section)}
       <li>
@@ -87,11 +84,6 @@
       </li>
     {/each}
   </ul>
-  <p class="discret" style="margin-top:12px">
-    Une fonction d’écriture ne s’ouvre qu’après son aller-retour réel : l’action, puis sa
-    relecture depuis le serveur pour vérifier que ce qui est arrivé est bien ce qui a été
-    envoyé.
-  </p>
 </section>
 
 <section class="carte">
@@ -101,10 +93,6 @@
     <li><span>Jeton</span><span class="discret">{data.session.jeton ? 'présent (côté serveur)' : 'absent'}</span></li>
     <li><span>Version d’API déclarée</span><span class="discret">{data.session.version}</span></li>
   </ul>
-  <p class="discret" style="margin-top:12px">
-    Le jeton ne descend jamais jusqu’au navigateur : il reste sur le serveur, et le cookie ne
-    contient qu’un identifiant opaque.
-  </p>
 </section>
 </details>
 

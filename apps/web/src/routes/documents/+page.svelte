@@ -13,9 +13,7 @@
 <svelte:head><title>Documents — ecole2recte</title></svelte:head>
 
 <EnTete
-  surtitre="Espace numérique"
   titre="Documents"
-  soustitre={`${data.documents.length} document${data.documents.length > 1 ? 's' : ''}`}
 >
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>

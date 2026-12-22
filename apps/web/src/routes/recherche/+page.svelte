@@ -10,7 +10,7 @@
 </script>
 
 <svelte:head><title>Recherche — ecole2recte</title></svelte:head>
-<EnTete titre="Recherche" soustitre="Devoirs, messages reçus et notes" />
+<EnTete titre="Recherche" />
 <form method="GET" class="barre">
   <input class="champ" type="search" name="q" value={data.q} aria-label="Rechercher" placeholder="Une matière, un mot…" />
   <button class="bouton primaire">Rechercher</button>

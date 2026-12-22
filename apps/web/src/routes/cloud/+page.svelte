@@ -25,9 +25,7 @@
 <svelte:head><title>Espace de stockage — ecole2recte</title></svelte:head>
 
 <EnTete
-  surtitre="Ressources"
   titre="Espace de stockage"
-  soustitre={`${data.fichiers.length} fichier${data.fichiers.length > 1 ? 's' : ''}`}
 >
   {#snippet actions()}
     <Actualiser />

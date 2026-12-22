@@ -18,7 +18,6 @@
 <div class="boite">
 <span class="logo"><Lapin taille={44} corps="#ffffff" trait="var(--accent-plein)" /></span>
 <h1>ecole2recte</h1>
-<p class="espace-titre">Ton ÉcoleDirecte, en mieux.</p>
 
 {#if data.expiree && !form}
   <p class="erreur" role="alert" style="margin-top:18px">
@@ -54,10 +53,6 @@
   >
     <fieldset>
       <legend><h2>{question}</h2></legend>
-      <p class="discret" style="margin:6px 0 12px">
-        ÉcoleDirecte demande cette vérification pour un nouvel appareil. La réponse vient de
-        toi : l'application ne la devine pas.
-      </p>
       {#each propositions as proposition, index (proposition)}
         <label class="choix">
           <input type="radio" name="choix" value={proposition} required checked={index === 0} />
@@ -99,7 +94,7 @@
       <span>
         <strong>Rester connecté</strong>
         <span class="discret" style="display:block;font-size:0.82rem">
-          Mot de passe chiffré sur le serveur, effacé à la déconnexion.
+          Mot de passe chiffré
         </span>
       </span>
     </label>
@@ -110,7 +105,7 @@
       l'a montré. Ce n'est pas un contournement : c'est la même réponse, donnée d'avance.
     -->
     <details class="avance">
-      <summary>Éviter la question de sécurité <span class="option">facultatif</span></summary>
+      <summary>Question de sécurité <span class="option">facultatif</span></summary>
       <div class="pile" style="gap:10px;margin-top:10px">
         <label class="pile" style="gap:6px">
           <span class="minuscule">Date de naissance</span>
@@ -120,11 +115,6 @@
           <span class="minuscule">Classe</span>
           <input class="champ" name="classe" autocomplete="off" placeholder="1ERE G2" />
         </label>
-        <span class="discret" style="font-size:0.82rem">
-          ÉcoleDirecte tire sa question au hasard : l’année, le jour ou le mois de naissance,
-          la date entière, ou la classe. Ces deux champs y répondent. Rien n’est conservé — et
-          si aucune proposition ne correspond exactement, la question te sera posée.
-        </span>
       </div>
     </details>
     <button class="bouton primaire" disabled={envoi}>{envoi ? 'Connexion…' : 'Se connecter'}</button>
@@ -132,7 +122,7 @@
 
   {#if data.demo}
     <form method="POST" action="?/demo" class="pile demo">
-      <p class="discret">Démonstration sur données inventées</p>
+      <p class="discret">Démo</p>
       <button class="bouton primaire" name="profil" value="eleve">Voir l’espace élève</button>
       <button class="bouton" name="profil" value="prof">Voir l’espace professeur</button>
     </form>
@@ -146,7 +136,6 @@
   .boite { width: min(400px, 100%); padding: 32px 32px 28px; text-align: center; background: var(--surface); color: var(--encre); border-radius: 26px; box-shadow: 0 30px 70px -20px rgb(0 0 0 / 55%); }
   .logo { display: inline-grid; place-items: center; width: 72px; height: 72px; border-radius: 22px; background: var(--accent-plein); }
   h1 { margin-top: 14px; font-size: 1.7rem; font-weight: 800; }
-  .espace-titre { color: var(--encre-douce); }
   .boite :global(form), .boite .erreur { text-align: left; }
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { padding: 0; }

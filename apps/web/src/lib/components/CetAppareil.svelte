@@ -18,11 +18,7 @@
 <section class="carte" style="margin-bottom:18px">
   <h2>Cet appareil</h2>
   {#if coffre.present}
-    <p>
-      <strong>Reconnu.</strong> Si la session disparaît, elle se rouvre toute seule : le mot de
-      passe et la réponse à la question de sécurité sont gardés chiffrés sur le serveur, jamais
-      dans le navigateur.
-    </p>
+    <p><strong>Reconnu</strong> · reconnexion automatique</p>
     {#if pause}
       <p class="erreur" role="status"><strong>Reconnexion automatique en pause.</strong> {pause}</p>
     {/if}
@@ -33,21 +29,15 @@
     <form method="POST" action="?/oublierAppareil" use:enhance style="margin-top:12px">
       <button class="bouton">Oublier cet appareil</button>
     </form>
-    <p class="discret" style="margin-top:8px">
-      Tu resteras connecté jusqu’à la fin de la session en cours, puis il faudra retaper le mot de passe.
-    </p>
   {:else}
-    <p>
-      Cet appareil n’est pas gardé : une session perdue ramène à la page de connexion. Coche
-      « Rester connecté » à ta prochaine connexion pour ne plus rien retaper.
-    </p>
+    <p class="discret">Non gardé. Coche « Rester connecté » à la connexion.</p>
   {/if}
 </section>
 
 <section class="carte" style="margin-bottom:18px">
   <h2>Journal des chargements</h2>
   {#if recents.length === 0}
-    <p class="discret">Rien pour l’instant : les 30 derniers chargements de pages apparaîtront ici.</p>
+    <p class="discret">Vide.</p>
   {:else}
     <!-- Un chemin long élargit le tableau : il défile seul, jamais la page (téléphone). -->
     <div class="enveloppe-large">
@@ -65,7 +55,6 @@
       </tbody>
     </table>
     </div>
-    <p class="discret" style="margin-top:8px">Seule la forme est gardée : pas de date de devoir, pas de nom, pas de note.</p>
   {/if}
 </section>
 

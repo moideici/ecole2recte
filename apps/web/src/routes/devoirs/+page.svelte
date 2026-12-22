@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import { filtrerDevoirs, joursAvantControle, type Filtre } from '$lib/devoirs.js'
   import { enhance } from '$app/forms'
   import EnTete from '$lib/components/EnTete.svelte'
@@ -48,7 +49,6 @@
 
 <EnTete
   titre="Travail à faire"
-  surtitre="à la maison"
   soustitre={restants === 0
     ? 'Rien à faire pour l’instant'
     : `${restants} devoir${restants > 1 ? 's' : ''}${evaluations > 0 ? ` · ${evaluations} évaluation${evaluations > 1 ? 's' : ''}` : ''}`}
@@ -120,7 +120,7 @@
               {#if devoir.attachments.length > 0}
                 <span class="jeton">{devoir.attachments.length} pièce{devoir.attachments.length > 1 ? 's' : ''} jointe{devoir.attachments.length > 1 ? 's' : ''}</span>
               {/if}
-              <a class="pastille" href={`/devoirs/${date}#${devoir.id}`}>Voir le cours</a>
+              <a class="pastille" href={`/devoirs/${date}#${devoir.id}`}><Icone nom="manuels" taille={16} />Cours</a>
             </p>
           </article>
         {/each}

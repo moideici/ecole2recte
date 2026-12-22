@@ -166,7 +166,7 @@ a.carte:hover, button.carte:hover { background: var(--surface-2); }
 .bouton.discret-bouton { background: transparent; color: var(--encre-douce); }
 
 .pastille {
-  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 14px; border-radius: 999px;
   border: 1px solid var(--trait); background: var(--surface); color: var(--encre); font: inherit;
   font-size: 0.85rem; font-weight: 600; cursor: pointer; white-space: nowrap; text-decoration: none; transition: background 0.12s;
 }
@@ -291,3 +291,20 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 /* Verrouillage : tout sauf l'écran du verrou est masqué, y compris pour les lecteurs d'écran. */
 :root[data-verrou] body > div > :not(.verrou) { visibility: hidden; }
 
+
+/* Les icônes bougent un peu au survol de ce qui les porte. */
+.icone { transform-origin: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button, summary, .panneau > .tete-panneau):hover .icone { animation: i-saut 0.5s ease; }
+  :is(a, button, summary, .panneau > .tete-panneau):hover :is(.i-actualiser, .i-reglages) { animation: i-tour 0.6s ease; }
+  :is(a, button, summary, .panneau > .tete-panneau):hover :is(.i-messages, .i-actualites, .i-modifier) { animation: i-secoue 0.5s ease; }
+  :is(a, button):hover .i-gauche { animation: i-gauche 0.5s ease; }
+  :is(a, button):hover .i-droite { animation: i-droite 0.5s ease; }
+}
+@keyframes i-saut { 40% { transform: translateY(-3px) scale(1.08); } }
+@keyframes i-tour { to { transform: rotate(360deg); } }
+@keyframes i-secoue { 25% { transform: rotate(-12deg); } 60% { transform: rotate(10deg); } }
+@keyframes i-gauche { 40% { transform: translateX(-4px); } }
+@keyframes i-droite { 40% { transform: translateX(4px); } }
+.panneau > .tete-panneau h2 { display: flex; align-items: center; gap: 8px; }
+.panneau > .tete-panneau h2 .icone { color: var(--accent); }

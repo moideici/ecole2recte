@@ -33,7 +33,7 @@
 
 <svelte:head><title>Notes — ecole2recte</title></svelte:head>
 
-<EnTete titre="Notes" soustitre={data.periode?.name ?? ''}>
+<EnTete titre="Notes">
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
 
@@ -46,8 +46,8 @@
     </span>
   {/if}
   <span class="groupe" role="group" aria-label="Affichage">
-    <button aria-pressed={vue === 'dernieres'} onclick={() => (vue = 'dernieres')}>Par ordre chronologique</button>
-    <button aria-pressed={vue === 'releve'} onclick={() => (vue = 'releve')}>Par matière</button>
+    <button aria-pressed={vue === 'dernieres'} onclick={() => (vue = 'dernieres')}>Récentes</button>
+    <button aria-pressed={vue === 'releve'} onclick={() => (vue = 'releve')}>Matières</button>
   </span>
 </div>
 
@@ -82,32 +82,7 @@
 
     <CourbeMoyenne points={data.courbeGenerale} />
     {#if data.generale.origin === 'recomputed'}
-      <!--
-        Le point de la demande : la moyenne publiée est celle d'avant la dernière note. La
-        montrer reviendrait à cacher cette note ; on montre la nôtre, et on dit exactement
-        laquelle manquait pour que le chiffre reste vérifiable.
-      -->
-      <p class="explication">
-        L’établissement publie <strong class="nombre">{arrondi(data.generale.official)}</strong>, calculée
-        avant {data.generale.behind.length > 1
-          ? `les ${data.generale.behind.length} dernières notes`
-          : 'la dernière note'} :
-        {#each data.generale.behind.slice(0, 3) as note, index (note.id)}
-          <!-- Le lien bascule sur la chronologie : la note visée dormirait sinon dans une
-               matière repliée, et cliquer ne montrerait rien. -->
-          {index > 0 ? ', ' : ''}<a href={`#note-${note.id}`} onclick={() => (vue = 'dernieres')}
-            >{note.subject}{note.value !== undefined ? ` ${brut(note.value)}/${note.scale}` : ''}{note.date
-              ? ` du ${shortDate(note.date)}`
-              : ''}</a
-          >{/each}{data.generale.behind.length > 3 ? '…' : ''} — la moyenne affichée ici est la
-        nôtre, notes et coefficients connus compris. Celle du bulletin reprendra la main dès
-        qu’elle aura rattrapé.
-      </p>
-    {:else if data.generale.origin === 'computed'}
-      <p class="explication">
-        L’établissement ne publie pas de moyenne générale : celle-ci est calculée à partir des
-        moyennes de matières, pondérées par leur coefficient. Elle peut différer du bulletin.
-      </p>
+      <p class="discret">Bulletin : <span class="nombre">{arrondi(data.generale.official)}</span></p>
     {/if}
   </div>
 </section>
@@ -125,13 +100,6 @@
     </div>
   </section>
 {/if}
-
-<details class="panneau" style="padding:14px">
-  <summary>Comprendre les moyennes et les nouveautés</summary>
-  <p>Une moyenne officielle est fournie par ÉcoleDirecte. Une moyenne calculée par l’appli utilise les notes et coefficients connus ; elle peut différer du bulletin. Le bulletin peut être en retard sur les dernières notes saisies : si l’application détecte ce retard, elle affiche son calcul en attendant sa mise à jour.</p>
-  <p>Les courbes sont des moyennes cumulées calculées, regroupées par date de devoir. La générale pondère les moyennes de matières par leur coefficient. Les notes sans date, sans valeur ou hors moyenne sont exclues des courbes ; celles-ci peuvent donc différer de la moyenne affichée.</p>
-  <p>« Nouveau » apparaît le jour de saisie et les deux jours suivants. Sans date de saisie, la date du devoir sert de repli : une note ancienne saisie tardivement peut alors ne pas être signalée. Les écarts à la classe sont en points sur le barème du devoir. Les repères de classe fournis par ÉcoleDirecte sont officiels.</p>
-</details>
 
 <Simulateur matieres={data.matieres} notes={data.notes} periode={data.periode?.code ?? ''} />
 
@@ -158,7 +126,7 @@
             <span class="etiquette-matiere">{note.subject}</span>
             <p class="note-titre">{note.label || 'Évaluation'} {#if isNewGrade(note, data.jour)}<span class="jeton accent">Nouveau</span>{/if}</p>
             <p class="discret">
-              {[note.kind, note.date ? longDate(note.date) : '', `coef. ${note.coefficient}`].filter(Boolean).join(' · ')}
+              coef. {note.coefficient}
             </p>
             {#if !note.counted}<p class="jeton alerte">Ne compte pas dans la moyenne</p>{/if}
             {#if note.comment}<p class="discret" style="margin-top:4px">{note.comment}</p>{/if}
@@ -202,8 +170,7 @@
             </span>
             <span class="jeton">{averageLabel(matiere.verdict.origin)}</span>
             {#if matiere.notes.length > 0}
-              <!-- Pronote montre les notes sur la ligne même : on n'ouvre pas huit matières pour les lire. -->
-              <span class="pastilles-notes">
+                            <span class="pastilles-notes">
                 {#each matiere.notes.slice(0, 8) as note (note.id)}
                   <span
                     class="pastille-note nombre"
@@ -297,14 +264,6 @@
   .reperes dt { color: var(--encre-douce); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 650; }
   .reperes dd { margin: 0; font-weight: 650; }
 
-  .explication {
-    margin-top: 12px;
-    padding: 10px 12px;
-    background: var(--alerte-doux);
-    color: var(--encre);
-    border-radius: var(--rayon);
-    font-size: 0.88rem;
-  }
 
   /* ————————————————————————————— relevé */
 

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import ExportsEdt from '$lib/components/ExportsEdt.svelte'
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
@@ -52,9 +53,6 @@
 <EnTete
   surtitre={data.vue === 'semaine' ? `Semaine du ${shortDate(data.debutSemaine)}` : relativeDay(data.selection, data.jour)}
   titre="Emploi du temps"
-  soustitre={data.vue === 'jour'
-    ? `${data.duJour.filter((cours) => !cours.canceled).length} cours · ${duration(minutesDuJour)}`
-    : `${data.semaine.reduce((total, jour) => total + jour.cours, 0)} cours`}
 >
   {#snippet actions()}
     <div class="onglets sans-marge" role="group" aria-label="Vue">
@@ -71,12 +69,12 @@
   <a
     class="pastille"
     href={lien(data.vue === 'jour' ? previousSchoolDay(data.selection) : addDays(data.selection, -7))}
-  >‹ {data.vue === 'jour' ? 'Jour précédent' : 'Semaine précédente'}</a>
-  <a class="pastille" href={`?vue=${data.vue}`}>Aujourd’hui</a>
+  ><Icone nom="gauche" taille={16} />Avant</a>
+  <a class="pastille" href={`?vue=${data.vue}`}><Icone nom="calendrier" taille={16} />Aujourd’hui</a>
   <a
     class="pastille"
     href={lien(data.vue === 'jour' ? nextSchoolDay(data.selection) : addDays(data.selection, 7))}
-  >{data.vue === 'jour' ? 'Jour suivant' : 'Semaine suivante'} ›</a>
+  >Après<Icone nom="droite" taille={16} /></a>
 </div>
 
 {#if data.erreur}
@@ -100,7 +98,7 @@
     <div class="rangee" style="flex-wrap:wrap">
       <h2 class="titre-jour">{longDate(data.selection)}</h2>
       <span class="espace"></span>
-      <a class="pastille" href={`/devoirs/${data.selection}`}>Travail et contenu des séances ›</a>
+      <a class="pastille" href={`/devoirs/${data.selection}`}><Icone nom="devoirs" taille={16} />Séances</a>
     </div>
     {#each fusionnerCours(data.duJour) as cours (cours.id)}
       {#each pauses(data.duJour).filter((pause) => pause.end === cours.start) as pause}

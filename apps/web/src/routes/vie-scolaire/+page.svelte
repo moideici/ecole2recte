@@ -43,7 +43,6 @@
 
 <EnTete
   titre="Vie scolaire"
-  soustitre={`${data.compteurs.absences} absence${data.compteurs.absences > 1 ? 's' : ''} · ${data.compteurs.retards} retard${data.compteurs.retards > 1 ? 's' : ''}`}
 >
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>

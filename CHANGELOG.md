@@ -9,6 +9,7 @@ Toutes les évolutions notables de ce projet. Les versions suivent [SemVer](http
 
 ### Changé
 - Nouvelle interface : barre unique, cartes, police Plus Jakarta Sans, connexion refaite.
+- Menu et cartes en icônes légendées, animées au survol ; textes explicatifs raccourcis ou retirés.
 - Cachés par défaut : Manuels, Stockage, détail des notes ; les tuiles et catégories vides aussi.
 
 ### Corrigé

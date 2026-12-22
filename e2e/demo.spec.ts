@@ -26,7 +26,7 @@ async function naviguer(page: Page, nom: string) {
 }
 
 const sections = [
-  { nom: 'Accueil', chemin: '/', titre: 'Salut Camille', contenu: 'Travail à faire' },
+  { nom: 'Accueil', chemin: '/', titre: 'Salut Camille', contenu: 'À faire' },
   { nom: 'Emploi du temps', chemin: '/emploi-du-temps', titre: 'Emploi du temps', contenu: 'Mathématiques' },
   { nom: 'Travail à faire', chemin: '/devoirs', titre: 'Travail à faire', contenu: 'Mathématiques' },
   { nom: 'Notes', chemin: '/notes', titre: 'Notes', contenu: 'Moyenne générale' },

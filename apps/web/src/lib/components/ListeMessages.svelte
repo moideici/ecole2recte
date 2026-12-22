@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import { onMount } from 'svelte'
   import { lireEtat, basculer, estNouveau } from '$lib/luLocal.js'
   import EnTete from '$lib/components/EnTete.svelte'
@@ -90,7 +91,6 @@
   <ErreurSection message="La messagerie n’a pas pu être chargée." cause={erreur.message} />
 {/if}
 
-<p class="discret">Ce marquage reste sur cet appareil, rien n'est modifié chez ÉcoleDirecte.</p>
 
 <section class="panneau">
   <div class="corps-panneau serre">
@@ -106,10 +106,9 @@
         <span class="quand discret">
           {#if message.date}{listStamp(message.date, jour)}{/if}
           {#if message.date && estNouveau(message.date.slice(0, 10), jour)}<span class="jeton accent">Nouveau</span>{/if}
-          {#if !estLu(message)}<span class="jeton accent">Non lu</span>{/if}
         </span>
       </a>
-      <button class="pastille" onclick={() => marquer(message)}>Marquer comme {estLu(message) ? "non lu" : "lu"}</button>
+      <button class="pastille" onclick={() => marquer(message)} aria-label={estLu(message) ? 'Marquer comme non lu' : 'Marquer comme lu'}><Icone nom={estLu(message) ? 'messages' : 'lu'} taille={15} />{estLu(message) ? 'Non lu' : 'Lu'}</button>
       </div>
     {:else}
       <div style="padding:14px">
@@ -133,7 +132,7 @@
 </div>
 </div>
 <div class="lecture" aria-hidden="true">
-  <p>Aucun message n’est sélectionné</p>
+  <p>Choisis un message</p>
   <svg width="200" height="220" viewBox="0 0 200 220">
     <path d="M20 115l80-14 80 14-80 16z" fill="#573700" />
     <g transform="translate(36 2)"><Lapin taille={128} corps="var(--accent-plein)" trait="#ffffff" /></g>

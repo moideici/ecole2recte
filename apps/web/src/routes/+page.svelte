@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import { page } from '$app/state'
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
@@ -46,7 +47,7 @@
 <EnTete titre={`Salut ${data.profil?.nom?.split(' ')[0] ?? ''}`} surtitre={longDate(data.jour)} soustitre={parent ? 'Vue parent' : ''}>
   {#snippet actions()}
     <a class="pastille" href={ouvert ? '/' : '/?personnaliser=1'} aria-current={ouvert}>
-      {ouvert ? 'Terminer' : 'Personnaliser'}
+      <Icone nom={ouvert ? 'fait' : 'modifier'} taille={16} />{ouvert ? 'Terminer' : 'Personnaliser'}
     </a>
     <Actualiser />
   {/snippet}
@@ -63,18 +64,13 @@
   -->
   <form method="POST" action="?/disposition" class="panneau reglage">
     <div class="tete-panneau">
-      <h2>Ce que je veux sur mon accueil</h2>
+      <h2>Mon accueil</h2>
       <span class="espace"></span>
       <button class="bouton" name="reinitialiser" value="1">Remettre par défaut</button>
       <button class="bouton primaire">Enregistrer</button>
     </div>
 
     <div class="corps-panneau">
-      <p class="discret" style="margin-bottom:12px">
-        L’ordre est celui de la liste, et c’est celui du téléphone. Sur un écran large, les
-        tuiles se répartissent en colonnes pour ne pas laisser de trous. Le choix reste sur
-        cet appareil, et seules les sections utiles sont chargées.
-      </p>
 
       {#if actifs.length > 0}
         <p class="minuscule">Affichés · {actifs.length}</p>
@@ -98,14 +94,13 @@
           {/each}
         </ol>
       {:else}
-        <p class="discret">Aucune tuile affichée. Coche ci-dessous ce que tu veux voir.</p>
+        <p class="discret">Aucune tuile.</p>
       {/if}
 
       {#each FAMILLES as famille (famille.cle)}
         {@const dedans = disponibles.filter((entree) => entree.famille === famille.cle && !data.disposition.includes(entree.id))}
         {#if dedans.length > 0}
           <p class="minuscule" style="margin-top:16px">{famille.nom}</p>
-          <p class="discret" style="font-size:0.84rem">{famille.phrase}</p>
           <div class="a-ajouter">
             {#each dedans as entree (entree.id)}
               <label class="proposition">
@@ -118,9 +113,6 @@
         {/if}
       {/each}
 
-      <p class="discret" style="margin-top:16px">
-        Les tuiles d’un module que l’établissement n’a pas ouvert ne sont pas proposées.
-      </p>
     </div>
   </form>
 {/if}
@@ -138,7 +130,7 @@
   {:else}
     <Vide
       titre="Accueil vide"
-      description="Aucune tuile n’est affichée. Ouvre « Personnaliser » pour en choisir."
+      
     />
   {/each}
 </div>

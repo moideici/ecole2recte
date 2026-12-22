@@ -7,7 +7,7 @@
 </script>
 
 <figure>
-  <figcaption>Évolution · calculée par l’appli, sur 20</figcaption>
+  <figcaption>Évolution</figcaption>
   {#if points.length > 0}
     <svg viewBox="0 0 320 108" role="img" aria-label="Évolution de la moyenne cumulée sur 20">
       <path d="M12 16V96H308 M12 56H308" fill="none" stroke="var(--bordure)" />
@@ -16,9 +16,8 @@
         <circle cx={x(index)} cy={y(point.value)} r="3" fill="var(--accent)"><title>{shortDate(point.date)} : {nombre(point.value)}/20</title></circle>
       {/each}
     </svg>
-    <p class="discret">{points.length} point{points.length > 1 ? 's' : ''} : {nombre(points[0]!.value)}/20 le {shortDate(points[0]!.date)}, puis {nombre(points[points.length - 1]!.value)}/20 le {shortDate(points[points.length - 1]!.date)}.</p>
   {:else}
-    <p class="discret">Pas de note chiffrée et datée pour tracer une évolution.</p>
+    <p class="discret">Pas encore de courbe.</p>
   {/if}
 </figure>
 

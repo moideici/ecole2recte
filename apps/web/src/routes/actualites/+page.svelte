@@ -11,7 +11,7 @@
 
 <svelte:head><title>Actualités — ecole2recte</title></svelte:head>
 
-<EnTete surtitre="Vie de l’établissement" titre="Actualités"
+<EnTete titre="Actualités"
 >
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
