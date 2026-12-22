@@ -3,8 +3,9 @@
   "name": "ecole2recte — essai de connexion",
   "version": "0.1.0",
   "description": "Vérifie que la connexion à ÉcoleDirecte passe depuis ce navigateur.",
+  "browser_specific_settings": { "gecko": { "id": "ecole2recte@moideici.tech", "strict_min_version": "128.0" } },
   "permissions": ["cookies"],
   "host_permissions": ["https://*.ecoledirecte.com/*"],
-  "background": { "service_worker": "fond.js" },
+  "background": { "scripts": ["fond.js"] },
   "action": { "default_title": "ecole2recte" }
 }

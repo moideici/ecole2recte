@@ -21,6 +21,11 @@ const formulaire = document.querySelector('form')!
 const sortie = document.querySelector('output')!
 formulaire.addEventListener('submit', async (event) => {
   event.preventDefault()
+  // Firefox peut laisser l'accès au site en attente : on le demande pendant le clic.
+  if (!(await chrome.permissions.request({ origins: ['https://*.ecoledirecte.com/*'] }))) {
+    sortie.textContent = '❌ Autorisation refusée.'
+    return
+  }
   const champs = new FormData(formulaire)
   sortie.textContent = '…'
   const client = new EcoleDirecteClient({ engine: moteur })
