@@ -14,14 +14,14 @@
 
 <svelte:head><title>Connexion — ecole2recte</title></svelte:head>
 
-<div class="marque-connexion">
-  <span class="pastille-lapin"><Lapin taille={64} corps="#ffffff" trait="var(--accent-plein)" /></span>
+<header class="bandeau">
   <h1>ecole2recte</h1>
-</div>
-<p class="discret" style="margin-top:6px;text-align:center">
-  Un client ÉcoleDirecte lisible, sur ordinateur comme sur téléphone, pour les élèves, les
-  familles et les professeurs.
-</p>
+</header>
+
+<div class="fond">
+<div class="boite">
+<p class="espace-titre">Espace Élèves, Parents et Professeurs</p>
+<Lapin taille={66} corps="var(--accent)" trait="var(--surface)" />
 
 {#if data.expiree && !form}
   <p class="erreur" role="alert" style="margin-top:18px">
@@ -102,8 +102,7 @@
       <span>
         <strong>Rester connecté</strong>
         <span class="discret" style="display:block;font-size:0.82rem">
-          Le mot de passe est chiffré sur le serveur pour rouvrir la session toute seule,
-          sans rien retaper, y compris la question de sécurité. Se déconnecter l’efface.
+          Mot de passe chiffré sur le serveur, effacé à la déconnexion.
         </span>
       </span>
     </label>
@@ -134,37 +133,31 @@
     <button class="bouton primaire" disabled={envoi}>{envoi ? 'Connexion…' : 'Se connecter'}</button>
   </form>
 
-  <p class="discret" style="margin-top:22px">
-    Les identifiants servent à la connexion et ne sont pas conservés. Le jeton de session
-    reste sur le serveur : le navigateur ne reçoit qu'un identifiant opaque.
-  </p>
-
   {#if data.demo}
-    <form method="POST" action="?/demo" class="carte pile demo">
-      <p style="font-weight:600">Pas encore de compte branché ?</p>
-      <p class="discret">
-        L’application tourne sur des données entièrement inventées : rien ne part vers
-        ÉcoleDirecte.
-      </p>
+    <form method="POST" action="?/demo" class="pile demo">
+      <p class="discret">Démonstration sur données inventées</p>
       <button class="bouton primaire" name="profil" value="eleve">Voir l’espace élève</button>
       <button class="bouton" name="profil" value="prof">Voir l’espace professeur</button>
     </form>
   {/if}
 {/if}
+</div>
+</div>
+
+<footer class="pied">
+  <span>Client ÉcoleDirecte libre</span>
+  <span class="pied-marque"><Lapin taille={24} corps="#ffffff" trait="var(--chrome-menu)" /> ecole2recte</span>
+</footer>
 
 <style>
-  .marque-connexion { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .pastille-lapin {
-    display: grid;
-    place-items: center;
-    width: 96px;
-    height: 96px;
-    border-radius: var(--rayon-vedette);
-    background: var(--accent-plein);
-    color: #fff;
-  }
-  /* Le nom, comme sur l'écran de connexion de l'application : gras, à l'accent. */
-  .marque-connexion h1 { color: var(--accent-fort); }
+  .bandeau { display: grid; place-items: center; min-height: 47px; background: var(--surface); }
+  .bandeau h1 { font-size: 1.54rem; text-transform: uppercase; color: var(--encre-douce); }
+  .fond { display: grid; justify-content: center; align-content: center; min-height: calc(100vh - 107px); padding: 24px 12px; background: var(--accent-plein); }
+  .boite { width: min(370px, calc(100vw - 24px)); padding: 16px 28px 28px; text-align: center; background: var(--surface); color: var(--encre); border-radius: var(--rayon); box-shadow: 0 0 14px rgb(0 0 0 / 25%); }
+  .espace-titre { font-weight: 600; font-size: 1.08rem; margin-bottom: 12px; }
+  .boite :global(form), .boite .erreur { text-align: left; }
+  .pied { display: flex; flex-wrap: wrap; align-items: center; min-height: 60px; padding: 8px 16px; background: var(--chrome-menu); color: #ffffff; font-size: 0.85rem; }
+  .pied-marque { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto; font-size: 1.38rem; font-weight: 700; }
   fieldset { border: 0; margin: 0; padding: 0; }
   legend { padding: 0; }
   .choix {
@@ -174,7 +167,7 @@
     min-height: 48px;
     padding: 4px 14px;
     border: 1px solid var(--bordure);
-    border-radius: var(--rayon-bouton);
+    border-radius: var(--rayon-petit);
     background: var(--surface);
     margin-bottom: 8px;
     cursor: pointer;
@@ -184,7 +177,7 @@
   .option { text-transform: none; letter-spacing: 0; font-weight: 400; opacity: 0.75; font-size: 0.82rem; }
   .avance {
     border: 1px solid var(--bordure);
-    border-radius: var(--rayon-bouton);
+    border-radius: var(--rayon-petit);
     background: var(--surface);
     padding: 10px 14px;
   }
@@ -196,7 +189,7 @@
     min-height: 48px;
     padding: 12px 14px;
     border: 1px solid var(--bordure);
-    border-radius: var(--rayon-bouton);
+    border-radius: var(--rayon-petit);
     background: var(--surface);
     cursor: pointer;
   }

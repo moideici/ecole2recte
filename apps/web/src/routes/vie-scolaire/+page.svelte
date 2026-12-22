@@ -42,25 +42,28 @@
 <svelte:head><title>Vie scolaire — ecole2recte</title></svelte:head>
 
 <EnTete
-  surtitre="Vie scolaire"
-  titre="Absences et retards"
+  titre="Carnet de correspondance"
   soustitre={`${data.compteurs.absences} absence${data.compteurs.absences > 1 ? 's' : ''} · ${data.compteurs.retards} retard${data.compteurs.retards > 1 ? 's' : ''}`}
 >
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
 
 {#if data.compteurs.nonJustifiees > 0}
-  <p class="erreur" style="margin-bottom:14px">
+  <p class="erreur" style="margin:8px 0">
     {data.compteurs.nonJustifiees} absence{data.compteurs.nonJustifiees > 1 ? 's' : ''} non justifiée{data.compteurs.nonJustifiees > 1 ? 's' : ''}.
   </p>
 {/if}
 
-<div class="onglets" role="group" aria-label="Filtre">
+<div class="volets">
+<div class="categories" role="group" aria-label="Filtre">
   {#each FILTRES as [valeur, libelle] (valeur)}
-    <button aria-pressed={filtre === valeur} onclick={() => (filtre = valeur)}>{libelle}</button>
+    <button aria-pressed={filtre === valeur} onclick={() => (filtre = valeur)}>
+      <span>{libelle}</span>
+      <em>{valeur === 'tout' ? data.evenements.length : data.evenements.filter((entry) => entry.kind === valeur).length}</em>
+    </button>
   {/each}
 </div>
-
+<div class="fiches">
 {#if data.erreur}
   <ErreurSection message="La vie scolaire n’a pas pu être chargée." cause={data.erreur.message} />
 {/if}
@@ -95,8 +98,21 @@
     {/each}
   </div>
 </section>
+</div>
+</div>
 
 <style>
+  .volets { display: grid; grid-template-columns: 345px minmax(0, 785px); gap: 16px; }
+  .categories { display: flex; flex-direction: column; padding: 8px 8px 0 0; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); min-height: 60vh; }
+  .categories button { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--bordure); background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+  .categories button[aria-pressed='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
+  em { font-style: normal; }
+  .fiches .panneau { box-shadow: none; }
+  @media (max-width: 800px) {
+    .volets { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .categories { flex-direction: row; overflow-x: auto; min-height: 0; box-shadow: none; padding: 8px 0; }
+    .categories button { flex: none; }
+  }
   .evenement {
     display: flex;
     align-items: flex-start;

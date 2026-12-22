@@ -148,7 +148,7 @@
 {:else if id === 'a-faire'}
   <section class="panneau">
     <div class="tete-panneau">
-      <h2>À faire</h2>
+      <h2>Travail à faire pour les prochains jours</h2>
       <span class="espace"></span>
       <a class="discret" href="/devoirs">Tout voir</a>
     </div>
@@ -178,7 +178,7 @@
 
 {:else if id === 'evaluations'}
   <section class="panneau">
-    <div class="tete-panneau"><h2>Évaluations annoncées</h2></div>
+    <div class="tete-panneau"><h2>Prochains DS</h2></div>
     <div class="corps-panneau serre">
       {#each data.evaluations as devoir (devoir.id)}
         <a class="ligne" href={`/devoirs/${devoir.dueDate}#${devoir.id}`} style={teinte(devoir.subject)}>

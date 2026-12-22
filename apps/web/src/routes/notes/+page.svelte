@@ -13,7 +13,7 @@
   let { data }: { data: PageData } = $props()
 
   /** Le relevé par matière, ou la chronologie : deux questions, deux lectures. */
-  let vue = $state<'releve' | 'dernieres'>('releve')
+  let vue = $state<'releve' | 'dernieres'>('dernieres')
 
   function arrondi(valeur: number | undefined | null): string {
     return valeur === undefined || valeur === null ? '—' : valeur.toFixed(2).replace('.', ',')
@@ -33,23 +33,30 @@
 
 <svelte:head><title>Notes — ecole2recte</title></svelte:head>
 
-<EnTete surtitre="Relevé de notes" titre="Notes" soustitre={data.periode?.name ?? ''}
->
+<EnTete titre="Mes notes" soustitre={data.periode?.name ?? ''}>
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
 
-{#if data.periodes.length > 1}
-  <div class="onglets" role="group" aria-label="Période">
-    {#each data.periodes as periode (periode.code)}
-      <a href={`?periode=${periode.code}`} aria-current={periode.code === data.periode?.code}>{periode.name}</a>
-    {/each}
-  </div>
-{/if}
+<div class="onglets">
+  {#if data.periodes.length > 1}
+    <span class="groupe" role="group" aria-label="Période">
+      {#each data.periodes as periode (periode.code)}
+        <a href={`?periode=${periode.code}`} aria-current={periode.code === data.periode?.code}>{periode.name}</a>
+      {/each}
+    </span>
+  {/if}
+  <span class="groupe" role="group" aria-label="Affichage">
+    <button aria-pressed={vue === 'dernieres'} onclick={() => (vue = 'dernieres')}>Par ordre chronologique</button>
+    <button aria-pressed={vue === 'releve'} onclick={() => (vue = 'releve')}>Par matière</button>
+  </span>
+</div>
 
 {#if data.erreur}
   <ErreurSection message="Les notes n’ont pas pu être chargées." cause={data.erreur.message} />
 {/if}
 
+<div class="volets">
+<div class="cote">
 <!--
   La moyenne générale en tête, comme sur un bulletin : c'est le chiffre qu'on vient chercher.
   Ce qui suit dit d'où il vient — du bulletin, ou de notre calcul, et pourquoi.
@@ -106,7 +113,7 @@
 </section>
 
 {#if data.periode?.appreciation}
-  <section class="panneau" style="margin-top:18px">
+  <section class="panneau">
     <div class="tete-panneau"><h2>Conseil de classe</h2></div>
     <div class="corps-panneau">
       <p>{data.periode.appreciation}</p>
@@ -119,16 +126,17 @@
   </section>
 {/if}
 
-<!--
-  Deux façons de lire les mêmes notes, parce qu'on vient chercher deux choses différentes :
-  « où j'en suis dans cette matière » (le relevé), et « qu'est-ce qui vient de tomber »
-  (les dernières). N'offrir que la première oblige à ouvrir huit matières pour le savoir.
--->
-<div class="onglets" style="margin-top:18px" role="group" aria-label="Affichage">
-  <button aria-pressed={vue === 'releve'} onclick={() => (vue = 'releve')}>Par matière</button>
-  <button aria-pressed={vue === 'dernieres'} onclick={() => (vue = 'dernieres')}>Dernières notes</button>
-</div>
+<details class="panneau" style="padding:14px">
+  <summary>Comprendre les moyennes et les nouveautés</summary>
+  <p>Une moyenne officielle est fournie par ÉcoleDirecte. Une moyenne calculée par l’appli utilise les notes et coefficients connus ; elle peut différer du bulletin. Le bulletin peut être en retard sur les dernières notes saisies : si l’application détecte ce retard, elle affiche son calcul en attendant sa mise à jour.</p>
+  <p>Les courbes sont des moyennes cumulées calculées, regroupées par date de devoir. La générale pondère les moyennes de matières par leur coefficient. Les notes sans date, sans valeur ou hors moyenne sont exclues des courbes ; celles-ci peuvent donc différer de la moyenne affichée.</p>
+  <p>« Nouveau » apparaît le jour de saisie et les deux jours suivants. Sans date de saisie, la date du devoir sert de repli : une note ancienne saisie tardivement peut alors ne pas être signalée. Les écarts à la classe sont en points sur le barème du devoir. Les repères de classe fournis par ÉcoleDirecte sont officiels.</p>
+</details>
 
+<Simulateur matieres={data.matieres} notes={data.notes} periode={data.periode?.code ?? ''} />
+
+</div>
+<div class="liste">
 {#if vue === 'dernieres'}
   <section class="panneau" aria-labelledby="t-dernieres">
     <div class="tete-panneau">
@@ -145,6 +153,7 @@
           style={`--fond-matiere:${couleur.fond};--encre-matiere:${couleur.encre}`}
         >
           <span class="filet" aria-hidden="true"></span>
+          <time class="date">{note.date ? shortDate(note.date) : '—'}</time>
           <div class="note-texte">
             <span class="etiquette-matiere">{note.subject}</span>
             <p class="note-titre">{note.label || 'Évaluation'} {#if isNewGrade(note, data.jour)}<span class="jeton accent">Nouveau</span>{/if}</p>
@@ -269,14 +278,8 @@
 </section>
 {/if}
 
-<details class="panneau" style="margin-top:18px;padding:14px">
-  <summary>Comprendre les moyennes et les nouveautés</summary>
-  <p>Une moyenne officielle est fournie par ÉcoleDirecte. Une moyenne calculée par l’appli utilise les notes et coefficients connus ; elle peut différer du bulletin. Le bulletin peut être en retard sur les dernières notes saisies : si l’application détecte ce retard, elle affiche son calcul en attendant sa mise à jour.</p>
-  <p>Les courbes sont des moyennes cumulées calculées, regroupées par date de devoir. La générale pondère les moyennes de matières par leur coefficient. Les notes sans date, sans valeur ou hors moyenne sont exclues des courbes ; celles-ci peuvent donc différer de la moyenne affichée.</p>
-  <p>« Nouveau » apparaît le jour de saisie et les deux jours suivants. Sans date de saisie, la date du devoir sert de repli : une note ancienne saisie tardivement peut alors ne pas être signalée. Les écarts à la classe sont en points sur le barème du devoir. Les repères de classe fournis par ÉcoleDirecte sont officiels.</p>
-</details>
-
-<Simulateur matieres={data.matieres} notes={data.notes} periode={data.periode?.code ?? ''} />
+</div>
+</div>
 
 <style>
   .generale .chiffres { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
@@ -299,7 +302,7 @@
     padding: 10px 12px;
     background: var(--alerte-doux);
     color: var(--encre);
-    border-radius: var(--rayon-bouton);
+    border-radius: var(--rayon);
     font-size: 0.88rem;
   }
 
@@ -394,4 +397,14 @@
   .note-valeur { text-align: right; }
   .valeur { font-weight: 700; font-size: 1.25rem; }
   .competence { font-size: 0.82rem; color: var(--encre-douce); margin-top: 2px; }
+
+  .onglets > .groupe.groupe { display: flex; gap: 8px; padding: 0; border: 0; background: none; }
+  .onglets .groupe > * { appearance: none; min-height: 24px; padding: 0 7px; display: inline-flex; align-items: center; border: 1px solid var(--accent); border-radius: 3.5px; background: var(--surface); color: var(--accent-fort); font: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none; }
+  .onglets .groupe > [aria-pressed='true'], .onglets .groupe > [aria-current='true'] { background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface); }
+  .volets { display: grid; grid-template-columns: minmax(0, 626px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: -8px; }
+  .liste { order: -1; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); min-height: 60vh; }
+  .liste .panneau { box-shadow: none; }
+  .cote { display: grid; gap: 16px; padding: 12px 0; max-width: 640px; min-width: 0; }
+  .date { width: 32px; min-height: 32px; flex: none; display: grid; place-items: center; text-align: center; border: 1px solid var(--bordure); border-radius: 3.5px; font-size: 0.85rem; font-weight: 600; line-height: 1; color: var(--encre-douce); }
+  @media (max-width: 900px) { .volets { grid-template-columns: minmax(0, 1fr); } .liste { order: 0; box-shadow: none; min-height: 0; } }
 </style>

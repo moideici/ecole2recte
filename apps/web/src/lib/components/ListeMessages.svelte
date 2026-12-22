@@ -4,6 +4,7 @@
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
   import Vide from '$lib/components/Vide.svelte'
+  import Lapin from '$lib/components/Lapin.svelte'
   import ErreurSection from '$lib/components/ErreurSection.svelte'
   import type { MessageFolder, MessageItem } from '@ecole2recte/protocol'
   import { MESSAGE_FOLDERS, MESSAGE_FOLDER_LABELS, listStamp, matches } from '@ecole2recte/protocol'
@@ -52,8 +53,7 @@
 </script>
 
 <EnTete
-  surtitre="Messagerie"
-  titre="Messages"
+  titre="Discussions"
   soustitre={dossier !== 'received'
     ? MESSAGE_FOLDER_LABELS[dossier]
     : nonLus === 0
@@ -63,22 +63,21 @@
   {#snippet actions()}<Actualiser />{/snippet}
 </EnTete>
 
-<div class="onglets" role="group" aria-label="Dossier">
+<div class="volets">
+<div class="dossiers" role="group" aria-label="Dossier">
   {#each MESSAGE_FOLDERS as entree (entree)}
     <a href={`${base}?dossier=${entree}`} aria-current={entree === dossier}>{MESSAGE_FOLDER_LABELS[entree]}</a>
   {/each}
 </div>
-
+<div class="liste">
 <div class="commandes">
-  <label class="pile" style="gap:6px;flex:1;min-width:200px;max-width:420px">
-    <span class="minuscule">Rechercher</span>
-    <input
-      class="champ"
-      bind:value={recherche}
-      type="search"
-      placeholder={dossier === 'sent' ? 'Un destinataire, un objet…' : 'Un expéditeur, un objet…'}
-    />
-  </label>
+  <input
+    class="champ"
+    bind:value={recherche}
+    type="search"
+    aria-label="Rechercher"
+    placeholder={dossier === 'sent' ? 'Un destinataire, un objet…' : 'Un expéditeur, un objet…'}
+  />
   {#if dossier === 'received'}
     <div class="defilement" role="group" aria-label="Lecture">
       <button class="pastille" aria-pressed={!nonLusSeuls} onclick={() => (nonLusSeuls = false)}>Tous</button>
@@ -132,9 +131,35 @@
     <a class="bouton" href={`${base}?dossier=${dossier}&page=${page + 1}`}>Messages plus anciens</a>
   {/if}
 </div>
+</div>
+<div class="lecture" aria-hidden="true">
+  <p>Aucun message n’est sélectionné</p>
+  <svg width="200" height="220" viewBox="0 0 200 220">
+    <path d="M20 115l80-14 80 14-80 16z" fill="#573700" />
+    <g transform="translate(36 2)"><Lapin taille={128} corps="var(--accent-plein)" trait="#ffffff" /></g>
+    <path d="M20 115l80 16 80-16v82l-80 18-80-18z" fill="#e8ac00" stroke="#573700" stroke-width="6" stroke-linejoin="round" />
+    <path d="M20 115 6 142l80 17 14-28 14 28 80-17-14-27" fill="none" stroke="#573700" stroke-width="6" stroke-linejoin="round" />
+  </svg>
+</div>
+</div>
 
 <style>
-  .commandes { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .volets { display: grid; grid-template-columns: 232px minmax(0, 466px) minmax(0, 1fr); margin: 0 calc(-1 * var(--marge)); }
+  .dossiers { display: flex; flex-direction: column; background: var(--surface-2); min-height: 65vh; }
+  .dossiers a { display: flex; align-items: center; min-height: 36px; padding: 8px 16px; border-bottom: 1px solid var(--bordure); color: inherit; text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+  .dossiers a[aria-current='true'] { background: var(--accent-doux); box-shadow: inset 4px 0 0 var(--accent); }
+  .liste { min-width: 0; padding: 0 8px; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); }
+  .liste .panneau { box-shadow: none; }
+  .lecture { display: grid; justify-items: center; align-content: start; gap: 24px; padding-top: 48px; color: var(--encre-douce); font-weight: 600; }
+  @media (max-width: 1000px) { .volets { grid-template-columns: 180px minmax(0, 1fr); } .lecture { display: none; } }
+  @media (max-width: 700px) {
+    .volets { grid-template-columns: minmax(0, 1fr); margin: 0; }
+    .dossiers { flex-direction: row; overflow-x: auto; min-height: 0; }
+    .dossiers a { flex: none; }
+    .liste { box-shadow: none; padding: 0; }
+  }
+  .commandes { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 0; }
+  .commandes .champ { flex: 1; min-width: 160px; width: auto; }
 
   .ligne {
     display: flex;

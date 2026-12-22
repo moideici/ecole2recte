@@ -28,11 +28,7 @@
 
 <svelte:head><title>Accueil — ecole2recte</title></svelte:head>
 
-<EnTete
-  surtitre={longDate(data.jour)}
-  titre={parent ? (data.profil?.nom ?? 'Accueil') : 'Bonjour'}
-  soustitre={parent ? 'Vue parent' : (data.profil?.classe ?? '')}
->
+<EnTete titre="Page d'accueil" surtitre={longDate(data.jour)} soustitre={parent ? 'Vue parent' : ''}>
   {#snippet actions()}
     <a class="pastille" href={ouvert ? '/' : '/?personnaliser=1'} aria-current={ouvert}>
       {ouvert ? 'Terminer' : 'Personnaliser'}
@@ -133,7 +129,7 @@
 </div>
 
 <style>
-  .reglage { margin-bottom: 20px; }
+  .reglage { margin: 12px 0; }
 
   .choisis { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
   .choisis li {
@@ -191,17 +187,12 @@
   .proposition:hover { border-color: var(--accent); }
   .proposition:has(input:checked) { background: var(--accent-doux); border-color: var(--accent); color: var(--accent-fort); }
 
-  /* — le mur */
-  .mur { column-gap: 18px; }
+  /* — le mur : trois colonnes de widgets sur fond gris très pâle */
+  .mur { column-gap: 24px; margin: 0 calc(-1 * var(--marge)) -24px; padding: 12px 24px 8px; background: var(--fond); min-height: 60vh; }
   @media (min-width: 760px) { .mur { columns: 2; } }
   @media (min-width: 1240px) { .mur { columns: 3; } }
-
-  .tuile {
-    break-inside: avoid;
-    -webkit-column-break-inside: avoid;
-    page-break-inside: avoid;
-    margin-bottom: 18px;
-  }
+  @media (max-width: 500px) { .mur { padding: 12px 0 8px; } }
+  .tuile { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; padding-top: 12px; margin-bottom: 12px; }
   /* Une tuile pleine largeur coupe les colonnes : c'est ce qu'on lui demande. */
   .tuile.pleine { column-span: all; }
 </style>

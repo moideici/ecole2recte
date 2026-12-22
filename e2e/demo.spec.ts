@@ -7,28 +7,37 @@ async function sansDebordement(page: Page) {
   ), { message: 'La page ne doit pas défiler horizontalement' }).toBeLessThanOrEqual(1)
 }
 
-async function naviguer(page: Page, nom: string, secondaire = false) {
-  const mobile = page.viewportSize()!.width < 900
-  const navigation = page.getByRole('navigation', {
-    name: mobile ? 'Sections principales' : 'Sections', exact: true,
-  })
-  if (mobile && secondaire) {
-    await navigation.locator('summary').click()
-    await expect(page.getByRole('heading', { name: 'Autres sections' })).toBeVisible()
+const rubriques: Record<string, string> = {
+  Documents: 'Mes données', Stockage: 'Mes données', 'Réglages': 'Mes données',
+  Manuels: 'Cahier', 'Travail à faire': 'Cahier', 'Mes notes': 'Notes',
+  'Emploi du temps': 'Vie', Carnet: 'Vie', Informations: 'Communication', Discussions: 'Communication',
+}
+
+async function naviguer(page: Page, nom: string) {
+  if (page.viewportSize()!.width < 900) {
+    if (nom === 'Accueil') {
+      await page.getByRole('link', { name: 'Accueil', exact: true }).filter({ visible: true }).click()
+      return
+    }
+    await page.locator('.plus summary').click()
     await sansDebordement(page)
+    await page.getByRole('navigation', { name: 'Sections principales', exact: true }).getByRole('link', { name: nom, exact: true }).click()
+    return
   }
-  await navigation.getByRole('link', { name: nom, exact: true }).click()
+  const menu = page.getByRole('navigation', { name: 'Sections', exact: true })
+  if (rubriques[nom]) await menu.getByRole('link', { name: new RegExp(`^${rubriques[nom]}`) }).first().hover()
+  await menu.getByRole('link', { name: nom, exact: true }).click()
 }
 
 const sections = [
-  { nom: 'Accueil', chemin: '/', titre: 'Bonjour', contenu: 'Première G2' },
+  { nom: 'Accueil', chemin: '/', titre: "Page d'accueil", contenu: 'Travail à faire' },
   { nom: 'Emploi du temps', chemin: '/emploi-du-temps', titre: 'Emploi du temps', contenu: 'Mathématiques' },
   { nom: 'Travail à faire', chemin: '/devoirs', titre: 'Travail à faire', contenu: 'Mathématiques' },
-  { nom: 'Notes', chemin: '/notes', titre: 'Notes', contenu: 'Moyenne générale' },
-  { nom: 'Messages', chemin: '/messages', titre: 'Messages', contenu: 'Justificatif d’absence attendu' },
-  { nom: 'Vie scolaire', chemin: '/vie-scolaire', titre: 'Absences et retards', contenu: 'Attitude exemplaire en cours.' },
+  { nom: 'Mes notes', chemin: '/notes', titre: 'Mes notes', contenu: 'Moyenne générale' },
+  { nom: 'Discussions', chemin: '/messages', titre: 'Discussions', contenu: 'Justificatif d’absence attendu' },
+  { nom: 'Carnet', chemin: '/vie-scolaire', titre: 'Carnet de correspondance', contenu: 'Attitude exemplaire en cours.' },
   { nom: 'Documents', chemin: '/documents', titre: 'Documents', contenu: 'Règlement intérieur' },
-  { nom: 'Actualités', chemin: '/actualites', titre: 'Actualités', contenu: 'Portes ouvertes du lycée' },
+  { nom: 'Informations', chemin: '/actualites', titre: 'Actualités', contenu: 'Portes ouvertes du lycée' },
   { nom: 'Manuels', chemin: '/manuels', titre: 'Manuels numériques', contenu: 'Mathématiques 1re' },
   { nom: 'Stockage', chemin: '/cloud', titre: 'Espace de stockage', contenu: 'Exposé SES.odt' },
   { nom: 'Réglages', chemin: '/reglages', titre: 'Réglages', contenu: 'Modules de l’établissement' },
@@ -55,13 +64,13 @@ for (const apparence of ['clair', 'sombre'] as const) {
     })
 
     await page.goto('/connexion')
-    await expect(page.getByRole('heading', { name: 'ecole2recte', exact: true })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'ecole2recte' })).toBeVisible()
     await sansDebordement(page)
     await page.getByRole('button', { name: 'Voir l’espace élève', exact: true }).click()
     await expect(page).toHaveURL('/')
     await expect(page.getByRole('note')).toContainText('données fictives')
 
-    await naviguer(page, 'Réglages', true)
+    await naviguer(page, 'Réglages')
     const choix = page.getByRole('group', { name: 'Apparence', exact: true })
       .getByRole('button', { name: apparence === 'clair' ? 'Clair' : 'Sombre', exact: true })
     // Le serveur de dev peut servir la page avant son hydratation : on reclique jusqu'à ce que le clic soit pris.
@@ -72,9 +81,9 @@ for (const apparence of ['clair', 'sombre'] as const) {
     await page.reload()
     await expect(page.locator('html')).toHaveAttribute('data-theme', apparence)
 
-    for (const [index, section] of sections.entries()) {
+    for (const section of sections) {
       await test.step(section.nom, async () => {
-        await naviguer(page, section.nom, index >= 4)
+        await naviguer(page, section.nom)
         await expect(page).toHaveURL(section.chemin)
         await expect(page.getByRole('main').getByRole('heading', {
           level: 1, name: section.titre, exact: true,

@@ -1,5 +1,5 @@
 export const PALETTES = [
-  ['indigo', 'Indigo'],
+  ['indigo', 'Bleu'],
   ['ocean', 'Océan'],
   ['foret', 'Forêt'],
   ['coucher', 'Coucher de soleil'],

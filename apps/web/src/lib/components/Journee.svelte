@@ -14,15 +14,13 @@
    */
   let {
     cours,
-    debut,
-    fin,
     maintenant = null,
     lien = '',
   }: {
     cours: Lesson[]
-    /** Bornes de la journée, en minutes depuis minuit. */
-    debut: number
-    fin: number
+    /** Bornes de la journée, en minutes depuis minuit : la liste s'en passe. */
+    debut?: number
+    fin?: number
     /** L'instant courant `2026-09-21T10:35:00`, ou `null` si ce n'est pas aujourd'hui. */
     maintenant?: string | null
     /** Où mène un cours quand on clique dessus. */
@@ -30,20 +28,15 @@
   } = $props()
 
   /** La hauteur d'une heure. Un seul nombre : la gouttière le suit par variable CSS. */
-  const PX_HEURE = 76
+  const PX_HEURE = 66
   /** En deçà, c'est une intercours et non une permanence — la même règle que `gaps()`. */
   const CREUX_MINIMAL = 30
 
   function minutes(instant: string): number {
     return Number(instant.slice(11, 13)) * 60 + Number(instant.slice(14, 16))
   }
-  const y = (min: number) => ((min - debut) / 60) * PX_HEURE
-
-  const heures = $derived(
-    Array.from({ length: Math.max(1, Math.round((fin - debut) / 60)) }, (_, index) => debut + index * 60),
-  )
-
   const ordonnes = $derived(fusionnerCours(cours))
+  const heureDe = (min: number) => `${Math.floor(min / 60)}h${String(min % 60).padStart(2, '0')}`
 
   /** Les vrais creux de la journée, dessinés pour qu'ils se voient. */
   const creux = $derived.by(() => {
@@ -58,126 +51,56 @@
   })
 
   const instant = $derived(maintenant === null ? null : minutes(maintenant))
-  const dansLaJournee = $derived(instant !== null && instant >= debut && instant <= fin)
+  /** La hauteur d'une ligne suit la durée : deux heures se voient comme deux heures. */
+  const hauteur = (min: number) => Math.round((min / 60) * PX_HEURE) - 17
 </script>
 
-<div class="journee" style={`--px-heure:${PX_HEURE}px`}>
-  <div class="gouttiere" aria-hidden="true">
-    {#each heures as heure (heure)}
-      <div>{String(Math.floor(heure / 60)).padStart(2, '0')} h</div>
+<ul class="journee">
+  {#each ordonnes as cours (cours.id)}
+    {#each creux.filter((trou) => trou.fin === minutes(cours.start)) as trou (trou.debut)}
+      <li class="pause">
+        <span class="heures"><span>{heureDe(trou.debut)}</span><span>{heureDe(trou.fin)}</span></span>
+        <span class="barre"></span>
+        <span>{trou.debut < 14 * 60 && trou.fin > 12 * 60 ? 'Pause déjeuner' : 'Pause'}</span>
+      </li>
     {/each}
-  </div>
-
-  <div class="piste" style={`height:${((fin - debut) / 60) * PX_HEURE}px`}>
-    {#each heures as heure (heure)}
-      <div class="trait" style={`top:${y(heure)}px`}></div>
-    {/each}
-
-    {#each creux as trou (trou.debut)}
-      <div class="creux" style={`top:${y(trou.debut)}px;height:${y(trou.fin) - y(trou.debut) - 3}px`}>
-        {trou.debut < 14 * 60 && trou.fin > 12 * 60 ? 'Pause déjeuner' : 'Pause'} · {trou.minutes >= 60 ? `${Math.floor(trou.minutes / 60)} h ${trou.minutes % 60 || ''}`.trim() : `${trou.minutes} min`}
-      </div>
-    {/each}
-
-    {#each ordonnes as cours (cours.id)}
-      {@const couleur = couleurMatiere(cours.subject)}
-      {@const ici = instant !== null && minutes(cours.start) <= instant && minutes(cours.end) > instant && !cours.canceled}
+    {@const couleur = couleurMatiere(cours.subject)}
+    {@const ici = instant !== null && minutes(cours.start) <= instant && minutes(cours.end) > instant && !cours.canceled}
+    <li>
       <svelte:element
         this={lien ? 'a' : 'div'}
         href={lien || undefined}
-        class="bloc"
+        class="cours"
         class:ici
         class:annule={cours.canceled}
-        style={`top:${y(minutes(cours.start))}px;height:${y(minutes(cours.end)) - y(minutes(cours.start)) - 3}px;--fond-matiere:${couleur.fond};--encre-matiere:${couleur.encre}`}
+        style={`--encre-matiere:${couleur.encre};min-height:${hauteur(minutes(cours.end) - minutes(cours.start))}px`}
       >
-        <b>{cours.subject || 'Cours'}</b>
-        <span>{timeOf(cours.start)}{cours.room ? ` · ${cours.room}` : ''}{cours.group ? ` · ${cours.group}` : ''}</span>
-        <ModificationCours {cours} />
-        {#if cours.canceled}<span>Annulé</span>{/if}
+        <span class="heures"><span>{timeOf(cours.start).replace(':', 'h')}</span><span>{timeOf(cours.end).replace(':', 'h')}</span></span>
+        <span class="barre"></span>
+        <span class="texte">
+          <b>{cours.subject || 'Cours'}</b>
+          {#if cours.teacher}<span>{cours.teacher}</span>{/if}
+          <span>{[cours.room, cours.group].filter(Boolean).join(' · ')}</span>
+          <ModificationCours {cours} />
+          {#if cours.canceled}<strong>Annulé</strong>{/if}
+        </span>
       </svelte:element>
-    {/each}
-
-    {#if dansLaJournee && instant !== null}
-      <!-- Le trait passe derrière les cours : il marque l'heure sans barrer celui qui se
-           déroule, dont l'encadré dit déjà qu'il est le bon. -->
-      <div class="maintenant" style={`top:${y(instant)}px`} role="img" aria-label={`Il est ${timeOf(maintenant as string)}`}></div>
-    {/if}
-  </div>
-</div>
+    </li>
+  {/each}
+</ul>
 
 <style>
-  .journee { display: flex; }
-
-  .gouttiere { width: 34px; flex: none; }
-  .gouttiere div {
-    height: var(--px-heure);
-    font-size: 0.68rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--encre-douce);
-    text-align: right;
-    padding-right: 6px;
-  }
-
-  .piste { position: relative; flex: 1; min-width: 0; border-left: 1px solid var(--bordure-douce); }
-  .trait { position: absolute; left: 0; right: 0; height: 1px; background: var(--bordure-douce); }
-
-  .bloc {
-    position: absolute;
-    z-index: 1;
-    left: 4px;
-    right: 0;
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 7px;
-    padding: 3px 8px;
-    overflow: hidden;
-    border-radius: 5px;
-    border-left: 4px solid var(--encre-matiere);
-    background: var(--fond-matiere);
-    color: var(--encre-matiere);
-    text-decoration: none;
-  }
-  .bloc b { font-size: 0.82rem; font-weight: 700; }
-  .bloc span { font-size: 0.74rem; opacity: 0.85; font-variant-numeric: tabular-nums; }
-  .bloc.ici { box-shadow: 0 0 0 2px var(--encre) inset; }
-  a.bloc:hover { filter: brightness(0.96); }
-
-  /* Un cours annulé reste affiché, barré : l'effacer ferait croire à un trou. */
-  .annule { background: var(--surface-2); color: var(--encre-douce); border-left-color: var(--erreur); }
+  .journee { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .cours, .pause { display: flex; gap: 6px; color: inherit; text-decoration: none; }
+  .heures { display: flex; flex-direction: column; justify-content: space-between; width: 3.2rem; flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+  .barre { width: 6px; flex: none; border-radius: 3px; background: var(--encre-matiere, var(--surface-3)); }
+  .texte { display: flex; flex-direction: column; min-width: 0; }
+  .texte b { font-weight: 600; text-transform: uppercase; }
+  .texte strong { color: var(--erreur); font-weight: 600; }
+  .pause { min-height: 44px; color: var(--encre-douce); align-items: stretch; }
+  .ici .heures span:first-child { font-weight: 700; color: var(--accent-fort); }
+  .ici { background: var(--accent-doux); border-radius: 4px; }
+  a.cours:hover { background: var(--surface-2); }
   .annule b { text-decoration: line-through; }
-
-  .creux {
-    position: absolute;
-    z-index: 1;
-    left: 4px;
-    right: 0;
-    display: grid;
-    place-items: center;
-    font-size: 0.68rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--encre-douce);
-    border: 1px dashed var(--bordure);
-    border-radius: 5px;
-  }
-
-  .maintenant {
-    position: absolute;
-    z-index: 0;
-    left: -9px;
-    right: 0;
-    height: 2px;
-    background: var(--erreur);
-    opacity: 0.75;
-  }
-  .maintenant::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -3px;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--erreur);
-  }
+  .annule .barre { background: var(--erreur); }
 </style>

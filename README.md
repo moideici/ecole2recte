@@ -500,10 +500,10 @@ puis un geste après ce délai ; répéter en clair et sombre. Cette revue navig
 
 ## Préférences visuelles
 
-La navigation regroupe Aujourd’hui, Travail, Vie scolaire, Communication et Documents.
-Sur téléphone, quatre raccourcis et une feuille « Plus » donnent accès aux mêmes URL ;
-le bandeau permet de choisir l’enfant et de se déconnecter. Les liens et les menus natifs
-restent utilisables sans JavaScript, ainsi que « Aller au contenu ».
+L’interface suit la disposition d’un logiciel de vie scolaire, en bleu et au lapin : bandeau
+d’identité, menu gris à sous-menus, barre de titre, widgets, pied de page. La maquette statique
+est dans [`maquette/`](maquette/index.html). Sur téléphone, un bandeau bleu porte l’avatar (compte),
+l’accueil et un tiroir qui donne accès aux mêmes URL.
 
 L’emploi du temps affiche les matières avec les couleurs du thème, les annulations barrées,
 les pauses nommées et les séances identiques contiguës fusionnées. La semaine devient une
@@ -517,7 +517,7 @@ les vues jour/semaine sans débordement ; à 1440 px, contrôler les groupes du 
 actif et les cours de la grille. Répéter en clair/sombre et dans l’espace professeur ;
 tester le choix d’enfant sur un compte parent. Cette vérification nécessite un navigateur.
 
-Dans Réglages, cinq thèmes (Indigo, Océan par défaut, Forêt, Coucher de soleil, Ardoise)
+Dans Réglages, cinq thèmes (Bleu par défaut, Océan, Forêt, Coucher de soleil, Ardoise)
 sont proposés avec apparence claire, sombre ou système et quatre tailles de texte.
 Les choix restent sur l’appareil (`e2r-theme`, `e2r-palette`, `e2r-taille`) et sont appliqués
 avant le premier affichage. Une carte d’aperçu est disponible, y compris en démonstration.

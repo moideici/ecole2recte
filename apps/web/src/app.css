@@ -1,28 +1,19 @@
 @import './palettes.css';
 
 /*
- * Le système visuel : celui de l'application Android.
+ * Le système visuel : celui d'un logiciel de vie scolaire, en bleu et au lapin. Bandeau blanc,
+ * menu gris à sous-menus, barre de titre, barre de filtres, widgets blancs au titre centré,
+ * pied de page sombre. La structure est décrite dans `maquette/`.
  *
- * Les couleurs sont les jetons de l'application (ui/theme/ThemePalette.kt), recopiés dans
- * palettes.css pour ses cinq thèmes, en clair, en sombre et en noir pur. Les formes aussi :
- * cartes pleines sans bordure ni ombre (Material 3, élévation nulle), arrondis de 15 px pour
- * une carte de liste, 18 px pour un bloc de l'accueil, 22 px pour une carte mise en avant,
- * marge d'écran de 18 px, boutons de 12 px, titres francs en gras, libellés en petites
- * capitales, et l'élément actif d'une navigation posé sur une pastille d'accent à 16 %.
- *
- * Jetons : --fond et --surface[-2/-3] portent les fonds ; --encre[-douce] le texte ;
- * --accent est l'aplat sous du texte --accent-encre, --accent-fort l'accent lisible en texte,
- * --accent-doux la pastille d'un élément actif, --accent-plein l'aplat des cartes mises en
- * avant (texte blanc). --succes/--alerte/--erreur gardent leur sens métier. --bandeau*,
- * --rail* et --lien sont des alias tenus pour les composants existants.
- *
- * Une seule famille de jetons, définie en clair sur `:root` et redéfinie en sombre. Aucune
- * couleur n'a sa seule définition dans un bloc conditionnel : un thème qui n'a pas prévu un
- * cas donne du texte clair sur fond clair, et personne ne le voit venir.
- *
- * Les tailles suivent la même règle que l'application : cibles tactiles d'au moins 44 px,
- * contrastes tenus (AA), et rien qui ne dépende de la couleur seule pour être compris.
+ * Les couleurs viennent de palettes.css : --fond et --surface[-2/-3] portent les fonds,
+ * --encre[-douce] le texte, --accent[-fort|-doux|-plein] le bleu (ou la palette choisie),
+ * --chrome-* les bandeaux. Contrastes AA tenus et vérifiés par les tests.
  */
+
+@font-face { font-family: Montserrat; font-weight: 400; font-display: swap; src: url('/fonts/montserrat-400.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 500; font-display: swap; src: url('/fonts/montserrat-500.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 600; font-display: swap; src: url('/fonts/montserrat-600.woff2') format('woff2'); }
+@font-face { font-family: Montserrat; font-weight: 700; font-display: swap; src: url('/fonts/montserrat-700.woff2') format('woff2'); }
 
 :root {
   color-scheme: light dark;
@@ -56,22 +47,18 @@
   --matiere-8-fond: #eaeef2; --matiere-8-encre: #596875;
   --matiere-9-fond: #f8e9e1; --matiere-9-encre: #975b3f;
 
-  --rayon: 15px;
+  --rayon: 7px;
   --carte-espace: 18px;
-  --rayon-petit: 10px;
-  --rayon-bouton: 12px;
-  --rayon-grand: 18px;
-  --rayon-vedette: 22px;
-  --marge: 18px;
-  --ombre: none;
+  --rayon-petit: 4px;
+  --rayon-bouton: 28px;
+  --rayon-grand: 7px;
+  --rayon-vedette: 7px;
+  --marge: 8px;
+  --ombre: 0.5px 0.5px 2px 2px rgb(148 148 148 / 10%);
+  --chrome-menu: #4b4b4b; --chrome-titre: #d9dbdc; --chrome-barre: #ededed; --chrome-titre-encre: var(--accent-fort);
   --ombre-haute: 0 4px 12px rgb(16 24 40 / 10%), 0 12px 32px rgb(16 24 40 / 8%);
 
-  /*
-   * La police du système, comme l'application (Roboto sur Android). La politique de contenu
-   * n'autorise aucune ressource extérieure : aucune police n'est téléchargée.
-   */
-  --police: Roboto, system-ui, -apple-system, 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue',
-    Arial, sans-serif;
+  --police: Montserrat, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -92,6 +79,7 @@
     --matiere-8-fond: #343d49; --matiere-8-encre: #adbfd0;
     --matiere-9-fond: #40383a; --matiere-9-encre: #eba37f;
     --ombre-haute: 0 4px 12px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 35%);
+    --chrome-menu: #383838; --chrome-titre: #303030; --chrome-barre: #2a2a2a;
   }
 }
 
@@ -112,6 +100,7 @@
   --matiere-8-fond: #343d49; --matiere-8-encre: #adbfd0;
   --matiere-9-fond: #40383a; --matiere-9-encre: #eba37f;
   --ombre-haute: 0 4px 12px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 35%);
+  --chrome-menu: #383838; --chrome-titre: #303030; --chrome-barre: #2a2a2a;
 }
 
 /* Noir pur (écrans OLED), comme le mode « Noir » de l'application. */
@@ -132,28 +121,29 @@
   --matiere-8-fond: #282d34; --matiere-8-encre: #adbfd0;
   --matiere-9-fond: #332826; --matiere-9-encre: #eba37f;
   --ombre-haute: 0 4px 12px rgb(0 0 0 / 60%), 0 12px 32px rgb(0 0 0 / 45%);
+  --chrome-menu: #262626; --chrome-titre: #1c1c1c; --chrome-barre: #141414;
 }
 
 * { box-sizing: border-box; }
+body { font-size: 1rem; }
 
-html { font-size: var(--taille-texte, 100%); }
+html { font-size: calc(var(--taille-texte, 100%) * 0.8125); }
 
 html, body {
   margin: 0;
   padding: 0;
-  background: var(--fond);
+  background: var(--surface);
   color: var(--encre);
   font-family: var(--police);
-  font-size: inherit;
-  line-height: 1.5;
+  line-height: 1.3;
   -webkit-text-size-adjust: 100%;
 }
 
 /* Les titres de l'application : 28 pour une page, 18 pour une section, toujours en gras. */
-h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.01em; }
-h1 { font-size: 1.75rem; }
-h2 { font-size: 1.125rem; }
-h3 { font-size: 0.95rem; }
+h1, h2, h3 { line-height: 1.25; margin: 0; font-weight: 600; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.08rem; }
+h3 { font-size: 1rem; }
 p { margin: 0; }
 
 a { color: var(--lien); }
@@ -189,54 +179,25 @@ a.carte, button.carte {
 a.carte:hover, button.carte:hover { background: var(--surface-2); }
 
 /*
- * Le panneau : le bloc de contenu d'une section, avec son titre au-dessus.
- *
- * C'est l'unité de lecture de la page — une section ne s'étale pas sur le fond, elle occupe
- * un panneau, et on voit du premier coup d'œil où elle commence et où elle finit. Il a la
- * forme d'un bloc de l'accueil de l'application : une carte pleine arrondie à 18 px, posée
- * sur le fond teinté, sans bordure ni ombre.
+ * Le panneau : un widget. Carte blanche, ombre fine, titre centré en bleu ; son lien
+ * « Tout voir » déborde en pastille sur le coin haut droit.
  */
-.panneau {
-  background: var(--surface);
-  border: 0;
-  border-radius: var(--rayon-grand);
-  box-shadow: var(--ombre);
-  overflow: hidden;
+.panneau { position: relative; background: var(--surface); border-radius: var(--rayon); box-shadow: var(--ombre); }
+.panneau > .tete-panneau { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 18px var(--carte-espace) 8px; }
+.panneau > .tete-panneau h2 { font-size: 1.08rem; color: var(--accent-fort); text-align: center; }
+.panneau > .tete-panneau .espace { display: none; }
+.panneau > .tete-panneau > a.discret {
+  position: absolute; top: -12px; right: 9px; display: inline-flex; align-items: center; gap: 5px; min-height: 24px;
+  padding: 0 10px; border: 1px solid var(--accent-doux); border-radius: 16px; background: var(--surface);
+  color: var(--encre); font-size: 0.85rem; font-weight: 500; text-decoration: none;
 }
+.panneau > .tete-panneau > a.discret::after { content: '↗'; color: var(--accent-fort); }
 
-.panneau > .tete-panneau {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: var(--carte-espace) var(--carte-espace) 6px;
-  background: var(--surface);
-}
-
-/* Le titre d'une section de l'application (SectionTitle) : 18, gras, à l'encre. */
-.panneau > .tete-panneau h2 {
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--encre);
-}
-
-/* Une carte mise en avant, comme « Prochain cours » dans l'application : l'aplat d'accent. */
-.panneau.vedette {
-  background: var(--accent-plein);
-  border-radius: var(--rayon-vedette);
-  color: #ffffff;
-}
-.panneau.vedette > .tete-panneau { background: transparent; }
-.panneau.vedette > .tete-panneau h2 {
-  color: rgb(255 255 255 / 80%);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.panneau.vedette .discret { color: rgb(255 255 255 / 80%); }
+.panneau.vedette { background: var(--accent-plein); color: #ffffff; }
+.panneau.vedette > .tete-panneau h2, .panneau.vedette .discret { color: rgb(255 255 255 / 90%); }
 
 .panneau > .corps-panneau { padding: var(--carte-espace); }
-.panneau > .corps-panneau.serre { padding: 0; }
+.panneau > .corps-panneau.serre { padding: 0 0 6px; }
 
 .pile { display: flex; flex-direction: column; gap: 10px; }
 .rangee { display: flex; align-items: center; gap: 10px; }
@@ -248,115 +209,45 @@ a.carte:hover, button.carte:hover { background: var(--surface-2); }
 /* ————————————————————————————————————————————————— commandes */
 
 .bouton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: var(--rayon-bouton);
-  border: 1px solid var(--bordure);
-  background: var(--surface);
-  color: var(--encre);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 32px; padding: 0 17px;
+  border-radius: var(--rayon-bouton); border: 0; background: var(--accent-doux); color: var(--accent-fort);
+  font: inherit; font-size: 1.08rem; font-weight: 600; cursor: pointer; text-decoration: none;
 }
-
-.bouton:hover { border-color: var(--accent-fort); background: var(--surface-2); }
+.bouton:hover { filter: brightness(0.95); }
 .bouton[disabled] { opacity: 0.55; cursor: not-allowed; }
-.bouton.primaire { background: var(--accent); border-color: var(--accent); color: var(--accent-encre); }
-.bouton.primaire:hover { background: var(--accent-fort); border-color: var(--accent-fort); }
-.bouton.discret-bouton { border-color: transparent; background: transparent; color: var(--encre-douce); }
+.bouton.primaire { background: var(--accent); color: var(--accent-encre); }
+.bouton.discret-bouton { background: transparent; color: var(--encre-douce); }
 
-/* Une puce à choisir : le FilterChip de l'application (8 px, contour, pastille d'accent une fois choisie). */
+/* La petite commande à contour : « Voir le cours », « Actualiser ». */
 .pastille {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 0 14px;
-  border-radius: 8px;
-  border: 1px solid var(--bordure);
-  background: var(--surface);
-  color: var(--encre);
-  font: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid var(--accent); background: var(--surface); color: var(--encre); font: inherit;
+  font-size: 0.85rem; cursor: pointer; white-space: nowrap; text-decoration: none;
 }
+.pastille:hover { background: var(--accent-doux); }
+.pastille[aria-pressed='true'], .pastille[aria-current='true'] { background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface); }
 
-.pastille:hover { background: var(--surface-2); }
-.pastille[aria-pressed='true'], .pastille[aria-current='true'] {
-  background: var(--accent-doux);
-  border-color: var(--accent-doux);
-  color: var(--accent-fort);
-  font-weight: 700;
-}
-
-/*
- * Les onglets d'une page : les sous-sections d'un même écran — périodes, vues, filtres. Ils
- * ont la forme des puces de l'application (FilterChip) : une rangée qui défile seule, et
- * l'onglet choisi posé sur la pastille d'accent, en gras, pour se lire même sans couleur.
- */
-.onglets {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  margin-bottom: 16px;
-  padding-bottom: 2px;
-  scrollbar-width: thin;
-}
-
+/* Les segments d'une barre de filtres : contour, puis aplat une fois choisis. */
+.onglets { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: thin; }
 .onglets > * {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--bordure);
-  border-radius: 8px;
-  background: var(--surface);
-  font: inherit;
-  font-size: 0.875rem;
-  color: var(--encre-douce);
-  padding: 0 14px;
-  min-height: 44px;
-  cursor: pointer;
-  white-space: nowrap;
-  text-decoration: none;
+  appearance: none; display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border: 1px solid var(--accent);
+  border-radius: 3.5px; background: var(--surface); color: var(--accent-fort); font: inherit; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; white-space: nowrap; text-decoration: none;
 }
-
-.onglets > *:hover { color: var(--encre); background: var(--surface-2); }
 .onglets > [aria-pressed='true'], .onglets > [aria-current='true'], .onglets > [aria-current='page'] {
-  color: var(--accent-fort);
-  background: var(--accent-doux);
-  border-color: var(--accent-doux);
-  font-weight: 700;
+  background: var(--accent-fort); border-color: var(--accent-fort); color: var(--surface);
 }
+/* Juste sous la barre de titre, les filtres forment la troisième barre, de bord à bord. */
+main > .onglets { min-height: 34px; margin: 0 calc(-1 * var(--marge)) 8px; padding: 4px; background: var(--chrome-barre); }
 
 .champ {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  border-radius: var(--rayon-bouton);
-  border: 1px solid var(--bordure);
-  background: var(--surface);
-  color: var(--encre);
-  font: inherit;
+  width: 100%; min-height: 26px; padding: 2px 8px; border-radius: 3.5px; border: 1px solid var(--accent);
+  background: var(--surface); color: var(--encre); font: inherit;
 }
+.champ:focus { outline: 2px solid var(--accent-fort); outline-offset: -1px; }
+@media (max-width: 700px) { .champ { font-size: 16px; } }
 
-.champ:hover { border-color: var(--encre-douce); }
-.champ:focus { border-color: var(--accent-fort); outline: 2px solid var(--accent-fort); outline-offset: -1px; }
-
-.erreur {
-  border: 0;
-  background: var(--erreur-doux);
-  color: var(--erreur);
-  border-radius: var(--rayon-bouton);
-  padding: 12px 14px;
-  font-size: 0.92rem;
-}
+.erreur { border: 0; background: var(--erreur-doux); color: var(--erreur); border-radius: var(--rayon); padding: 10px 14px; }
 
 /* Une liste horizontale qui déborde doit défiler seule, jamais la page. */
 .defilement {
@@ -387,12 +278,9 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 /* Une matière, une couleur — comme sur Pronote. `couleurMatiere()` fournit les deux jetons. */
 .etiquette-matiere {
   display: inline-block;
-  font-weight: 650;
-  font-size: 0.8rem;
-  padding: 2px 10px;
-  border-radius: 999px;
-  background: var(--fond-matiere);
-  color: var(--encre-matiere);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--encre);
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -457,3 +345,10 @@ table.tableau tbody tr:hover { background: var(--surface-2); }
 
 /* Verrouillage : tout sauf l'écran du verrou est masqué, y compris pour les lecteurs d'écran. */
 :root[data-verrou] body > div > :not(.verrou) { visibility: hidden; }
+
+/* Le pied de page reste en bas, même sur une page courte. */
+body > div > main { display: block; }
+body { min-height: 100vh; }
+body > div[style] { display: flex !important; flex-direction: column; min-height: 100vh; }
+/* Un bloc posé juste sous la barre de titre ne la touche pas. */
+.entete + :not(.onglets, .mur, .volets, .semaines, style) { margin-top: 12px; }

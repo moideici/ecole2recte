@@ -70,7 +70,7 @@
   })
 
   const NOMS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche']
-  const HAUTEUR_HEURE = 88
+  const HAUTEUR_HEURE = 72
 
   function minutes(instant: string): number {
     return Number(instant.slice(11, 13)) * 60 + Number(instant.slice(14, 16))
@@ -140,7 +140,7 @@
     <div class="gouttiere">
       <div class="coin"></div>
       {#each heures as heure (heure)}
-        <div class="heure-graduee"><span>{String(Math.floor(heure / 60)).padStart(2, '0')} h</span></div>
+        <div class="heure-graduee"><span>{String(Math.floor(heure / 60)).padStart(2, '0')}h00</span></div>
       {/each}
     </div>
 
@@ -154,7 +154,7 @@
           {#each heures as heure, rang (heure)}
             <div class="trait" style={`top:${rang * HAUTEUR_HEURE}px`}></div>
           {/each}
-          {#each pauses(journee.lecons) as pause}
+          {#each pauses(journee.lecons).filter((entree) => minutes(entree.end) - minutes(entree.start) >= 30) as pause}
             <div class="pause" style={`top:${((minutes(pause.start) - debut) / 60) * HAUTEUR_HEURE}px;height:${((minutes(pause.end) - minutes(pause.start)) / 60) * HAUTEUR_HEURE}px`}>
               {nomPause(pause.start, pause.end)}
             </div>
@@ -210,10 +210,10 @@
   .grille { display: flex; min-width: 900px; }
   .enveloppe-large { overflow-x: auto; }
 
-  .gouttiere { flex: none; width: 46px; }
+  .gouttiere { flex: none; width: 44px; }
   .coin { height: 46px; border-bottom: 1px solid var(--bordure); }
   .heure-graduee {
-    height: 88px;
+    height: 72px;
     font-size: 0.72rem;
     color: var(--encre-douce);
     text-align: right;
@@ -221,7 +221,8 @@
   }
   .heure-graduee span { position: relative; top: -7px; }
 
-  .colonne { flex: 1; min-width: 0; border-left: 1px solid var(--bordure-douce); }
+  .colonne { flex: 1; min-width: 0; border-left: 1px solid #848484; }
+  .colonne:last-child { border-right: 1px solid #848484; }
   .colonne.aujourdhui { background: color-mix(in srgb, var(--accent-doux) 55%, transparent); }
   .colonne.aujourdhui .tete-jour { background: var(--accent); color: var(--accent-encre); }
   .colonne.aujourdhui .date-jour { color: inherit; opacity: 0.9; }
@@ -242,7 +243,7 @@
   .nom-jour { font-weight: 650; font-size: 0.85rem; }
   .date-jour { font-size: 0.72rem; color: var(--encre-douce); }
 
-  .piste { position: relative; height: var(--hauteur); }
+  .piste { position: relative; height: var(--hauteur); background: var(--chrome-titre); border-bottom: 1px solid #848484; }
   .maintenant {
     position: absolute;
     left: 0;
@@ -262,26 +263,19 @@
     border-radius: 999px;
     background: var(--erreur);
   }
-  .trait { position: absolute; left: 0; right: 0; height: 1px; background: var(--bordure-douce); }
+  .trait { position: absolute; left: 0; right: 0; height: 1px; background: #848484; }
 
   .bloc {
-    position: absolute;
-    display: block;
-    overflow: hidden;
-    padding: 4px 6px;
-    border-radius: var(--rayon-petit);
-    border-left: 4px solid var(--encre-matiere);
-    background: var(--fond-matiere);
-    color: var(--encre-matiere);
-    font-size: 0.76rem;
-    line-height: 1.2;
-    text-decoration: none;
+    position: absolute; z-index: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    overflow: hidden; padding: 2px 6px; text-align: center; line-height: 1.2; font-size: 0.85rem; text-decoration: none;
+    border: 1px solid var(--encre-matiere); border-left-width: 5px; color: var(--encre);
+    background: color-mix(in srgb, var(--encre-matiere) 30%, var(--surface));
   }
   .bloc:hover { filter: brightness(0.96); box-shadow: inset 0 0 0 1px var(--encre-matiere); }
-  .bloc-heure { font-variant-numeric: tabular-nums; font-size: 0.7rem; opacity: 0.85; }
-  .bloc-matiere { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
-  .bloc-detail { opacity: 0.85; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
-  .bloc-mention { font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  /* L’heure se lit dans la gouttière : elle reste dite aux lecteurs d’écran. */
+  .bloc-heure { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bloc-matiere { font-weight: 600; text-transform: uppercase; }
+  .bloc-mention { font-weight: 700; font-size: 0.77rem; text-transform: uppercase; }
 
   /* Un cours annulé reste affiché, barré : l'effacer ferait croire à un trou dans la journée. */
   .annule { background: var(--surface-2); color: var(--encre-douce); border-left-color: var(--erreur); }

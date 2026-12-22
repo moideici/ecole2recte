@@ -1,12 +1,7 @@
 <script lang="ts">
   /**
-   * L'en-tête d'une page.
-   *
-   * Le titre est annoncé comme un titre : un lecteur d'écran saute de titre en titre, et
-   * sans cette marque il faut parcourir tout l'écran pour savoir où l'on est.
-   *
-   * Les commandes de la page — période, semaine, filtre — se rangent à droite du titre,
-   * toujours au même endroit : c'est là qu'on les cherche d'un écran à l'autre.
+   * La barre de titre d'une page : le titre à gauche, ses précisions en petit, les commandes
+   * à droite. Le titre reste un vrai `h1`, pour les lecteurs d'écran.
    */
   let {
     surtitre = '',
@@ -14,30 +9,25 @@
     soustitre = '',
     actions,
   }: { surtitre?: string; titre: string; soustitre?: string; actions?: import('svelte').Snippet } = $props()
+  const precisions = $derived([surtitre, soustitre].filter(Boolean).join(' · '))
 </script>
 
 <header class="entete">
-  <div class="texte">
-    {#if surtitre}<p class="minuscule">{surtitre}</p>{/if}
-    <h1>{titre}</h1>
-    {#if soustitre}<p class="discret">{soustitre}</p>{/if}
-  </div>
-  {#if actions}
-    <div class="actions">{@render actions()}</div>
-  {/if}
+  <h1>{titre}</h1>
+  {#if precisions}<p>{precisions}</p>{/if}
+  {#if actions}<div class="actions">{@render actions()}</div>{/if}
 </header>
 
 <style>
-  /* L'en-tête de page de l'application (PageHeader) : le titre en 28 gras, le sous-titre discret. */
   .entete {
-    display: flex;
-    align-items: flex-end;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 18px;
-    padding: 4px 4px 0;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; min-height: 30px;
+    margin: 0 calc(-1 * var(--marge)) 0; padding: 2px 4px; background: var(--chrome-titre);
   }
-  .texte { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 2px; }
-  h1 { color: var(--encre); }
-  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h1 { font-size: 1rem; color: var(--chrome-titre-encre); }
+  p { font-size: 0.77rem; color: var(--encre); }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+  /* Sur téléphone le bandeau bleu porte déjà le titre : celui-ci ne reste que pour les lecteurs d'écran. */
+  @media (max-width: 899px) {
+    h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
 </style>

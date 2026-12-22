@@ -8,40 +8,41 @@
  * comme `Contrast.readableOn`.
  *
  * Préfixes : --p-* pour le clair, --pn-* pour le sombre, --pnoir-* pour le noir pur.
+ * La palette par défaut (identifiant `indigo`, gardé pour les réglages déjà posés) est le bleu.
  * Les deux variantes restent explicites pour suivre le système sans JavaScript.
  */
 :root {
-  --p-fond: #f5f7fb; --p-surface: #ffffff; --p-surface-2: #f5f7fb; --p-surface-3: #e8eaef;
-  --p-bordure: #e3e4e6; --p-bordure-douce: #f1f2f2; --p-encre: #18202b; --p-encre-douce: #5b6675;
-  --p-accent-doux: #e5e6fb; --p-accent-encre: #ffffff; --p-accent: #5c62e8; --p-accent-fort: #5156cf;
-  --p-accent-plein: #5c62e8; --p-inverse: #202935; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
-  --p-erreur-doux: #f6e8ea; --p-erreur: #b3404c; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
-  --pn-fond: #0f131a; --pn-surface: #1a212b; --pn-surface-2: #262d37; --pn-surface-3: #333943;
-  --pn-bordure: #3b424b; --pn-bordure-douce: #2d333d; --pn-encre: #e9edf3; --pn-encre-douce: #a5afbd;
-  --pn-accent-doux: #303678; --pn-accent-encre: #10131f; --pn-accent: #a2a6ff; --pn-accent-fort: #a2a6ff;
-  --pn-accent-plein: #4a50d6; --pn-inverse: #2a3342; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
+  --p-fond: #f8f8f8; --p-surface: #ffffff; --p-surface-2: #f6f6f6; --p-surface-3: #ededed;
+  --p-bordure: #d9dbdc; --p-bordure-douce: #e8eef4; --p-encre: #000000; --p-encre-douce: #4b4b4b;
+  --p-accent-doux: #d3e8fc; --p-accent-encre: #ffffff; --p-accent: #0d6bc2; --p-accent-fort: #0a4b8a;
+  --p-accent-plein: #0d6bc2; --p-inverse: #4b4b4b; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
+  --p-erreur-doux: #f6e8ea; --p-erreur: #9e1b2e; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
+  --pn-fond: #161616; --pn-surface: #222222; --pn-surface-2: #2b2b2b; --pn-surface-3: #353535;
+  --pn-bordure: #484848; --pn-bordure-douce: #333333; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
+  --pn-accent-doux: #123a61; --pn-accent-encre: #061c33; --pn-accent: #86c2f7; --pn-accent-fort: #86c2f7;
+  --pn-accent-plein: #0d6bc2; --pn-inverse: #383838; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
   --pn-erreur-doux: #352e38; --pn-erreur: #ff8c96; --pn-alerte-doux: #33281a; --pn-alerte: #ffc27a;
-  --pnoir-fond: #000000; --pnoir-surface: #0b0d12; --pnoir-surface-2: #181a20; --pnoir-surface-3: #26282d;
-  --pnoir-bordure: #2f3136; --pnoir-bordure-douce: #1f2126; --pnoir-encre: #e9edf3; --pnoir-encre-douce: #a5afbd;
-  --pnoir-accent-doux: #272b6a; --pnoir-accent-encre: #10131f; --pnoir-accent: #a2a6ff; --pnoir-accent-fort: #a2a6ff;
-  --pnoir-accent-plein: #4a50d6; --pnoir-inverse: #2a3342; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
+  --pnoir-fond: #000000; --pnoir-surface: #0c0c0c; --pnoir-surface-2: #181818; --pnoir-surface-3: #262626;
+  --pnoir-bordure: #333333; --pnoir-bordure-douce: #222222; --pnoir-encre: #f2f2f2; --pnoir-encre-douce: #b0b0b0;
+  --pnoir-accent-doux: #0d2c4a; --pnoir-accent-encre: #061c33; --pnoir-accent: #86c2f7; --pnoir-accent-fort: #86c2f7;
+  --pnoir-accent-plein: #0d6bc2; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
   --pnoir-erreur-doux: #281c22; --pnoir-erreur: #ff8c96; --pnoir-alerte-doux: #33281a; --pnoir-alerte: #ffc27a;
 }
 :root[data-palette=indigo] {
-  --p-fond: #f5f7fb; --p-surface: #ffffff; --p-surface-2: #f5f7fb; --p-surface-3: #e8eaef;
-  --p-bordure: #e3e4e6; --p-bordure-douce: #f1f2f2; --p-encre: #18202b; --p-encre-douce: #5b6675;
-  --p-accent-doux: #e5e6fb; --p-accent-encre: #ffffff; --p-accent: #5c62e8; --p-accent-fort: #5156cf;
-  --p-accent-plein: #5c62e8; --p-inverse: #202935; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
-  --p-erreur-doux: #f6e8ea; --p-erreur: #b3404c; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
-  --pn-fond: #0f131a; --pn-surface: #1a212b; --pn-surface-2: #262d37; --pn-surface-3: #333943;
-  --pn-bordure: #3b424b; --pn-bordure-douce: #2d333d; --pn-encre: #e9edf3; --pn-encre-douce: #a5afbd;
-  --pn-accent-doux: #303678; --pn-accent-encre: #10131f; --pn-accent: #a2a6ff; --pn-accent-fort: #a2a6ff;
-  --pn-accent-plein: #4a50d6; --pn-inverse: #2a3342; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
+  --p-fond: #f8f8f8; --p-surface: #ffffff; --p-surface-2: #f6f6f6; --p-surface-3: #ededed;
+  --p-bordure: #d9dbdc; --p-bordure-douce: #e8eef4; --p-encre: #000000; --p-encre-douce: #4b4b4b;
+  --p-accent-doux: #d3e8fc; --p-accent-encre: #ffffff; --p-accent: #0d6bc2; --p-accent-fort: #0a4b8a;
+  --p-accent-plein: #0d6bc2; --p-inverse: #4b4b4b; --p-succes-doux: #e4f0eb; --p-succes: #1d7854;
+  --p-erreur-doux: #f6e8ea; --p-erreur: #9e1b2e; --p-alerte-doux: #fff7ed; --p-alerte: #8a4f12;
+  --pn-fond: #161616; --pn-surface: #222222; --pn-surface-2: #2b2b2b; --pn-surface-3: #353535;
+  --pn-bordure: #484848; --pn-bordure-douce: #333333; --pn-encre: #f2f2f2; --pn-encre-douce: #b8b8b8;
+  --pn-accent-doux: #123a61; --pn-accent-encre: #061c33; --pn-accent: #86c2f7; --pn-accent-fort: #86c2f7;
+  --pn-accent-plein: #0d6bc2; --pn-inverse: #383838; --pn-succes-doux: #223639; --pn-succes: #5fd3a2;
   --pn-erreur-doux: #352e38; --pn-erreur: #ff8c96; --pn-alerte-doux: #33281a; --pn-alerte: #ffc27a;
-  --pnoir-fond: #000000; --pnoir-surface: #0b0d12; --pnoir-surface-2: #181a20; --pnoir-surface-3: #26282d;
-  --pnoir-bordure: #2f3136; --pnoir-bordure-douce: #1f2126; --pnoir-encre: #e9edf3; --pnoir-encre-douce: #a5afbd;
-  --pnoir-accent-doux: #272b6a; --pnoir-accent-encre: #10131f; --pnoir-accent: #a2a6ff; --pnoir-accent-fort: #a2a6ff;
-  --pnoir-accent-plein: #4a50d6; --pnoir-inverse: #2a3342; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
+  --pnoir-fond: #000000; --pnoir-surface: #0c0c0c; --pnoir-surface-2: #181818; --pnoir-surface-3: #262626;
+  --pnoir-bordure: #333333; --pnoir-bordure-douce: #222222; --pnoir-encre: #f2f2f2; --pnoir-encre-douce: #b0b0b0;
+  --pnoir-accent-doux: #0d2c4a; --pnoir-accent-encre: #061c33; --pnoir-accent: #86c2f7; --pnoir-accent-fort: #86c2f7;
+  --pnoir-accent-plein: #0d6bc2; --pnoir-inverse: #383838; --pnoir-succes-doux: #152523; --pnoir-succes: #5fd3a2;
   --pnoir-erreur-doux: #281c22; --pnoir-erreur: #ff8c96; --pnoir-alerte-doux: #33281a; --pnoir-alerte: #ffc27a;
 }
 :root[data-palette=ocean] {
