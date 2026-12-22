@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "ecole2recte — essai de connexion",
+  "version": "0.1.0",
+  "description": "Vérifie que la connexion à ÉcoleDirecte passe depuis ce navigateur.",
+  "permissions": ["cookies"],
+  "host_permissions": ["https://*.ecoledirecte.com/*"],
+  "background": { "service_worker": "fond.js" },
+  "action": { "default_title": "ecole2recte" }
+}
