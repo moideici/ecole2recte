@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Icone from '$lib/components/Icone.svelte'
   import type { Lesson } from '@ecole2recte/protocol'
   import { shortDate, timeOf, longDate } from '@ecole2recte/protocol'
   import { fusionnerCours, pauses, nomPause } from '$lib/emploiDuTemps.js'
@@ -181,11 +182,11 @@
               </p>
               <ModificationCours cours={bloc.cours} />
               {#if bloc.cours.canceled}
-                <p class="bloc-mention">Annulé</p>
+                <p class="bloc-mention"><Icone nom="hors" taille={12} />Annulé</p>
               {:else if bloc.cours.exam}
-                <p class="bloc-mention">Évaluation</p>
+                <p class="bloc-mention" title="Évaluation"><Icone nom="alerte" taille={12} />Éval</p>
               {:else if marque}
-                <p class="bloc-mention">{marque}</p>
+                <p class="bloc-mention" title={marque}><Icone nom="devoirs" taille={12} />{marque === 'Évaluation' ? 'Éval' : 'Devoir'}</p>
               {/if}
             </a>
           {/each}
@@ -196,6 +197,7 @@
 </div>
 
 <style>
+  .bloc-mention { display: flex; align-items: center; justify-content: center; gap: 3px; }
   .semaine-mobile { display: none; }
   .pause { position: absolute; width: 100%; display: grid; place-items: center; color: var(--encre-douce); font-size: 0.7rem; }
   @media (max-width: 700px) {

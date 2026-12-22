@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import EnTete from '$lib/components/EnTete.svelte'
   import Actualiser from '$lib/components/Actualiser.svelte'
   import Vide from '$lib/components/Vide.svelte'
@@ -84,9 +85,7 @@
           <!-- La durée est celle que compte l'établissement, pas celle qu'on recalculerait. -->
           {#if evenement.duration}<p class="discret nombre">{evenement.duration}</p>{/if}
           {#if evenement.kind === 'absence'}
-            <span class={evenement.justified ? 'jeton succes' : 'jeton erreur-jeton'}>
-              {evenement.justified ? 'Justifiée' : 'Non justifiée'}
-            </span>
+            <Puce icone={evenement.justified ? 'fait' : 'alerte'} texte={evenement.justified ? 'Justifiée' : 'Non justifiée'} ton={evenement.justified ? 'succes' : 'erreur'} />
           {/if}
         </div>
       </article>

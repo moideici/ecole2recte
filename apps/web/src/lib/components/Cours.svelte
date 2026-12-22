@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import type { Lesson } from '@ecole2recte/protocol'
   import { timeOf } from '@ecole2recte/protocol'
   import { couleurMatiere } from '$lib/matiereCouleur.js'
@@ -28,9 +29,9 @@
     <ModificationCours {cours} />
     {#if cours.canceled}
       <!-- Un cours annulé reste affiché : l'effacer ferait croire à un trou dans la journée. -->
-      <p class="jeton erreur-jeton">Annulé</p>
+      <p><Puce icone="hors" texte="Annulé" ton="erreur" /></p>
     {:else if cours.exam}
-      <p class="jeton alerte">Évaluation</p>
+      <p><Puce icone="alerte" texte="Éval" titre="Évaluation" ton="alerte" /></p>
     {/if}
   </div>
   {#if href}<span class="chevron" aria-hidden="true">›</span>{/if}
@@ -65,7 +66,6 @@
   .titre { font-weight: 650; color: var(--encre-matiere); }
   .detail { color: inherit; font-size: 0.86rem; }
   .cours { color: var(--encre-matiere); }
-  .jeton { margin-top: 4px; }
 
   .cours.annule { color: var(--encre-douce); background: var(--surface-2); border-left-color: var(--erreur); }
   .annule .titre { color: var(--encre-douce); }

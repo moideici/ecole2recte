@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import Icone from '$lib/components/Icone.svelte'
   import Cours from '$lib/components/Cours.svelte'
   import Vide from '$lib/components/Vide.svelte'
@@ -138,7 +139,7 @@
         <p class="rangee">
           <span class="nombre">{timeOf(trou.start)} – {timeOf(trou.end)}</span>
           <span class="espace"></span>
-          <span class="jeton">{duration(trou.minutes)}</span>
+          <Puce icone="horloge" texte={duration(trou.minutes)} />
         </p>
       {:else}
         <p class="discret">Aucun trou {jourDesCours.toLowerCase()}. En deçà de trente minutes, c’est une intercours.</p>
@@ -161,7 +162,7 @@
             <span class="rangee" style="gap:6px;flex-wrap:wrap">
               <span class="etiquette-matiere">{devoir.subject}</span>
               <span class="discret">{relativeDay(devoir.dueDate, data.jour)}</span>
-              {#if devoir.exam}<span class="jeton alerte">Évaluation</span>{/if}
+              {#if devoir.exam}<Puce icone="alerte" texte="Éval" titre="Évaluation" ton="alerte" />{/if}
             </span>
             {#if devoir.content}
               <span class="extrait">{devoir.content}</span>
@@ -187,7 +188,7 @@
           <span class="ligne-texte">
             <span class="rangee" style="gap:6px">
               <span class="etiquette-matiere">{devoir.subject}</span>
-              <span class="jeton alerte">{relativeDay(devoir.dueDate, data.jour)}</span>
+              <Puce icone="horloge" texte={relativeDay(devoir.dueDate, data.jour)} ton="alerte" />
             </span>
             {#if devoir.content}<span class="extrait">{devoir.content}</span>{/if}
           </span>
@@ -249,11 +250,11 @@
       <h2><Icone nom="notes" taille={18} />Moyenne générale</h2>
       <span class="espace"></span>
       {#if data.moyenne.origin === 'recomputed'}
-        <span class="jeton accent">Recalculée</span>
+        <Puce icone="somme" texte="Calculée" titre="Recalculée avec les dernières notes" ton="accent" />
       {:else if data.moyenne.origin === 'computed'}
-        <span class="jeton">Calculée</span>
+        <Puce icone="somme" texte="Calculée" />
       {:else if data.moyenne.origin === 'official'}
-        <span class="jeton succes">Bulletin</span>
+        <Puce icone="fait" texte="Bulletin" ton="succes" />
       {/if}
     </div>
     <div class="corps-panneau">
@@ -391,7 +392,7 @@
     <div class="tete-panneau">
       <h2><Icone nom="vie-scolaire" taille={18} />Vie scolaire</h2>
       <span class="espace"></span>
-      {#if data.absences > 0}<span class="jeton erreur-jeton">À justifier</span>{/if}
+      {#if data.absences > 0}<Puce icone="alerte" texte="À justifier" ton="erreur" />{/if}
     </div>
     <div class="corps-panneau">
       <a class="chiffres" href="/vie-scolaire">

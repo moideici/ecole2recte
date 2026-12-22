@@ -1,8 +1,9 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import { enhance } from '$app/forms'
   import EnTete from '$lib/components/EnTete.svelte'
   import Vide from '$lib/components/Vide.svelte'
-  import { longDate, relativeDay, timeOf } from '@ecole2recte/protocol'
+  import { longDate, shortDate, relativeDay, timeOf } from '@ecole2recte/protocol'
   import { couleurMatiere } from '$lib/matiereCouleur.js'
   import type { ActionData, PageData } from './$types'
 
@@ -61,18 +62,18 @@
         <div class="texte">
           <p class="rangee" style="gap:6px;flex-wrap:wrap">
             <span class="etiquette-matiere">{devoir.subject}</span>
-            {#if devoir.exam}<span class="jeton alerte">Évaluation</span>{/if}
-            {#if devoir.done}<span class="jeton succes">Fait</span>{/if}
+            {#if devoir.exam}<Puce icone="alerte" texte="Éval" titre="Évaluation" ton="alerte" />{/if}
+            {#if devoir.done}<Puce icone="fait" texte="Fait" ton="succes" />{/if}
           </p>
           {#if devoir.content}
             <p class="enonce">{devoir.content}</p>
           {:else}
             <p class="discret">Aucun énoncé n’a été saisi pour ce devoir.</p>
           {/if}
-          {#if devoir.givenOn}<p class="discret">Donné le {longDate(devoir.givenOn)}</p>{/if}
+          {#if devoir.givenOn}<p><Puce icone="calendrier" texte={shortDate(devoir.givenOn)} titre={`Donné le ${longDate(devoir.givenOn)}`} /></p>{/if}
           {#if devoir.onlineSubmission}
             <!-- Le taire serait pire : on cocherait une case en croyant avoir rendu. -->
-            <p class="jeton erreur-jeton">Copie à déposer en ligne — l’application ne sait pas déposer</p>
+            <p><Puce icone="envoi" texte="À déposer sur ÉcoleDirecte" titre="Copie à déposer en ligne : l’application ne sait pas déposer" ton="erreur" /></p>
           {/if}
           {#each devoir.attachments as piece (piece.id)}
             <a class="piece" href={lien(piece)}>{piece.name}</a>

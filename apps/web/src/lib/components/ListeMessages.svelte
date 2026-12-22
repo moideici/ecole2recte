@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import Icone from '$lib/components/Icone.svelte'
   import { onMount } from 'svelte'
   import { lireEtat, basculer, estNouveau } from '$lib/luLocal.js'
@@ -105,7 +106,7 @@
         </span>
         <span class="quand discret">
           {#if message.date}{listStamp(message.date, jour)}{/if}
-          {#if message.date && estNouveau(message.date.slice(0, 10), jour)}<span class="jeton accent">Nouveau</span>{/if}
+          {#if message.date && estNouveau(message.date.slice(0, 10), jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
         </span>
       </a>
       <button class="pastille" onclick={() => marquer(message)} aria-label={estLu(message) ? 'Marquer comme non lu' : 'Marquer comme lu'}><Icone nom={estLu(message) ? 'messages' : 'lu'} taille={15} />{estLu(message) ? 'Non lu' : 'Lu'}</button>

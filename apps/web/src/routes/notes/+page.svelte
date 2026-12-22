@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { genreNote } from '$lib/genreNote.js'
+  import Puce from '$lib/components/Puce.svelte'
   import CourbeMoyenne from '$lib/components/CourbeMoyenne.svelte'
   import ReperesNote from '$lib/components/ReperesNote.svelte'
   import EnTete from '$lib/components/EnTete.svelte'
@@ -65,7 +67,7 @@
   <div class="tete-panneau">
     <h2 id="t-generale">Moyenne générale</h2>
     <span class="espace"></span>
-    <span class="jeton">{averageLabel(data.generale.origin)}</span>
+    <Puce icone={data.generale.origin === 'official' ? 'fait' : 'somme'} texte={data.generale.origin === 'official' ? 'Bulletin' : 'Calculée'} titre={averageLabel(data.generale.origin)} />
   </div>
 
   <div class="corps-panneau">
@@ -124,12 +126,14 @@
           <time class="date">{note.date ? shortDate(note.date) : '—'}</time>
           <div class="note-texte">
             <span class="etiquette-matiere">{note.subject}</span>
-            <p class="note-titre">{note.label || 'Évaluation'} {#if isNewGrade(note, data.jour)}<span class="jeton accent">Nouveau</span>{/if}</p>
-            <p class="discret">
-              coef. {note.coefficient}
+            <p class="note-titre">{note.label || 'Évaluation'}</p>
+            <p class="puces">
+              <Puce {...genreNote(note.kind, note.label)} />
+              <Puce icone="poids" texte={`×${note.coefficient}`} titre={`Coefficient ${note.coefficient}`} />
+              {#if !note.counted}<Puce icone="hors" texte="Hors moy." titre="Ne compte pas dans la moyenne" ton="alerte" />{/if}
+              {#if isNewGrade(note, data.jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
+              {#if note.comment}<Puce icone="bulle" texte="Avis" titre={note.comment} />{/if}
             </p>
-            {#if !note.counted}<p class="jeton alerte">Ne compte pas dans la moyenne</p>{/if}
-            {#if note.comment}<p class="discret" style="margin-top:4px">{note.comment}</p>{/if}
           </div>
           <div class="note-valeur">
             <p class="valeur nombre">{brut(note.value)}<span class="sur">/{note.scale}</span></p>
@@ -168,7 +172,7 @@
                 .filter(Boolean)
                 .join(' · ')}
             </span>
-            <span class="jeton">{averageLabel(matiere.verdict.origin)}</span>
+            <Puce icone={matiere.verdict.origin === 'official' ? 'fait' : 'somme'} texte={matiere.verdict.origin === 'official' ? 'Bulletin' : 'Calculée'} titre={averageLabel(matiere.verdict.origin)} />
             {#if matiere.notes.length > 0}
                             <span class="pastilles-notes">
                 {#each matiere.notes.slice(0, 8) as note (note.id)}
@@ -211,17 +215,14 @@
           {#each matiere.notes as note (note.id)}
             <article class="note" id={`note-${note.id}`}>
               <div class="note-texte">
-                <p class="note-titre">{note.label || 'Évaluation'} {#if isNewGrade(note, data.jour)}<span class="jeton accent">Nouveau</span>{/if}</p>
-                <p class="discret">
-                  {[note.kind, note.date ? longDate(note.date) : '', `coef. ${note.coefficient}`]
-                    .filter(Boolean)
-                    .join(' · ')}
-                </p>
-                {#if !note.counted}
-                  <!-- Une note hors moyenne comptée fausserait tout : le dire évite un calcul faux. -->
-                  <p class="jeton alerte">Ne compte pas dans la moyenne</p>
-                {/if}
-                {#if note.comment}<p class="discret" style="margin-top:4px">{note.comment}</p>{/if}
+                <p class="note-titre">{note.label || 'Évaluation'}</p>
+                <p class="puces">
+              <Puce {...genreNote(note.kind, note.label)} />
+              <Puce icone="poids" texte={`×${note.coefficient}`} titre={`Coefficient ${note.coefficient}`} />
+              {#if !note.counted}<Puce icone="hors" texte="Hors moy." titre="Ne compte pas dans la moyenne" ton="alerte" />{/if}
+              {#if isNewGrade(note, data.jour)}<Puce icone="etoile" texte="Nouveau" ton="accent" />{/if}
+              {#if note.comment}<Puce icone="bulle" texte="Avis" titre={note.comment} />{/if}
+            </p>
                 {#each note.skills as competence (competence.label)}
                   <p class="competence">{competence.label} · {competence.level}</p>
                 {/each}
@@ -249,6 +250,7 @@
 </div>
 
 <style>
+  .puces { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
   .generale .chiffres { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
   /* La moyenne générale comme dans l'application : le chiffre en 40 gras, « /20 » discret. */
   .grande {

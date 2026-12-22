@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Puce from '$lib/components/Puce.svelte'
   import Icone from '$lib/components/Icone.svelte'
   import { filtrerDevoirs, joursAvantControle, type Filtre } from '$lib/devoirs.js'
   import { enhance } from '$app/forms'
@@ -93,18 +94,18 @@
               <span class="trait" aria-hidden="true"></span>
               <div>
                 <h3>{devoir.subject}</h3>
-                {#if devoir.givenOn}<p class="donne">Donné le {shortDate(devoir.givenOn)}</p>{/if}
+                {#if devoir.givenOn}<p class="donne" title={`Donné le ${shortDate(devoir.givenOn)}`}><Icone nom="calendrier" taille={13} />{shortDate(devoir.givenOn)}</p>{/if}
               </div>
               {#if data.cochable}
                 <form method="POST" action="?/cocher" use:enhance>
                   <input type="hidden" name="devoir" value={devoir.id} />
                   <input type="hidden" name="fait" value={String(!devoir.done)} />
                   <button class="etat" class:fait={devoir.done} aria-pressed={devoir.done} aria-label={devoir.done ? 'Marquer à faire' : 'Marquer fait'}>
-                    {devoir.done ? 'Fait' : 'Non Fait'}
+                    <Icone nom={devoir.done ? 'fait' : 'rond'} taille={14} />{devoir.done ? 'Fait' : 'À faire'}
                   </button>
                 </form>
               {:else}
-                <span class="etat" class:fait={devoir.done}>{devoir.done ? 'Fait' : 'Non Fait'}</span>
+                <span class="etat" class:fait={devoir.done}><Icone nom={devoir.done ? 'fait' : 'rond'} taille={14} />{devoir.done ? 'Fait' : 'À faire'}</span>
               {/if}
             </div>
             {#if devoir.content}
@@ -115,10 +116,10 @@
               <p class="discret">Ouvrir pour lire l’énoncé.</p>
             {/if}
             <p class="bas">
-              {#if devoir.exam}<span class="jeton alerte">Évaluation</span>{/if}
-              {#if devoir.onlineSubmission}<span class="jeton erreur-jeton">À déposer en ligne</span>{/if}
+              {#if devoir.exam}<Puce icone="alerte" texte="Éval" titre="Évaluation" ton="alerte" />{/if}
+              {#if devoir.onlineSubmission}<Puce icone="envoi" texte="En ligne" titre="À déposer en ligne" ton="erreur" />{/if}
               {#if devoir.attachments.length > 0}
-                <span class="jeton">{devoir.attachments.length} pièce{devoir.attachments.length > 1 ? 's' : ''} jointe{devoir.attachments.length > 1 ? 's' : ''}</span>
+                <Puce icone="trombone" texte={devoir.attachments.length} titre={`${devoir.attachments.length} pièce(s) jointe(s)`} />
               {/if}
               <a class="pastille" href={`/devoirs/${date}#${devoir.id}`}><Icone nom="manuels" taille={16} />Cours</a>
             </p>
@@ -135,6 +136,8 @@
 </div>
 
 <style>
+  .donne { display: flex; align-items: center; gap: 4px; }
+  .tete .etat { display: inline-flex; flex-direction: row; align-items: center; gap: 5px; white-space: nowrap; width: auto; }
   .chercher { width: 200px; margin-left: auto; flex: none; }
   .volets { display: grid; grid-template-columns: 237px minmax(0, 768px); gap: 19px; margin-top: -8px; }
   .matieres { align-self: stretch; display: flex; flex-direction: column; box-shadow: 2px 0 4px rgb(0 0 0 / 7%); padding-right: 8px; }
