@@ -46,7 +46,9 @@
     }
   })
   const jourDesCours = $derived(
-    data.journeeAffichee === data.jour ? 'Aujourd’hui' : relativeDay(data.journeeAffichee, data.jour),
+    data.journeeAffichee === data.jour
+      ? 'Aujourd’hui'
+      : relativeDay(data.journeeAffichee, data.jour).replace(/^./, (lettre) => lettre.toUpperCase()),
   )
   const echeance = $derived(data.periode?.councilDate ?? data.periode?.end ?? null)
 </script>
@@ -262,11 +264,9 @@
       <a class="chiffres" href="/notes">
         <span class="grand nombre">{arrondi(data.moyenne.value)}<span class="sur">/20</span></span>
         <span class="reperes">
-          {#each [['Classe', data.periode?.classAverage], ['Mini', data.periode?.minimum], ['Maxi', data.periode?.maximum]] as const as [nom, valeur] (nom)}
-            {#if valeur !== undefined}
-              <span><span class="minuscule">{nom}</span><span class="nombre">{arrondi(valeur)}</span></span>
-            {/if}
-          {/each}
+          <span><span class="minuscule">Classe</span><span class="nombre">{arrondi(data.periode?.classAverage)}</span></span>
+          <span><span class="minuscule">Mini</span><span class="nombre">{arrondi(data.periode?.minimum)}</span></span>
+          <span><span class="minuscule">Maxi</span><span class="nombre">{arrondi(data.periode?.maximum)}</span></span>
         </span>
       </a>
       {#if data.moyenne.origin === 'recomputed' && data.moyenne.behind[0]}

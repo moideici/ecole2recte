@@ -39,7 +39,7 @@
   --rayon-bouton: 12px;
   --rayon-grand: 16px;
   --rayon-vedette: 16px;
-  --page: 1600px;
+  --page: 1240px;
   --marge: 16px;
   --ombre: 0 1px 2px rgb(15 30 61 / 5%), 0 8px 24px -12px rgb(15 30 61 / 16%);
   --nuit: color-mix(in srgb, var(--accent-plein) 30%, #08122b);
@@ -84,7 +84,6 @@ body { font-size: 1rem; line-height: 1.45; -webkit-font-smoothing: antialiased; 
 
 html { font-size: calc(var(--taille-texte, 100%) * 0.875); }
 /* Un grand écran se regarde de plus loin : le texte suit. */
-@media (min-width: 1700px) { html { font-size: calc(var(--taille-texte, 100%) * 0.9375); } }
 @media (min-width: 2300px) { :root { --page: 1900px; } html { font-size: var(--taille-texte, 100%); } }
 
 html, body {

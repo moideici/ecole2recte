@@ -25,11 +25,7 @@
 
   const disponibles = $derived(widgetsDisponibles(data.profil?.modulesFermes ?? []))
   const actifs = $derived(data.disposition.map((id) => widget(id)).filter((entree) => entree !== undefined))
-  const coursEnVue = $derived(data.enCours ?? data.suivant)
   const VIDES: Record<string, () => boolean> = {
-    maintenant: () => !coursEnVue,
-    journee: () => data.coursAffiches.length === 0,
-    salle: () => !coursEnVue?.room,
     trous: () => data.trous.length === 0,
     'a-faire': () => data.aFaire.length === 0,
     evaluations: () => data.evaluations.length === 0,
