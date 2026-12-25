@@ -248,6 +248,7 @@
   <section class="panneau">
     <div class="tete-panneau">
       <h2><Icone nom="notes" taille={18} />Moyenne générale</h2>
+      {#if data.periode}<span class="discret">{data.periode.name}</span>{/if}
       <span class="espace"></span>
       {#if data.moyenne.origin === 'recomputed'}
         <Puce icone="somme" texte="Calculée" titre="Recalculée avec les dernières notes" ton="accent" />
@@ -261,9 +262,11 @@
       <a class="chiffres" href="/notes">
         <span class="grand nombre">{arrondi(data.moyenne.value)}<span class="sur">/20</span></span>
         <span class="reperes">
-          <span><span class="minuscule">Classe</span><span class="nombre">{arrondi(data.periode?.classAverage)}</span></span>
-          <span><span class="minuscule">Mini</span><span class="nombre">{arrondi(data.periode?.minimum)}</span></span>
-          <span><span class="minuscule">Maxi</span><span class="nombre">{arrondi(data.periode?.maximum)}</span></span>
+          {#each [['Classe', data.periode?.classAverage], ['Mini', data.periode?.minimum], ['Maxi', data.periode?.maximum]] as const as [nom, valeur] (nom)}
+            {#if valeur !== undefined}
+              <span><span class="minuscule">{nom}</span><span class="nombre">{arrondi(valeur)}</span></span>
+            {/if}
+          {/each}
         </span>
       </a>
       {#if data.moyenne.origin === 'recomputed' && data.moyenne.behind[0]}

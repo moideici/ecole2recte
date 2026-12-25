@@ -2,7 +2,8 @@ import type { Evenement } from '$lib/runtime/types.js'
 import {
   type SubjectAverage,
   averageSeries,
-  generalAverage,
+  defaultPeriod,
+  periodAverage,
   reconcileSubjectAverages,
 } from '@ecole2recte/protocol'
 import { loadSections, today } from '$lib/noyau/api.js'
@@ -23,9 +24,7 @@ export const load = async ({ locals, url }: Evenement) => {
   const demande = url.searchParams.get('periode')
   const periode =
     snapshot.periods.find((entry) => entry.code === demande) ??
-    snapshot.periods.find((entry) => entry.current) ??
-    snapshot.periods[0] ??
-    null
+    defaultPeriod(snapshot.periods, snapshot.grades, snapshot.subjectAverages)
 
   const code = periode?.code ?? ''
   const notes = snapshot.grades.filter((note) => note.periodCode === code)
@@ -49,7 +48,7 @@ export const load = async ({ locals, url }: Evenement) => {
 
   // La moyenne de l'établissement prime sur celle qu'on calculerait — sauf quand elle date
   // d'avant des notes déjà saisies : l'afficher reviendrait alors à cacher la dernière note.
-  const generale = generalAverage(periode?.average, snapshot.grades, code, toutes)
+  const generale = periodAverage(periode, snapshot.grades, toutes)
 
   return {
     jour,

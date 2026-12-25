@@ -76,9 +76,9 @@
         {arrondi(data.generale.value)}<span class="sur">/20</span>
       </p>
       <dl class="reperes">
-        <div><dt>Classe</dt><dd class="nombre">{arrondi(data.periode?.classAverage)}</dd></div>
-        <div><dt>Mini</dt><dd class="nombre">{arrondi(data.periode?.minimum)}</dd></div>
-        <div><dt>Maxi</dt><dd class="nombre">{arrondi(data.periode?.maximum)}</dd></div>
+        {#each [['Classe', data.periode?.classAverage], ['Mini', data.periode?.minimum], ['Maxi', data.periode?.maximum]] as const as [nom, valeur] (nom)}
+          {#if valeur !== undefined}<div><dt>{nom}</dt><dd class="nombre">{arrondi(valeur)}</dd></div>{/if}
+        {/each}
       </dl>
     </div>
 
@@ -366,5 +366,13 @@
   .liste { order: -1; min-width: 0; }
   .cote { display: grid; gap: 20px; min-width: 0; }
   .date { width: 32px; min-height: 32px; flex: none; display: grid; place-items: center; text-align: center; border: 1px solid var(--bordure); border-radius: 3.5px; font-size: 0.85rem; font-weight: 600; line-height: 1; color: var(--encre-douce); }
-  @media (max-width: 900px) { .volets { grid-template-columns: minmax(0, 1fr); } .liste { order: 0; } }
+  /* Étroit : les deux sélecteurs passent à la ligne, et les notes avant le simulateur. */
+  .onglets { flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .volets { grid-template-columns: minmax(0, 1fr); }
+    .cote { display: contents; }
+    .cote > :global(*) { order: -2; min-width: 0; }
+    .cote > :global(:last-child) { order: 1; }
+    .liste { order: 0; }
+  }
 </style>

@@ -210,6 +210,10 @@ export interface Period {
   name: string
   average?: number
   classAverage?: number
+  /** La période qui couvre l'année entière. */
+  annual?: boolean
+  /** Le trimestre est arrêté : le bulletin ne bouge plus. */
+  closed?: boolean
   start?: string
   end?: string
   current: boolean

@@ -15,12 +15,14 @@ export function parseTimetable(data: unknown): Lesson[] {
     const start = pickDateTime(raw, 'start_date', 'startDate', 'debut')
     const end = pickDateTime(raw, 'end_date', 'endDate', 'fin')
     if (!start || !end) continue
+    // Les vacances arrivent comme un « cours » de minuit à minuit : ce n'en est pas un.
+    if (pickText(raw, 'typeCours', 'type').trim().toUpperCase() === 'CONGE') continue
     const id = pickText(raw, 'id') || `${start}-${pickText(raw, 'matiere', 'text')}`
     lessons.push({
       id,
-      subject: pickText(raw, 'matiere', 'text', 'libelle'),
-      teacher: pickText(raw, 'prof', 'professeur'),
-      room: pickText(raw, 'salle'),
+      subject: pickText(raw, 'matiere', 'text', 'libelle').trim(),
+      teacher: pickText(raw, 'prof', 'professeur').trim(),
+      room: pickText(raw, 'salle').trim(),
       start,
       end,
       canceled: pickBool(raw, ['isAnnule', 'annule']),

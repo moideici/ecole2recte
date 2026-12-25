@@ -128,7 +128,7 @@
           <p class="heure-mobile">Maintenant</p>
         {/if}
         <Cours {cours} href={lienCours?.(journee.date, cours) ?? lien(journee.date)} />
-        {#if mention?.(journee.date, cours)}<p class="discret">{mention?.(journee.date, cours)}</p>{/if}
+        {#if mention?.(journee.date, cours)}<p class="mention-mobile">{mention?.(journee.date, cours)}</p>{/if}
       {:else}
         <p class="discret">Pas de cours</p>
       {/each}
@@ -199,6 +199,7 @@
 <style>
   .bloc-mention { display: flex; align-items: center; justify-content: center; }
   .semaine-mobile { display: none; }
+  .mention-mobile { justify-self: start; margin-left: 18px; padding: 2px 10px; border-radius: 999px; background: var(--accent-doux); color: var(--accent-fort); font-size: 0.8rem; font-weight: 700; }
   .pause { position: absolute; width: 100%; display: grid; place-items: center; color: var(--encre-douce); font-size: 0.7rem; }
   @media (max-width: 700px) {
     .enveloppe-large { display: none; }

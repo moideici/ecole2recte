@@ -6,6 +6,7 @@ import { parseSchoolLife } from '../src/parse/schoollife.js'
 import { parseMessages } from '../src/parse/messages.js'
 import { parseCloud, parseDocuments, parseNews, parseTextbooks } from '../src/parse/modules.js'
 import { counterpart } from '../src/models.js'
+import { defaultPeriod, periodAverage } from '../src/insights.js'
 import * as fixtures from './fixtures.js'
 
 describe('emploi du temps', () => {
@@ -226,5 +227,36 @@ describe('robustesse', () => {
         expect(() => parse(entree)).not.toThrow()
       }
     }
+  })
+})
+
+describe('bulletin et congés tels qu’ÉcoleDirecte les range', () => {
+  const bulletin = parseGrades({
+    periodes: [
+      { idPeriode: 'A001', ensembleMatieres: { moyenneGenerale: '15,2', moyenneClasse: '12,1', moyenneMin: '7', moyenneMax: '17,4',
+        disciplines: [{ discipline: 'SPÉCIALITÉS', groupeMatiere: true, moyenne: '14' }, { discipline: 'MATHS', moyenne: '15,2' }] } },
+      { idPeriode: 'A002', ensembleMatieres: { disciplines: [] } },
+      { idPeriode: 'A999Z', annuel: true, moyenneGenerale: '15' },
+    ],
+  })
+
+  it('lit la moyenne et les repères dans ensembleMatieres', () => {
+    expect(bulletin.periods[0]).toMatchObject({ average: 15.2, classAverage: 12.1, minimum: 7, maximum: 17.4 })
+    expect(bulletin.subjectAverages.map((entry) => entry.subject)).toEqual(['MATHS'])
+  })
+
+  it('ouvre le dernier trimestre noté, ni le suivant encore vide ni l’année', () => {
+    expect(defaultPeriod(bulletin.periods, bulletin.grades, bulletin.subjectAverages)?.code).toBe('A001')
+  })
+
+  it('garde la moyenne du bulletin d’un trimestre arrêté', () => {
+    const periode = { ...bulletin.periods[0]!, closed: true }
+    const note = { id: '1', subject: 'MATHS', label: '', value: 2, scale: 20, coefficient: 1, periodCode: 'A001', counted: true, comment: '', kind: '', skills: [] }
+    expect(periodAverage(periode, [note], bulletin.subjectAverages)).toMatchObject({ value: 15.2, origin: 'official' })
+  })
+
+  it('n’affiche pas les congés comme un cours', () => {
+    const jour = { start_date: '2026-12-25 00:00', end_date: '2026-12-25 23:59' }
+    expect(parseTimetable([{ ...jour, typeCours: 'CONGE', text: 'Congés' }])).toEqual([])
   })
 })

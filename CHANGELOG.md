@@ -4,6 +4,13 @@ Toutes les évolutions notables de ce projet. Les versions suivent [SemVer](http
 
 ## [Non publié]
 
+### Corrigé
+- Moyenne du bulletin (et classe, mini, maxi) lue là où ÉcoleDirecte la range ; un trimestre arrêté n'est plus recalculé.
+- Le dernier trimestre noté s'ouvre par défaut, et non le premier.
+- Les congés ne s'affichent plus comme un cours de 24 h.
+- Petit écran : sélecteurs des notes et recherche des devoirs coupés, mention « À rendre » de la semaine.
+- Accueil rangé en trois colonnes ; pages élargies sur grand écran.
+
 ### Ajouté
 - Une couleur par matière, réglable ; choix des rubriques du menu et du détail des notes.
 

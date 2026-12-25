@@ -25,7 +25,11 @@
 
   const disponibles = $derived(widgetsDisponibles(data.profil?.modulesFermes ?? []))
   const actifs = $derived(data.disposition.map((id) => widget(id)).filter((entree) => entree !== undefined))
+  const coursEnVue = $derived(data.enCours ?? data.suivant)
   const VIDES: Record<string, () => boolean> = {
+    maintenant: () => !coursEnVue,
+    journee: () => data.coursAffiches.length === 0,
+    salle: () => !coursEnVue?.room,
     trous: () => data.trous.length === 0,
     'a-faire': () => data.aFaire.length === 0,
     evaluations: () => data.evaluations.length === 0,
@@ -40,6 +44,21 @@
     stockage: () => data.fichiers.length === 0,
   }
   const visibles = $derived(data.disposition.filter((id) => !VIDES[id]?.()))
+
+  /**
+   * Trois colonnes qui ont chacune leur sujet : la journée, ce qu'il y a à faire, les
+   * chiffres. Une colonne sans rien à montrer disparaît et les autres prennent la place.
+   */
+  const colonne = (id: string) => {
+    const famille = widget(id)?.famille
+    return famille === 'journee' ? 'jour' : famille === 'travail' || famille === 'etab' ? 'travail' : 'chiffres'
+  }
+  const larges = $derived(visibles.filter((id) => widget(id)?.taille === 'L'))
+  const colonnes = $derived(
+    ['jour', 'travail', 'chiffres']
+      .map((nom) => ({ nom, tuiles: visibles.filter((id) => widget(id)?.taille !== 'L' && colonne(id) === nom) }))
+      .filter((entree) => entree.tuiles.length > 0),
+  )
   const erreurs = $derived(Object.entries(data.erreurs).filter(([, valeur]) => valeur !== undefined))
 </script>
 
@@ -119,22 +138,34 @@
 {/if}
 
 <!--
-  Le mur. En colonnes plutôt qu'en grille : une grille laisse des trous sous la tuile la plus
-  courte de chaque rangée, alors que des colonnes se remplissent d'elles-mêmes. Sur téléphone,
-  une seule colonne — et l'ordre est exactement celui qu'on a choisi.
+  Sur téléphone les colonnes se dissolvent : une seule pile, dans l'ordre choisi.
 -->
-<div class="mur">
-  {#each visibles as id (id)}
-    <div class="tuile" class:pleine={widget(id)?.taille === 'L'}>
-      <Widget {id} {data} />
-    </div>
-  {:else}
-    <Vide
-      titre="Accueil vide"
-      
-    />
-  {/each}
-</div>
+{#snippet tuile(id: string)}
+  <div class="tuile" style:order={visibles.indexOf(id)}>
+    <Widget {id} {data} />
+  </div>
+{/snippet}
+
+{#if visibles.length === 0}
+  <Vide titre="Accueil vide" />
+{:else}
+  <div class="tableau-bord">
+    {#each larges as id (id)}
+      {@render tuile(id)}
+    {/each}
+    {#if colonnes.length > 0}
+      <div class="colonnes" data-nombre={colonnes.length}>
+        {#each colonnes as entree (entree.nom)}
+          <div class="colonne {entree.nom}">
+            {#each entree.tuiles as id (id)}
+              {@render tuile(id)}
+            {/each}
+          </div>
+        {/each}
+      </div>
+    {/if}
+  </div>
+{/if}
 
 <style>
   .reglage { margin: 12px 0; }
@@ -195,11 +226,26 @@
   .proposition:hover { border-color: var(--accent); }
   .proposition:has(input:checked) { background: var(--accent-doux); border-color: var(--accent); color: var(--accent-fort); }
 
-  /* — le mur : des colonnes qui se remplissent d'elles-mêmes */
-  .mur { column-gap: 20px; }
-  @media (min-width: 760px) { .mur { columns: 2; } }
-  @media (min-width: 1240px) { .mur { columns: 3; } }
-  .tuile { break-inside: avoid; -webkit-column-break-inside: avoid; page-break-inside: avoid; padding-bottom: 20px; }
-  /* Une tuile pleine largeur coupe les colonnes : c'est ce qu'on lui demande. */
-  .tuile.pleine { column-span: all; }
+  /* — le tableau de bord */
+  .tableau-bord, .colonnes, .colonne { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .colonnes, .colonne { display: contents; }
+  .tuile { min-width: 0; }
+
+  @media (min-width: 760px) {
+    .colonne { display: flex; }
+    .colonnes { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row dense; }
+    .colonnes[data-nombre='1'] { grid-template-columns: minmax(0, 760px); }
+    .colonnes[data-nombre='2'] .travail { grid-column: 1; }
+    /* Trois colonnes sur une tablette : le travail à gauche, le reste empilé à droite. */
+    .colonnes[data-nombre='3'] .travail { grid-column: 1; grid-row: 1 / span 2; }
+    .colonnes[data-nombre='3'] .jour, .colonnes[data-nombre='3'] .chiffres { grid-column: 2; }
+  }
+  @media (min-width: 1200px) {
+    .colonnes[data-nombre='2'] { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+    .colonnes[data-nombre='3'] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); }
+    .colonnes[data-nombre='3'] > .colonne { grid-row: 1; }
+    .colonnes[data-nombre='3'] > .jour { grid-column: 1; }
+    .colonnes[data-nombre='3'] > .travail { grid-column: 2; }
+    .colonnes[data-nombre='3'] > .chiffres { grid-column: 3; }
+  }
 </style>

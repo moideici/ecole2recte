@@ -7,11 +7,13 @@ import {
   currentLesson,
   dateOf,
   dayProgress,
+  defaultPeriod,
   gaps,
-  generalAverage,
+  gradedPeriods,
   lessonsOn,
   nextLesson,
   pendingHomework,
+  periodAverage,
   reconcileSubjectAverages,
   startOfWeek,
   unjustifiedAbsences,
@@ -78,9 +80,9 @@ export const load = async ({ locals, url, cookies }: Evenement) => {
 
   // La moyenne de la période en cours, arbitrée comme sur la page des notes : l'accueil ne
   // doit pas annoncer un chiffre que le relevé contredirait deux clics plus loin.
-  const periode: Period | null = snapshot.periods.find((entry) => entry.current) ?? snapshot.periods[0] ?? null
+  const periode: Period | null = defaultPeriod(snapshot.periods, snapshot.grades, snapshot.subjectAverages)
   const code = periode?.code ?? ''
-  const moyenne = generalAverage(periode?.average, snapshot.grades, code, snapshot.subjectAverages)
+  const moyenne = periodAverage(periode, snapshot.grades, snapshot.subjectAverages)
 
   const matieres = reconcileSubjectAverages(snapshot.subjectAverages, snapshot.grades, code)
     .filter((entry) => entry.verdict.value !== undefined && entry.average.parentSubject === '')
@@ -93,10 +95,10 @@ export const load = async ({ locals, url, cookies }: Evenement) => {
     .sort((gauche, droite) => droite.moyenne - gauche.moyenne)
 
   // La suite des périodes déjà notées : une moyenne seule ne dit pas si ça monte.
-  const progression = snapshot.periods
+  const progression = gradedPeriods(snapshot.periods, snapshot.grades, snapshot.subjectAverages)
     .map((entry) => ({
       nom: entry.name,
-      valeur: generalAverage(entry.average, snapshot.grades, entry.code, snapshot.subjectAverages).value ?? null,
+      valeur: periodAverage(entry, snapshot.grades, snapshot.subjectAverages).value ?? null,
     }))
     .filter((entree): entree is { nom: string; valeur: number } => entree.valeur !== null)
 

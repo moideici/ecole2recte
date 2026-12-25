@@ -1,5 +1,6 @@
 import { dateOf, minutesBetween } from './dates.js'
-import type { Grade, HomeworkItem, Lesson, MessageItem, SchoolLifeEvent, SubjectAverage } from './models.js'
+import type {
+  Period, Grade, HomeworkItem, Lesson, MessageItem, SchoolLifeEvent, SubjectAverage } from './models.js'
 import { isSubSubject, outOfTwenty } from './models.js'
 
 /**
@@ -77,6 +78,47 @@ export function unjustifiedAbsences(events: SchoolLifeEvent[]): SchoolLifeEvent[
 }
 
 // ————————————————————————————————————————————————————————— moyennes
+
+/** La moyenne d'une période : arrêtée, c'est celle du bulletin, sans la recalculer. */
+export function periodAverage(
+  period: Period | null | undefined,
+  grades: Grade[],
+  averages: SubjectAverage[] = [],
+): AverageVerdict {
+  const official = period?.average
+  if (period?.closed && official !== undefined) {
+    return { value: official, computed: false, origin: 'official', official, behind: [] }
+  }
+  return generalAverage(official, grades, period?.code ?? '', averages)
+}
+
+/** Vrai quand la période a quelque chose à montrer : une moyenne ou une note. */
+export function hasResults(period: Period, grades: Grade[], averages: SubjectAverage[]): boolean {
+  return (
+    period.average !== undefined ||
+    grades.some((grade) => grade.periodCode === period.code && grade.value !== undefined) ||
+    averages.some((entry) => entry.periodCode === period.code && entry.average !== undefined)
+  )
+}
+
+/**
+ * Les trimestres (ou semestres) qui ont des résultats, dans l'ordre.
+ *
+ * L'année entière et les relevés intermédiaires (`A001X01`) ne sont pas des trimestres : ils
+ * ne comptent que s'il n'y a rien d'autre.
+ */
+export function gradedPeriods(periods: Period[], grades: Grade[], averages: SubjectAverage[]): Period[] {
+  const graded = periods.filter((period) => hasResults(period, grades, averages))
+  const terms = graded.filter((period) => !period.annual && !/X\d+$/.test(period.code))
+  return terms.length > 0 ? terms : graded
+}
+
+/** La période à ouvrir : le dernier trimestre pour lequel on a des résultats. */
+export function defaultPeriod(periods: Period[], grades: Grade[], averages: SubjectAverage[]): Period | null {
+  return (
+    gradedPeriods(periods, grades, averages).at(-1) ?? periods.find((period) => period.current) ?? periods[0] ?? null
+  )
+}
 
 export function gradesFor(grades: Grade[], periodCode: string, subject?: string): Grade[] {
   return grades.filter(

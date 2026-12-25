@@ -163,7 +163,8 @@
   .contenu { white-space: pre-wrap; }
   .bas { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   @media (max-width: 800px) {
-    .chercher { width: 130px; }
+    .onglets { flex-wrap: wrap; }
+    .chercher { width: 100%; margin-left: 0; }
     .volets { grid-template-columns: minmax(0, 1fr); gap: 0; align-items: stretch; }
     .matieres { flex-direction: row; overflow-x: auto; padding: 6px; margin-bottom: 16px; }
     .matieres button { flex: none; }
