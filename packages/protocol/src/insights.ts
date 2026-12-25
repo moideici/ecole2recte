@@ -109,7 +109,7 @@ export function hasResults(period: Period, grades: Grade[], averages: SubjectAve
  */
 export function gradedPeriods(periods: Period[], grades: Grade[], averages: SubjectAverage[]): Period[] {
   const graded = periods.filter((period) => hasResults(period, grades, averages))
-  const terms = graded.filter((period) => !period.annual && !/X\d+$/.test(period.code))
+  const terms = graded.filter((period) => !period.annual && !/^ann[ée]e/i.test(period.name.trim()) && !/X\d+$/.test(period.code))
   return terms.length > 0 ? terms : graded
 }
 

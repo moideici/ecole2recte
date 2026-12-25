@@ -260,3 +260,17 @@ describe('bulletin et congés tels qu’ÉcoleDirecte les range', () => {
     expect(parseTimetable([{ ...jour, typeCours: 'CONGE', text: 'Congés' }])).toEqual([])
   })
 })
+
+describe('journées entières et période « Année »', () => {
+  it('écarte un « cours » de minuit à minuit, même sans `CONGE`', () => {
+    expect(parseTimetable([{ id: 1, start_date: '2026-12-26 00:00', end_date: '2026-12-26 23:59' }])).toEqual([])
+  })
+
+  it('n’ouvre pas « Année » quand un trimestre a des résultats, même sans `annuel`', () => {
+    const periods = [
+      { code: 'A001', name: 'Trimestre 1', average: 15 },
+      { code: 'A004', name: 'Année', average: 16 },
+    ] as Parameters<typeof defaultPeriod>[0]
+    expect(defaultPeriod(periods, [], [])?.code).toBe('A001')
+  })
+})

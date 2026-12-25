@@ -1,6 +1,8 @@
 import type { Lesson } from '../models.js'
 import { objects, pickBool, pickDateTime, pickText } from './json.js'
 
+const coversDay = (start: string, end: string) => Date.parse(end) - Date.parse(start) >= 12 * 60 * 60 * 1000
+
 /**
  * L'emploi du temps.
  *
@@ -15,8 +17,9 @@ export function parseTimetable(data: unknown): Lesson[] {
     const start = pickDateTime(raw, 'start_date', 'startDate', 'debut')
     const end = pickDateTime(raw, 'end_date', 'endDate', 'fin')
     if (!start || !end) continue
-    // Les vacances arrivent comme un « cours » de minuit à minuit : ce n'en est pas un.
-    if (pickText(raw, 'typeCours', 'type').trim().toUpperCase() === 'CONGE') continue
+    // Vacances et jours fériés arrivent comme un « cours » qui couvre la journée, pas toujours
+    // étiqueté `CONGE` : au-delà de douze heures, ce n'est pas un cours.
+    if (pickText(raw, 'typeCours', 'type').trim().toUpperCase() === 'CONGE' || coversDay(start, end)) continue
     const id = pickText(raw, 'id') || `${start}-${pickText(raw, 'matiere', 'text')}`
     lessons.push({
       id,
